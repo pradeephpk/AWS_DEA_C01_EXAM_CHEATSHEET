@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS DEA-C01 — Data Engineer Associate Cheat Sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f6f2;
+  --surface: #ffffff;
+  --surface2: #f0ede6;
+  --border: #e0dbd0;
+  --border2: #c8c2b4;
+  --text: #1a1814;
+  --muted: #6b6558;
+  --muted2: #9a9285;
+
+  --d1: #1a3a5c;   /* Domain 1 - dark navy */
+  --d1bg: #e8f0f8;
+  --d2: #1e5c3a;   /* Domain 2 - forest */
+  --d2bg: #e8f5ee;
+  --d3: #5c3a1a;   /* Domain 3 - amber */
+  --d3bg: #f8f0e8;
+  --d4: #5c1a3a;   /* Domain 4 - burgundy */
+  --d4bg: #f8e8f0;
+
+  --green: #1e6b3f;
+  --greenbg: #e6f5ec;
+  --red: #8b1a1a;
+  --redbg: #fdecea;
+  --amber: #7a4a00;
+  --amberbg: #fef8e7;
+  --blue: #0c3d6b;
+  --bluebg: #e7f0fb;
+  --purple: #4a0e7a;
+  --purplebg: #f3ebfd;
+  --teal: #0a4a4a;
+  --tealbg: #e6f5f5;
+
+  --accent: #c8532a;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.page { max-width: 1200px; margin: 0 auto; padding: 3rem 2rem 6rem; }
+
+/* ── HEADER ── */
+.header {
+  border-bottom: 2px solid var(--text);
+  padding-bottom: 2rem;
+  margin-bottom: 2.5rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2rem;
+  align-items: end;
+}
+.header-left {}
+.header-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+.header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.1;
+}
+.header-badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+.hbadge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.hb-score { background: var(--text); color: var(--bg); }
+.hb-q { background: var(--surface2); color: var(--muted); border: 1px solid var(--border); }
+
+/* ── DOMAIN PILLS ── */
+.domains {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 3rem;
+}
+.domain-pill {
+  padding: 1rem 1.2rem;
+  border-radius: 8px;
+  border: 1.5px solid;
+}
+.domain-pill .dp-pct {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.domain-pill .dp-name {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 2px;
+}
+.domain-pill .dp-sub { font-size: 11px; opacity: 0.7; }
+
+.d1p { background: var(--d1bg); border-color: var(--d1); color: var(--d1); }
+.d2p { background: var(--d2bg); border-color: var(--d2); color: var(--d2); }
+.d3p { background: var(--d3bg); border-color: var(--d3); color: var(--d3); }
+.d4p { background: var(--d4bg); border-color: var(--d4); color: var(--d4); }
+
+/* ── SECTION ── */
+.section { margin-bottom: 3.5rem; }
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 1.2rem;
+}
+.section-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--muted2);
+  letter-spacing: 0.1em;
+  min-width: 36px;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.section-line { flex: 1; height: 1px; background: var(--border); }
+.section-domain {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  padding: 3px 8px;
+  border-radius: 3px;
+  font-weight: 500;
+}
+.sd1 { background: var(--d1bg); color: var(--d1); }
+.sd2 { background: var(--d2bg); color: var(--d2); }
+.sd3 { background: var(--d3bg); color: var(--d3); }
+.sd4 { background: var(--d4bg); color: var(--d4); }
+
+/* ── KEYWORD MAP ── */
+.kw-map {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.kw-header {
+  display: grid;
+  background: var(--surface2);
+  border-bottom: 1.5px solid var(--border);
+  padding: 0.5rem 1rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+.kw-header.three { grid-template-columns: 2fr 1.5fr 2fr; gap: 1rem; }
+.kw-header.four { grid-template-columns: 1.5fr 1.5fr 1fr 2fr; gap: 1rem; }
+
+.kw-row {
+  display: grid;
+  border-bottom: 1px solid var(--border);
+  padding: 0.7rem 1rem;
+  align-items: start;
+  gap: 1rem;
+}
+.kw-row:last-child { border-bottom: none; }
+.kw-row.three { grid-template-columns: 2fr 1.5fr 2fr; }
+.kw-row.four { grid-template-columns: 1.5fr 1.5fr 1fr 2fr; }
+.kw-row:nth-child(odd) { background: rgba(0,0,0,0.015); }
+
+.kw-keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.kw {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 3px;
+  border: 1px solid;
+  background: var(--amberbg);
+  border-color: #d4a000;
+  color: var(--amber);
+  font-weight: 500;
+}
+.kw.red { background: var(--redbg); border-color: #c44; color: var(--red); }
+.kw.green { background: var(--greenbg); border-color: #2a8a4a; color: var(--green); }
+.kw.blue { background: var(--bluebg); border-color: #1a6ab0; color: var(--blue); }
+.kw.purple { background: var(--purplebg); border-color: #7a3aaa; color: var(--purple); }
+.kw.teal { background: var(--tealbg); border-color: #1a7a7a; color: var(--teal); }
+.kw.gray { background: var(--surface2); border-color: var(--border2); color: var(--muted); }
+
+.kw-answer {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+.kw-why { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.kw-trap { font-size: 11px; font-style: italic; color: var(--red); margin-top: 3px; }
+.kw-trap::before { content: "⚠ Trap: "; font-weight: 600; }
+
+/* ── CARD GRID ── */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.cards.two { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); }
+.cards.three { grid-template-columns: repeat(3, 1fr); }
+
+.card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 1.1rem 1.2rem;
+  position: relative;
+  transition: box-shadow 0.2s;
+}
+.card:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+.card-accent {
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px; height: 100%;
+  border-radius: 10px 0 0 10px;
+}
+.ca-blue { background: var(--blue); }
+.ca-green { background: var(--green); }
+.ca-red { background: var(--red); }
+.ca-amber { background: #d48000; }
+.ca-purple { background: var(--purple); }
+.ca-teal { background: var(--teal); }
+
+.card-inner { padding-left: 0.6rem; }
+.card-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 3px;
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+.ct-blue { background: var(--bluebg); color: var(--blue); }
+.ct-green { background: var(--greenbg); color: var(--green); }
+.ct-red { background: var(--redbg); color: var(--red); }
+.ct-amber { background: var(--amberbg); color: var(--amber); }
+.ct-purple { background: var(--purplebg); color: var(--purple); }
+.ct-teal { background: var(--tealbg); color: var(--teal); }
+
+.card-name { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 0.4rem; }
+.card-desc { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+.card-desc strong { color: var(--text); font-weight: 600; }
+
+.card-tip {
+  margin-top: 0.7rem;
+  padding: 0.45rem 0.7rem;
+  border-left: 3px solid;
+  background: var(--surface2);
+  border-radius: 0 4px 4px 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+.ct-tip-blue { border-color: var(--blue); color: var(--blue); }
+.ct-tip-green { border-color: var(--green); color: var(--green); }
+.ct-tip-red { border-color: var(--red); color: var(--red); }
+.ct-tip-amber { border-color: #d48000; color: var(--amber); }
+.ct-tip-purple { border-color: var(--purple); color: var(--purple); }
+
+/* ── TRICKY Q BOX ── */
+.tricky-box {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.tricky-q {
+  background: var(--redbg);
+  border-bottom: 1px solid #e8c0c0;
+  padding: 0.8rem 1.1rem;
+  font-size: 13px;
+  font-weight: 600;
+  color: #5a0000;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.tricky-q::before { content: "Q"; font-family: 'JetBrains Mono', monospace; font-size: 10px; background: var(--red); color: white; padding: 1px 5px; border-radius: 3px; flex-shrink: 0; margin-top: 2px; }
+.tricky-wrong {
+  padding: 0.6rem 1.1rem;
+  background: #fff9f9;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--red);
+  display: flex;
+  gap: 8px;
+}
+.tricky-wrong::before { content: "✗ Common trap:"; font-weight: 700; font-family: 'JetBrains Mono', monospace; font-size: 10px; flex-shrink: 0; padding-top: 1px; }
+.tricky-right {
+  padding: 0.6rem 1.1rem;
+  background: #f8fff8;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--green);
+  display: flex;
+  gap: 8px;
+}
+.tricky-right::before { content: "✓ Correct answer:"; font-weight: 700; font-family: 'JetBrains Mono', monospace; font-size: 10px; flex-shrink: 0; padding-top: 1px; }
+.tricky-why {
+  padding: 0.6rem 1.1rem;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.55;
+  border-bottom: 1px solid var(--border);
+}
+.tricky-why strong { color: var(--text); font-weight: 600; }
+.tricky-why:last-child { border-bottom: none; }
+.tricky-key {
+  padding: 0.5rem 1.1rem;
+  font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--amber);
+  background: var(--amberbg);
+}
+.tricky-key::before { content: "KEY: "; font-weight: 700; }
+
+/* ── CONFUSION TABLE ── */
+.conf-table {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.conf-table th {
+  background: var(--surface2);
+  padding: 0.6rem 1rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  text-align: left;
+  border-bottom: 1.5px solid var(--border);
+}
+.conf-table td {
+  padding: 0.65rem 1rem;
+  font-size: 12.5px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.conf-table tr:last-child td { border-bottom: none; }
+.conf-table tr:nth-child(even) td { background: rgba(0,0,0,0.015); }
+.conf-table .service-a { color: var(--blue); font-weight: 600; }
+.conf-table .service-b { color: var(--purple); font-weight: 600; }
+.conf-table .use-a { color: var(--blue); font-size: 12px; }
+.conf-table .use-b { color: var(--purple); font-size: 12px; }
+.conf-table .diff { color: var(--muted); font-size: 12px; line-height: 1.5; }
+
+/* ── ALERT BOXES ── */
+.alert {
+  border-radius: 8px;
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 12px;
+  font-size: 13px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  border: 1.5px solid;
+}
+.alert-icon { font-size: 16px; flex-shrink: 0; }
+.alert-body {}
+.alert-title { font-weight: 700; font-size: 13px; margin-bottom: 3px; }
+.alert-desc { font-size: 12.5px; line-height: 1.5; }
+.alert-desc strong { font-weight: 600; }
+.alert-red { background: var(--redbg); border-color: #c44; color: #6a0000; }
+.alert-green { background: var(--greenbg); border-color: #2a8a4a; color: #0a3a1a; }
+.alert-blue { background: var(--bluebg); border-color: #1a6ab0; color: #0a2a4a; }
+.alert-amber { background: var(--amberbg); border-color: #c8a000; color: #4a2a00; }
+
+/* ── SQS SPECIAL TABLE ── */
+.sqs-table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--surface); border: 1.5px solid var(--border); border-radius: 10px; overflow: hidden; }
+.sqs-table th { background: var(--surface2); padding: 0.6rem 1rem; font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); text-align: left; border-bottom: 1.5px solid var(--border); }
+.sqs-table td { padding: 0.7rem 1rem; font-size: 12.5px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.sqs-table tr:last-child td { border-bottom: none; }
+.param { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: var(--purple); }
+.param-action { color: var(--muted); font-size: 12px; }
+.param-exam { font-size: 11.5px; color: var(--amber); font-style: italic; }
+
+/* ── TWO COL LAYOUT ── */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+/* ── SECURITY TABLE ── */
+.sec-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; }
+
+/* ── FOOTER ── */
+.footer {
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--text);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.footer-text { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); }
+.footer-badge { background: var(--text); color: var(--bg); font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 4px 10px; border-radius: 4px; }
+
+/* ── PRINT HINT ── */
+.print-note { background: var(--amberbg); border: 1px solid #c8a000; border-radius: 8px; padding: 0.7rem 1rem; margin-bottom: 2.5rem; font-size: 12.5px; color: var(--amber); }
+.print-note strong { font-weight: 700; }
+
+@media (max-width: 768px) {
+  .domains { grid-template-columns: repeat(2, 1fr); }
+  .two-col, .three-col { grid-template-columns: 1fr; }
+  .cards.three { grid-template-columns: 1fr; }
+  .kw-row.four { grid-template-columns: 1fr; }
+  .kw-header.four { display: none; }
+  .header { grid-template-columns: 1fr; }
+  .header-badges { justify-content: flex-start; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <div class="header-eyebrow">DEA-C01 · AWS Certified</div>
+    <h1>Data Engineer Associate<br>Complete Cheat Sheet</h1>
+  </div>
+  <div class="header-badges">
+    <span class="hbadge hb-score">Pass: 720/1000</span>
+    <span class="hbadge hb-q">65 Questions</span>
+    <span class="hbadge hb-q">130 Minutes</span>
+    <span class="hbadge hb-q">$150 USD</span>
+  </div>
+</div>
+
+<div class="print-note"><strong>How to use this sheet:</strong> The keyword mapping tables show which exam keywords → which AWS service. The "Tricky Questions" section shows common traps and how to avoid them. The confusion tables show look-alike services side-by-side.</div>
+
+<!-- DOMAIN OVERVIEW -->
+<div class="domains">
+  <div class="domain-pill d1p">
+    <div class="dp-pct">34%</div>
+    <div class="dp-name">Domain 1</div>
+    <div class="dp-sub">Data Ingestion &amp; Transformation</div>
+  </div>
+  <div class="domain-pill d2p">
+    <div class="dp-pct">26%</div>
+    <div class="dp-name">Domain 2</div>
+    <div class="dp-sub">Data Store Management</div>
+  </div>
+  <div class="domain-pill d3p">
+    <div class="dp-pct">22%</div>
+    <div class="dp-name">Domain 3</div>
+    <div class="dp-sub">Data Operations &amp; Support</div>
+  </div>
+  <div class="domain-pill d4p">
+    <div class="dp-pct">18%</div>
+    <div class="dp-name">Domain 4</div>
+    <div class="dp-sub">Data Security &amp; Governance</div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SECTION 1: MASTER KEYWORD MAP -->
+<!-- ════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-head">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Master keyword → service map</h2>
+    <div class="section-line"></div>
+  </div>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:1rem;">When you see a keyword in the question, map it directly to the service. This is the most powerful exam technique.</p>
+
+  <div class="kw-map">
+    <div class="kw-header three"><span>Keywords in the question</span><span>Answer is this service</span><span>Why (plain English)</span></div>
+
+    <div class="kw-row three">
+      <div class="kw-keywords"><span class="kw blue">real-time</span><span class="kw blue">sub-second</span><span class="kw blue">live stream</span><span class="kw blue">IoT telemetry</span><span class="kw blue">clickstream</span></div>
+      <div class="kw-answer">Kinesis Data Streams</div>
+      <div class="kw-why">Only truly real-time ingestion. Millisecond latency. Serverless services (Firehose, Glue, Lambda) cannot qualify for real-time.</div>
+    </div>
+
+    <div class="kw-row three">
+      <div class="kw-keywords"><span class="kw">near real-time</span><span class="kw">buffer</span><span class="kw">deliver to S3</span><span class="kw">deliver to Redshift</span><span class="kw">60 seconds</span></div>
+      <div class="kw-answer">Kinesis Data Firehose</div>
+      <div class="kw-why">Buffers data (60s min) then delivers to S3/Redshift/OpenSearch. NOT real-time. Fully managed, no shard management.</div>
+    </div>
+
+    <div class="kw-row three">
+      <div class="kw-keywords"><span class="kw green">ETL</span><span class="kw green">transform data</span><span class="kw green">catalog</span><span class="kw green">crawler</span><span class="kw green">discover schema</span></div>
+      <div class="kw-answer">AWS Glue</div>
+      <div class="kw-why">Serverless ETL. Crawlers discover schemas. Data Catalog stores metadata. Glue jobs run Spark/Python transformations.</div>
+    </div>
+
+    <div class="kw-row three">
+      <div class="kw-keywords"><span class="kw green">data lake governance</span><span class="kw green">row-level security</span><span class="kw green">column-level access</span><span class="kw green">fine-grained</span><span class="kw green">centralized access</span></div>
+      <div class="kw-answer">AWS Lake Formation</div>
+      <div class="kw-why">Governs S3 data lake with fine-grained (row/column) permissions. Works with Glue Catalog. The "IAM on steroids for data lakes."</div>
+    </div>
+
+    <div class="kw-row three">
+      <div class="kw-keywords"><span class="kw">query S3</span><span class="kw">serverless SQL</span><span class="kw">one-time query</span><span class="kw">ad-hoc query</span><span class="kw">pay per query</span></div>
+      <div class="kw-answer">Amazon Athena</div>
+      <div class="kw-why">Query S3 data with SQL. No infrastructure. Pay per TB scanned. Most cost-effective for ad-hoc queries. Use Parquet to reduce cost.</div>
+    </div>
+
+    <div class="kw-row three">
+      <div class="kw-keywords"><span class="kw red">large-scale Spark</span><span class="kw red">Hadoop</span><span class="kw red">big data processing</span><span class="kw red">custom cluster</span><span class="kw red">HBase</span><span class="kw red">Hive</span></div>
+      <div class="kw-answer">Amazon EMR</div>
+      <div class="kw-why">Managed Hadoop/Spark clusters. Use when you need custom code, complex transforms, or Hadoop ecosystem tools. More control than Glue.</div>
+    </div>
+
+    <div class="kw-row three">
+      <div class="kw-keywords"><span class="kw purple">data warehouse</span><span class="kw purple">OLAP</span><span class="kw purple">petabyte scale</span><span class="kw purple">BI queries</span><span class="kw purple">columnar</span><span class="kw purple">SQL analytics</span></div>
+      <div class="kw-answer">Amazon Redshift</div>
+      <div class="kw-why">Cloud data warehouse. Columnar storage. Run complex SQL analytics at petabyte scale. Preferred over DynamoDB for analytics unless low-latency key/value is required.</div>
+    </div>
+
+    <div class="kw-row three">
+      <div class="kw-keywords"><span class="kw teal">SaaS integration</span><span class="kw teal">Salesforce</span><span class="kw teal">ServiceNow</span><span class="kw teal">Marketo</span><span class="kw teal">Google Analytics</span><span class="kw teal">Zendesk</span></div>
+      <div class="kw-answer">Amazon AppFlow</div>
+      <div class="kw-why">No-code integration between AWS and 3rd-party SaaS apps. Any time you see a SaaS product name in the question, pick AppFlow.</div>
+    </div>
+
+    <div class="kw-row three">
+      <div class="kw-keywords"><span class="kw">third-party datasets</span><span class="kw">subscribe to data</span><span class="kw">data marketplace</span><span class="kw">external data feed</span></div>
+      <div class="kw-answer">AWS Data Exchange</div>
+      <div class="kw-why">Marketplace for buying/selling datasets. Not for your own data — for accessing external, third-party datasets with minimal operational effort.</div>
+    </div>
+
+    <div class="kw-row three">
+      <div class="kw-keywords"><span class="kw blue">logs</span><span class="kw blue">metrics</span><span class="kw blue">alarms</span><span class="kw blue">monitor pipeline</span><span class="kw blue">dashboards</span><span class="kw blue">alerts</span></div>
+      <div class="kw-answer">Amazon CloudWatch</div>
+      <div class="kw-why">Default for logging and monitoring everything on AWS. CloudWatch Logs = log storage. Metrics = performance data. Alarms = threshold-based triggers.</div>
+    </div>
+
+    <div class="kw-row three">
+      <div class="kw-keywords"><span class="kw red">API calls audit</span><span class="kw red">who did what</span><span class="kw red">account activity</span><span class="kw red">API history</span><span class="kw red">compliance audit</span></div>
+      <div class="kw-answer">AWS CloudTrail</div>
+      <div class="kw-why">Records every API call made in your AWS account. Who called what API, when, from where. For auditing and compliance. NOT for application metrics.</div>
+    </div>
+
+    <div class="kw-row three">
+      <div class="kw-keywords"><span class="kw green">encrypt</span><span class="kw green">encryption at rest</span><span class="kw green">key rotation</span><span class="kw green">manage keys</span><span class="kw green">CMK</span></div>
+      <div class="kw-answer">AWS KMS</div>
+      <div class="kw-why">Always pick KMS for encryption unless explicitly ruled out. Integrates with S3, Redshift, Glue, Kinesis, DynamoDB, RDS, and more.</div>
+    </div>
+
+    <div class="kw-row three">
+      <div class="kw-keywords"><span class="kw">detect PII</span><span class="kw">scan S3 for sensitive data</span><span class="kw">identify sensitive data</span></div>
+      <div class="kw-answer">Amazon Macie</div>
+      <div class="kw-why">Detects PII (names, SSNs, credit cards) in S3 using ML. ONLY detects — does NOT redact. For redaction: use Glue Sensitive Data Detection or S3 Object Lambda.</div>
+    </div>
+
+    <div class="kw-row three">
+      <div class="kw-keywords"><span class="kw red">redact PII</span><span class="kw red">obfuscate PII in ETL</span><span class="kw red">mask sensitive data</span><span class="kw red">replace PII in pipeline</span></div>
+      <div class="kw-answer">Glue Sensitive Data Detection</div>
+      <div class="kw-why">Glue's built-in transform that finds AND redacts PII during ETL. Macie can only detect, not redact. This is the only in-pipeline PII redaction option.</div>
+    </div>
+
+    <div class="kw-row three">
+      <div class="kw-keywords"><span class="kw blue">workflow orchestration</span><span class="kw blue">multi-service pipeline</span><span class="kw blue">error handling</span><span class="kw blue">retries</span><span class="kw blue">state machine</span></div>
+      <div class="kw-answer">AWS Step Functions</div>
+      <div class="kw-why">Orchestrate workflows across multiple AWS services. Has built-in retries, error catching, parallel execution, wait states. Use when pipeline spans multiple services.</div>
+    </div>
+
+    <div class="kw-row three">
+      <div class="kw-keywords"><span class="kw purple">schedule ETL</span><span class="kw purple">Glue-only pipeline</span><span class="kw purple">trigger crawlers</span><span class="kw purple">chain Glue jobs</span></div>
+      <div class="kw-answer">AWS Glue Workflow / Triggers</div>
+      <div class="kw-why">When the entire pipeline is Glue + S3 only, Glue Workflow beats Step Functions for simplicity. Glue Triggers start jobs/crawlers on schedule or events.</div>
+    </div>
+
+    <div class="kw-row three">
+      <div class="kw-keywords"><span class="kw teal">Apache Kafka</span><span class="kw teal">managed Kafka</span><span class="kw teal">MSK</span><span class="kw teal">Kafka topics</span><span class="kw teal">Kafka ACL</span></div>
+      <div class="kw-answer">Amazon MSK</div>
+      <div class="kw-why">Managed Kafka on AWS. Use Kafka ACLs for access control. MSK is often compared with Kinesis — pick MSK when Kafka compatibility or existing Kafka code is mentioned.</div>
+    </div>
+
+    <div class="kw-row three">
+      <div class="kw-keywords"><span class="kw">Apache Flink</span><span class="kw">stateful stream processing</span><span class="kw">windowing</span><span class="kw">complex event processing</span></div>
+      <div class="kw-answer">Amazon Managed Service for Apache Flink</div>
+      <div class="kw-why">Managed Apache Flink for complex stateful stream processing. More powerful than Kinesis Data Streams for aggregations, windowing, and joins on streams.</div>
+    </div>
+
+    <div class="kw-row three">
+      <div class="kw-keywords"><span class="kw red">migrate database</span><span class="kw red">on-prem to AWS</span><span class="kw red">replicate database</span><span class="kw red">CDC</span><span class="kw red">schema conversion</span></div>
+      <div class="kw-answer">AWS DMS + SCT</div>
+      <div class="kw-why">DMS = moves data. SCT = converts schema (Oracle → PostgreSQL). Use both together for heterogeneous migrations. DMS also does ongoing CDC replication.</div>
+    </div>
+
+    <div class="kw-row three">
+      <div class="kw-keywords"><span class="kw green">event-driven trigger</span><span class="kw green">schedule</span><span class="kw green">cron</span><span class="kw green">react to S3 upload</span><span class="kw green">route events</span></div>
+      <div class="kw-answer">Amazon EventBridge</div>
+      <div class="kw-why">Event bus for routing events between AWS services and 3rd-party apps. Schedule with cron/rate expressions. S3 event notifications + EventBridge for file-arrival triggers.</div>
+    </div>
+
+    <div class="kw-row three">
+      <div class="kw-keywords"><span class="kw blue">no-code data prep</span><span class="kw blue">visual transformations</span><span class="kw blue">250+ transforms</span><span class="kw blue">data quality rules</span><span class="kw blue">recipe</span></div>
+      <div class="kw-answer">AWS Glue DataBrew</div>
+      <div class="kw-why">Visual, no-code data preparation. Recipes = transformation steps. Quality rules = data quality checks. Use for analysts who don't write ETL code.</div>
+    </div>
+
+    <div class="kw-row three">
+      <div class="kw-keywords"><span class="kw">full-text search</span><span class="kw">search engine</span><span class="kw">log analytics</span><span class="kw">Kibana</span><span class="kw">Elasticsearch</span><span class="kw">dashboards on logs</span></div>
+      <div class="kw-answer">Amazon OpenSearch Service</div>
+      <div class="kw-why">Managed Elasticsearch/OpenSearch. Use for log analytics, full-text search, and operational dashboards. NOT for SQL analytics — that's Redshift or Athena.</div>
+    </div>
+
+    <div class="kw-row three">
+      <div class="kw-keywords"><span class="kw purple">BI dashboards</span><span class="kw purple">business intelligence</span><span class="kw purple">visualize data</span><span class="kw purple">SPICE</span><span class="kw purple">self-service analytics</span></div>
+      <div class="kw-answer">Amazon QuickSight</div>
+      <div class="kw-why">Serverless BI tool. SPICE = in-memory engine for fast dashboards. Connect to Athena, Redshift, S3. NOT for real-time dashboards — serverless = not real-time.</div>
+    </div>
+
+    <div class="kw-row three">
+      <div class="kw-keywords"><span class="kw teal">low-latency key/value</span><span class="kw teal">NoSQL</span><span class="kw teal">single-digit ms</span><span class="kw teal">TTL</span><span class="kw teal">DynamoDB Streams</span></div>
+      <div class="kw-answer">Amazon DynamoDB</div>
+      <div class="kw-why">NoSQL key/value store. Use ONLY when low-latency lookups are needed. NOT for complex analytics — use Redshift/Athena for that. DynamoDB Streams = change events.</div>
+    </div>
+
+    <div class="kw-row three">
+      <div class="kw-keywords"><span class="kw red">Airflow</span><span class="kw red">DAG</span><span class="kw red">managed Airflow</span><span class="kw red">complex dependencies</span><span class="kw red">MWAA</span></div>
+      <div class="kw-answer">Amazon MWAA</div>
+      <div class="kw-why">Managed Workflows for Apache Airflow. Use when you already have Airflow DAGs or need complex multi-step orchestration with rich dependency management.</div>
+    </div>
+
+    <div class="kw-row three">
+      <div class="kw-keywords"><span class="kw">point-to-point integration</span><span class="kw">enrich event</span><span class="kw">filter event</span><span class="kw">one source one target</span></div>
+      <div class="kw-answer">EventBridge Pipes</div>
+      <div class="kw-why">For point-to-point event routing with optional filtering and enrichment. NOT for fan-out (use EventBridge rules for that). One source → one target only.</div>
+    </div>
+
+    <div class="kw-row three">
+      <div class="kw-keywords"><span class="kw green">query external database from Redshift</span><span class="kw green">join RDS with Redshift</span><span class="kw green">live RDS data in warehouse</span></div>
+      <div class="kw-answer">Redshift Federated Query</div>
+      <div class="kw-why">Query live data in RDS/Aurora PostgreSQL directly from Redshift without copying data. Combine transactional + warehouse data in one SQL query.</div>
+    </div>
+
+    <div class="kw-row three">
+      <div class="kw-keywords"><span class="kw blue">query S3 from Redshift</span><span class="kw blue">external table on S3</span><span class="kw blue">data lake + warehouse</span></div>
+      <div class="kw-answer">Redshift Spectrum</div>
+      <div class="kw-why">Query S3 data directly from Redshift without loading it. Combines data lake (S3) with data warehouse (Redshift). Uses external tables defined in Glue Catalog.</div>
+    </div>
+
+    <div class="kw-row three">
+      <div class="kw-keywords"><span class="kw purple">transfer files to AWS</span><span class="kw purple">SFTP</span><span class="kw purple">FTP</span><span class="kw purple">FTPS</span><span class="kw purple">AS2</span><span class="kw purple">file gateway</span></div>
+      <div class="kw-answer">AWS Transfer Family</div>
+      <div class="kw-why">Managed SFTP/FTP/AS2 server that delivers files directly to S3 or EFS. For migrating legacy file transfer workflows to AWS without changing the protocol.</div>
+    </div>
+
+    <div class="kw-row three">
+      <div class="kw-keywords"><span class="kw">deduplicate records</span><span class="kw">fuzzy matching</span><span class="kw">entity resolution</span><span class="kw">match without ID</span></div>
+      <div class="kw-answer">Glue FindMatches ML</div>
+      <div class="kw-why">ML-based transform that finds duplicate/matching records without needing a unique identifier. Uses ML to learn what "matching" means from examples.</div>
+    </div>
+
+    <div class="kw-row three">
+      <div class="kw-keywords"><span class="kw teal">model governance</span><span class="kw teal">ML lineage</span><span class="kw teal">audit ML pipeline</span><span class="kw teal">reproducibility</span></div>
+      <div class="kw-answer">SageMaker ML Lineage Tracking</div>
+      <div class="kw-why">Tracks the entire ML workflow: what data was used, what code ran, what model was produced. Use for model governance and audit trails in ML pipelines.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SECTION 2: TRICKY QUESTION PATTERNS -->
+<!-- ════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-head">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Tricky question patterns — common traps</h2>
+    <div class="section-line"></div>
+  </div>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:1.2rem;">These are the exact question patterns that confuse candidates. Learn the trap, learn the answer.</p>
+
+  <div class="tricky-box">
+    <div class="tricky-q">Question mentions "real-time" ingestion into Redshift from Kinesis — asks for LEAST operational overhead</div>
+    <div class="tricky-wrong">Using Kinesis → S3 → COPY into Redshift (S3 staging step = not real-time)</div>
+    <div class="tricky-right">Redshift Streaming Ingestion — creates materialized views directly on top of Kinesis Data Streams</div>
+    <div class="tricky-why">The COPY command via S3 is batch, not real-time. <strong>Redshift Streaming Ingestion</strong> (auto-refresh materialized views on Kinesis) is the only real near-real-time path into Redshift with minimal overhead.</div>
+    <div class="tricky-key">If S3 + COPY is in the answer = it's NOT real-time</div>
+  </div>
+
+  <div class="tricky-box">
+    <div class="tricky-q">Question asks to integrate third-party datasets with LEAST operational overhead</div>
+    <div class="tricky-wrong">Using AWS Glue ETL to pull data from external APIs</div>
+    <div class="tricky-right">AWS Data Exchange — subscribe to the dataset directly</div>
+    <div class="tricky-why"><strong>AWS Data Exchange</strong> is a managed marketplace. Zero ETL code needed. Kinesis Data Streams cannot pull from CodeCommit or ECR — those are distractor options.</div>
+    <div class="tricky-key">"Third-party dataset" + "least overhead" = AWS Data Exchange, not Glue or Kinesis</div>
+  </div>
+
+  <div class="tricky-box">
+    <div class="tricky-q">Company needs centralized data governance for a data mesh with row/column-level access control</div>
+    <div class="tricky-wrong">AWS Glue DataBrew for governance (DataBrew is for transformations, not governance)</div>
+    <div class="tricky-right">AWS Lake Formation + S3 + Athena for the data mesh</div>
+    <div class="tricky-why"><strong>Lake Formation</strong> is the governance layer. It provides row/column-level permissions on S3 data. DataBrew is for no-code transformation, not access control. S3 + Athena is the typical serverless data mesh pattern.</div>
+    <div class="tricky-key">Governance/access control on data lake = Lake Formation. DataBrew = transformation only</div>
+  </div>
+
+  <div class="tricky-box">
+    <div class="tricky-q">Question says: "detect AND obfuscate PII with least operational effort"</div>
+    <div class="tricky-wrong">Amazon Macie (only detects, never redacts)</div>
+    <div class="tricky-right">Glue Studio "Detect PII" transform (finds + redacts inline during ETL)</div>
+    <div class="tricky-why"><strong>Macie</strong> scans S3 and alerts you about PII — it cannot change the data. <strong>Glue's Detect PII transform</strong> finds and redacts in the same pipeline step. The keyword "obfuscate" or "redact" rules out Macie completely.</div>
+    <div class="tricky-key">"Redact/obfuscate PII" ≠ Macie. Macie = detect only. Glue = detect + redact</div>
+  </div>
+
+  <div class="tricky-box">
+    <div class="tricky-q">Data engineer needs to query data from both RDS and Redshift in a SINGLE SQL query without moving data</div>
+    <div class="tricky-wrong">Copying RDS data into Redshift first, then querying</div>
+    <div class="tricky-right">Redshift Federated Query — directly query RDS/Aurora from Redshift</div>
+    <div class="tricky-why"><strong>Federated Query</strong> lets Redshift send queries to external databases (RDS/Aurora PostgreSQL) without loading data. Great for combining live transactional data with historical warehouse data in one query.</div>
+    <div class="tricky-key">"Query RDS from Redshift without copying" = Federated Query</div>
+  </div>
+
+  <div class="tricky-box">
+    <div class="tricky-q">Query S3 data using SQL without loading into Redshift, from within Redshift</div>
+    <div class="tricky-wrong">Federated Query (that's for querying RDS, not S3)</div>
+    <div class="tricky-right">Redshift Spectrum — external table on S3, query from Redshift</div>
+    <div class="tricky-why"><strong>Spectrum</strong> is for S3. <strong>Federated Query</strong> is for RDS/Aurora. Easy to confuse — remember: Spectrum = S3, Federated = relational DB. Both avoid data movement.</div>
+    <div class="tricky-key">Redshift → S3 (no load) = Spectrum. Redshift → RDS (no copy) = Federated Query</div>
+  </div>
+
+  <div class="tricky-box">
+    <div class="tricky-q">A Glue crawler creates multiple tables from an S3 prefix — how do you make it create ONE table?</div>
+    <div class="tricky-wrong">Adding exclude patterns or creating custom classifiers</div>
+    <div class="tricky-right">Ensure all files use the same schema, format, AND compression type</div>
+    <div class="tricky-why">Glue Crawler creates a new table whenever it detects a different schema, file format, or compression. The fix is data consistency: all files must match on all three properties. This is a very specific trick the exam tests.</div>
+    <div class="tricky-key">One table = same schema + same format + same compression in all files</div>
+  </div>
+
+  <div class="tricky-box">
+    <div class="tricky-q">Pipeline is Glue + S3 only — what to use for orchestration vs. multi-service pipeline?</div>
+    <div class="tricky-wrong">Always using Step Functions (Step Functions is overkill for Glue-only)</div>
+    <div class="tricky-right">Glue Workflow for Glue-only. Step Functions for multi-service pipelines.</div>
+    <div class="tricky-why"><strong>Glue Workflow</strong> is simpler and natively built for Glue ETL orchestration. <strong>Step Functions</strong> is the answer when you have Lambda, SNS, DynamoDB, or other services mixed in. The exam deliberately presents both as options.</div>
+    <div class="tricky-key">Glue-only = Glue Workflow. Any other service = Step Functions</div>
+  </div>
+
+  <div class="tricky-box">
+    <div class="tricky-q">Web-based trading app needs to run SQL on Redshift without persistent DB connection</div>
+    <div class="tricky-wrong">JDBC/ODBC connections (require persistent connection management)</div>
+    <div class="tricky-right">Redshift Data API — no persistent connection needed</div>
+    <div class="tricky-why"><strong>Redshift Data API</strong> is HTTP-based, async, and doesn't need a persistent connection. Perfect for Lambda functions or web apps calling Redshift on-demand. JDBC/ODBC require connection pools which add operational complexity.</div>
+    <div class="tricky-key">"No persistent connection" + Redshift = Redshift Data API</div>
+  </div>
+
+  <div class="tricky-box">
+    <div class="tricky-q">What's the most cost-effective format for querying large datasets in S3?</div>
+    <div class="tricky-wrong">CSV (row-based, scans everything), ORC (not AWS-preferred), JSON (verbose)</div>
+    <div class="tricky-right">Apache Parquet with partitioning</div>
+    <div class="tricky-why">Parquet is columnar — Athena reads only the columns you query, not entire rows. With partitioning (e.g., by date), Athena skips irrelevant partitions entirely. This combination reduces both cost (TB scanned) and query time dramatically.</div>
+    <div class="tricky-key">"Query-efficient" + "cost-effective" = Parquet + partitions. Always.</div>
+  </div>
+
+  <div class="tricky-box">
+    <div class="tricky-q">S3 data with PII — need country-level access control for analysts in different countries</div>
+    <div class="tricky-wrong">Creating separate S3 buckets per country (high overhead), or IAM roles with bucket policies (can't do row-level)</div>
+    <div class="tricky-right">Register S3 in Lake Formation → use row-level security with LF-tags</div>
+    <div class="tricky-why"><strong>Lake Formation row-level security</strong> restricts which rows each user sees based on identity. Creating separate buckets or Redshift views per country is high operational overhead. Lake Formation is the low-overhead, centralized solution.</div>
+    <div class="tricky-key">Row-level data access control = Lake Formation, not bucket policies or Redshift views</div>
+  </div>
+
+  <div class="tricky-box">
+    <div class="tricky-q">Question asks for Kinesis vs MSK — which to pick?</div>
+    <div class="tricky-wrong">Picking MSK just because it says "streaming"</div>
+    <div class="tricky-right">Kinesis for native AWS streaming. MSK when Kafka ecosystem/compatibility is mentioned.</div>
+    <div class="tricky-why">If the question mentions <strong>Kafka, existing Kafka code, Kafka topics/ACLs, or Kafka ecosystem tools</strong>, pick MSK. If it's a general AWS streaming scenario with no Kafka mention, pick Kinesis Data Streams (fully managed, no cluster).</div>
+    <div class="tricky-key">Kafka keyword = MSK. No Kafka keyword = Kinesis Data Streams</div>
+  </div>
+
+  <div class="tricky-box">
+    <div class="tricky-q">Question asks "LEAST operational overhead" for data transformation</div>
+    <div class="tricky-wrong">Building custom Lambda functions with transformation code (more code = more overhead)</div>
+    <div class="tricky-right">AWS Glue Studio or Glue DataBrew (visual, managed, less code)</div>
+    <div class="tricky-why">"Least operational overhead" always points to <strong>fully managed services</strong>. Custom code = more overhead. Glue Studio (visual ETL) and DataBrew (no-code) beat hand-crafted Lambda pipelines. Watch for this phrase — it's a major hint.</div>
+    <div class="tricky-key">"Least operational overhead" = most managed service, least custom code</div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SECTION 3: CONFUSION PAIRS -->
+<!-- ════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-head">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Look-alike services — side-by-side comparison</h2>
+    <div class="section-line"></div>
+  </div>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:1.2rem;">These service pairs are intentionally put as distractors together in answer choices. Know the exact difference.</p>
+
+  <table class="conf-table" style="margin-bottom:12px;">
+    <thead>
+      <tr><th>Service A</th><th>Use A when</th><th>Service B</th><th>Use B when</th><th>The key difference</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="service-a">Kinesis Data Streams</span></td>
+        <td class="use-a">True real-time (ms latency), need to replay, multiple consumers</td>
+        <td><span class="service-b">Kinesis Data Firehose</span></td>
+        <td class="use-b">Near real-time delivery to S3/Redshift/OpenSearch, fully managed buffering</td>
+        <td class="diff">Streams = real-time, you manage consumers. Firehose = near real-time, fully managed delivery. Firehose buffers 60s minimum.</td>
+      </tr>
+      <tr>
+        <td><span class="service-a">AWS Glue</span></td>
+        <td class="use-a">Serverless ETL with Spark, schema discovery, data catalog, batch transforms</td>
+        <td><span class="service-b">Amazon EMR</span></td>
+        <td class="use-b">Custom Hadoop/Spark jobs, full cluster control, complex big data processing, Hive/HBase</td>
+        <td class="diff">Glue = serverless, managed, simpler. EMR = full cluster, more complex, more control. If question says "custom Spark" or "Hadoop ecosystem" = EMR.</td>
+      </tr>
+      <tr>
+        <td><span class="service-a">Amazon Athena</span></td>
+        <td class="use-a">Ad-hoc/one-time SQL queries on S3, pay per TB scanned, no infrastructure</td>
+        <td><span class="service-b">Amazon Redshift</span></td>
+        <td class="use-b">Complex, repeated BI queries, data warehouse, petabyte-scale analytics, JOIN-heavy</td>
+        <td class="diff">Athena = serverless, pay-per-query, best for occasional queries. Redshift = provisioned warehouse, better for repeated queries and large-scale OLAP.</td>
+      </tr>
+      <tr>
+        <td><span class="service-a">S3 Select</span></td>
+        <td class="use-a">Filter one S3 object using SQL (retrieve a subset of a single file)</td>
+        <td><span class="service-b">Amazon Athena</span></td>
+        <td class="use-b">Query many S3 objects, multiple sources, JOINs, aggregations</td>
+        <td class="diff">S3 Select = 1 object at a time, simple filters. Athena = many objects, complex SQL, federated queries. Athena is more cost-effective at scale.</td>
+      </tr>
+      <tr>
+        <td><span class="service-a">AWS Glue DataBrew</span></td>
+        <td class="use-a">No-code data prep for analysts, visual recipe-based transformations, data quality rules</td>
+        <td><span class="service-b">AWS Glue Studio</span></td>
+        <td class="use-b">Visual drag-and-drop ETL pipeline builder for engineers, Spark-based, more powerful</td>
+        <td class="diff">DataBrew = business analysts, no-code, 250+ built-in transforms. Glue Studio = data engineers, visual Spark ETL with more power and flexibility.</td>
+      </tr>
+      <tr>
+        <td><span class="service-a">AWS Glue Workflow</span></td>
+        <td class="use-a">Orchestrate Glue jobs + crawlers only (Glue-only pipelines)</td>
+        <td><span class="service-b">AWS Step Functions</span></td>
+        <td class="use-b">Orchestrate multi-service pipelines (Lambda, SNS, EMR, DynamoDB + Glue together)</td>
+        <td class="diff">Workflow = simpler, Glue-specific. Step Functions = general-purpose, supports any AWS service, retries, error handling, parallel steps.</td>
+      </tr>
+      <tr>
+        <td><span class="service-a">AWS Lake Formation</span></td>
+        <td class="use-a">Fine-grained access control (row/column) for S3 data lake, centralized governance</td>
+        <td><span class="service-b">AWS Glue (Data Catalog)</span></td>
+        <td class="use-b">Schema discovery, metadata storage, table definitions for ETL jobs</td>
+        <td class="diff">Both work together — Glue Catalog stores the schema, Lake Formation secures it with permissions. Governance = Lake Formation. Metadata = Glue Catalog.</td>
+      </tr>
+      <tr>
+        <td><span class="service-a">Amazon Macie</span></td>
+        <td class="use-a">Scan S3 to detect/alert about PII — does NOT modify data</td>
+        <td><span class="service-b">Glue Sensitive Data Detection</span></td>
+        <td class="use-b">Find AND redact PII during Glue ETL jobs</td>
+        <td class="diff">Macie = passive (detect + alert only). Glue = active (detect + redact in pipeline). If question says "redact" = Glue. If "identify/alert" = Macie.</td>
+      </tr>
+      <tr>
+        <td><span class="service-a">Redshift Spectrum</span></td>
+        <td class="use-a">Query S3 data using Redshift SQL without loading data into Redshift</td>
+        <td><span class="service-b">Redshift Federated Query</span></td>
+        <td class="use-b">Query live RDS/Aurora PostgreSQL from Redshift without copying data</td>
+        <td class="diff">Spectrum = S3 as external table. Federated = RDS/Aurora as external source. Both avoid data movement but from different sources.</td>
+      </tr>
+      <tr>
+        <td><span class="service-a">CloudWatch</span></td>
+        <td class="use-a">Application metrics, logs, alarms, dashboards, monitoring pipeline performance</td>
+        <td><span class="service-b">CloudTrail</span></td>
+        <td class="use-b">API call history, who-did-what audit trail, compliance logging</td>
+        <td class="diff">CloudWatch = what's happening in your app. CloudTrail = who did what API call. Monitoring = CloudWatch. Auditing = CloudTrail. Easy to confuse — nail this.</td>
+      </tr>
+      <tr>
+        <td><span class="service-a">Amazon MSK</span></td>
+        <td class="use-a">When Kafka is mentioned, need Kafka ecosystem compatibility, existing Kafka code</td>
+        <td><span class="service-b">Kinesis Data Streams</span></td>
+        <td class="use-b">Fully managed AWS streaming with no cluster management, simpler setup</td>
+        <td class="diff">MSK = Kafka-compatible, you still manage topics/partitions. Kinesis = AWS-native, simpler, no Kafka knowledge needed. No Kafka mention = Kinesis.</td>
+      </tr>
+      <tr>
+        <td><span class="service-a">AWS DMS</span></td>
+        <td class="use-a">Migrate data from one database to another (on-prem to cloud, or between DB engines)</td>
+        <td><span class="service-b">AWS DataSync</span></td>
+        <td class="use-b">Move files from on-prem NFS/SMB file systems to S3/EFS (file-level data transfer)</td>
+        <td class="diff">DMS = database migration (rows/tables). DataSync = file system migration (files/objects). Exam often presents both as options for on-prem to AWS transfers.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SECTION 4: DATA FORMAT GUIDE -->
+<!-- ════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-head">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Data formats, storage, and lifecycle</h2>
+    <div class="section-line"></div>
+    <span class="section-domain sd2">Domain 2</span>
+  </div>
+
+  <div class="two-col" style="margin-bottom:12px;">
+    <div class="alert alert-green">
+      <span class="alert-icon">✓</span>
+      <div class="alert-body">
+        <div class="alert-title">Apache Parquet — always the right answer</div>
+        <div class="alert-desc">Columnar format. Reads only columns you need. Works with Athena, Glue, Redshift Spectrum, EMR. With partitioning, Athena skips irrelevant data = lower cost. <strong>This is the answer for any "query-efficient" or "reduce scan cost" question.</strong></div>
+      </div>
+    </div>
+    <div class="alert alert-red">
+      <span class="alert-icon">✗</span>
+      <div class="alert-body">
+        <div class="alert-title">CSV / JSON / Avro / ORC — eliminate these</div>
+        <div class="alert-desc"><strong>CSV</strong> = row-based, scans all columns. <strong>JSON</strong> = verbose, slow. <strong>Avro</strong> = row-based (good for write-heavy, bad for analytics). <strong>ORC</strong> = columnar but not AWS-preferred. Never pick these for "query-efficient" questions.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cards three" style="margin-bottom:12px;">
+    <div class="card">
+      <div class="card-accent ca-blue"></div>
+      <div class="card-inner">
+        <span class="card-tag ct-blue">S3 Lifecycle</span>
+        <div class="card-name">Storage tier progression</div>
+        <div class="card-desc"><strong>Standard</strong> → frequently accessed. <strong>Standard-IA</strong> → infrequently accessed (monthly). <strong>Glacier Instant</strong> → rare access, ms retrieval. <strong>Glacier Flexible</strong> → archive, hours retrieval. <strong>Deep Archive</strong> → cheapest, 12hr retrieval.</div>
+        <div class="card-tip ct-tip-blue">Exam tip: "archive old data automatically" = S3 Lifecycle policy. "Access patterns unknown" = Intelligent Tiering.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent ca-green"></div>
+      <div class="card-inner">
+        <span class="card-tag ct-green">S3 Intelligent Tiering</span>
+        <div class="card-name">Unpredictable access patterns</div>
+        <div class="card-desc">Automatically moves objects between <strong>frequent, infrequent, and archive</strong> tiers based on usage. Zero performance impact, zero operational overhead. Small monthly monitoring fee but saves on storage when access is unpredictable.</div>
+        <div class="card-tip ct-tip-green">Trigger: "access patterns vary" or "unknown access patterns" = Intelligent Tiering</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent ca-amber"></div>
+      <div class="card-inner">
+        <span class="card-tag ct-amber">DynamoDB TTL</span>
+        <div class="card-name">Automatic item expiration</div>
+        <div class="card-desc">Set a <strong>TTL (Time to Live) attribute</strong> on DynamoDB items. When the TTL timestamp expires, DynamoDB automatically deletes the item at no cost. Use for session data, temporary records, log entries with expiry. No write capacity units used.</div>
+        <div class="card-tip ct-tip-amber">Trigger: "automatically expire DynamoDB items" = TTL attribute, not Lambda cleanup</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert alert-blue" style="margin-bottom:0;">
+    <span class="alert-icon">ℹ</span>
+    <div class="alert-body">
+      <div class="alert-title">Schema evolution strategy</div>
+      <div class="alert-desc"><strong>AWS SCT (Schema Conversion Tool)</strong> = converts DDL/schema from one engine to another (Oracle DDL → PostgreSQL DDL). <strong>AWS DMS</strong> = moves the actual data rows. Use <strong>SCT first to convert schema</strong>, then DMS to migrate data. Apache Iceberg tables in Athena also support schema evolution natively.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SECTION 5: DOMAIN 1 INGESTION DETAILS -->
+<!-- ════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-head">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Data ingestion deep dive</h2>
+    <div class="section-line"></div>
+    <span class="section-domain sd1">Domain 1 — 34%</span>
+  </div>
+
+  <div class="cards" style="margin-bottom:12px;">
+    <div class="card">
+      <div class="card-accent ca-blue"></div>
+      <div class="card-inner">
+        <span class="card-tag ct-blue">Streaming</span>
+        <div class="card-name">Kinesis Data Streams — key facts</div>
+        <div class="card-desc">Shards = unit of capacity (1MB/s write, 2MB/s read per shard). <strong>Retention</strong>: 24hr default, up to 7 days (365 days with extended). <strong>Consumers</strong>: up to 5 standard, unlimited enhanced fan-out. <strong>Lambda trigger</strong>: Kinesis can invoke Lambda for processing.</div>
+        <div class="card-tip ct-tip-blue">Exam: "replay data" = Kinesis (not Firehose which doesn't support replay)</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent ca-teal"></div>
+      <div class="card-inner">
+        <span class="card-tag ct-teal">Batch</span>
+        <div class="card-name">S3 event-driven ingestion</div>
+        <div class="card-desc"><strong>S3 Event Notifications → EventBridge → Lambda/SQS/SNS</strong>. When a file lands in S3, trigger downstream processing automatically. Also: S3 → Glue Trigger (via EventBridge) → Glue Job. This pattern is the "event-driven batch" ingestion pattern.</div>
+        <div class="card-tip ct-tip-blue">Trigger: "process file when it arrives in S3" = S3 Event Notifications + EventBridge</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent ca-amber"></div>
+      <div class="card-inner">
+        <span class="card-tag ct-amber">Migration</span>
+        <div class="card-name">AWS DMS — CDC and full load</div>
+        <div class="card-desc"><strong>Full load</strong>: copies all existing data once. <strong>CDC (Change Data Capture)</strong>: continuously replicates changes after the initial load. DMS supports Oracle, MySQL, PostgreSQL, SQL Server → Redshift, S3, Aurora. Use DMS when "sync on-prem DB to AWS" is mentioned.</div>
+        <div class="card-tip ct-tip-amber">DMS = database rows migration. DataSync = file system migration. Don't confuse.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent ca-purple"></div>
+      <div class="card-inner">
+        <span class="card-tag ct-purple">Throttling</span>
+        <div class="card-name">Handling rate limits</div>
+        <div class="card-desc">DynamoDB: use <strong>exponential backoff + jitter</strong> for throttling. Kinesis: add shards (resharding) to increase throughput. API Gateway: use <strong>throttling policies</strong>. RDS: use <strong>connection pooling (RDS Proxy)</strong>. The exam tests what to do when a service gets throttled.</div>
+        <div class="card-tip ct-tip-purple">RDS connection exhaustion = RDS Proxy. DynamoDB throttle = exponential backoff or increase capacity</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent ca-green"></div>
+      <div class="card-inner">
+        <span class="card-tag ct-green">Orchestration</span>
+        <div class="card-name">MWAA vs Step Functions vs Glue Workflow</div>
+        <div class="card-desc"><strong>MWAA</strong>: existing Airflow DAGs, complex dependencies, Python operators. <strong>Step Functions</strong>: multi-service workflows, retries, error handling, visual state machine. <strong>Glue Workflow</strong>: Glue-only ETL chains. Pick based on what tools are already in use.</div>
+        <div class="card-tip ct-tip-green">Airflow/DAG = MWAA. Multi-service = Step Functions. Glue-only = Glue Workflow</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent ca-red"></div>
+      <div class="card-inner">
+        <span class="card-tag ct-red">IaC & CI/CD</span>
+        <div class="card-name">Infrastructure as Code for pipelines</div>
+        <div class="card-desc"><strong>AWS CDK</strong>: define AWS infrastructure using Python/TypeScript code. <strong>CloudFormation</strong>: YAML/JSON templates. <strong>AWS SAM</strong>: simplified CloudFormation for serverless (Lambda + Step Functions + DynamoDB). Exam tests when to use SAM vs CDK vs CloudFormation.</div>
+        <div class="card-tip ct-tip-red">Serverless pipeline deployment = AWS SAM. General IaC = CDK or CloudFormation</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SECTION 6: GLUE DEEP DIVE -->
+<!-- ════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-head">
+    <span class="section-num">06</span>
+    <h2 class="section-title">AWS Glue — complete feature map</h2>
+    <div class="section-line"></div>
+    <span class="section-domain sd1">Domain 1</span>
+  </div>
+
+  <div class="kw-map" style="margin-bottom:12px;">
+    <div class="kw-header four"><span>Glue feature</span><span>What it does</span><span>Category</span><span>When exam asks about this</span></div>
+    <div class="kw-row four">
+      <div class="kw-answer">Glue Crawler</div>
+      <div class="kw-why">Scans S3/DB and auto-discovers schema → populates Glue Data Catalog</div>
+      <div><span class="kw green">catalog</span></div>
+      <div class="kw-why">Any question about auto-discovering schemas or creating table definitions in the catalog</div>
+    </div>
+    <div class="kw-row four">
+      <div class="kw-answer">Glue Data Catalog</div>
+      <div class="kw-why">Central metadata store — stores table schemas, database definitions, connection info</div>
+      <div><span class="kw green">metadata</span></div>
+      <div class="kw-why">"Where does Athena/Redshift Spectrum get table definitions?" = Glue Data Catalog</div>
+    </div>
+    <div class="kw-row four">
+      <div class="kw-answer">Glue ETL Job</div>
+      <div class="kw-why">Runs Spark/Python code serverlessly to transform data between sources and destinations</div>
+      <div><span class="kw green">ETL</span></div>
+      <div class="kw-why">Any transform/process data at scale without managing servers</div>
+    </div>
+    <div class="kw-row four">
+      <div class="kw-answer">Glue DynamicFrame</div>
+      <div class="kw-why">Higher-level abstraction than Spark DataFrame. Built-in schema inference for semi-structured data (JSON, Parquet)</div>
+      <div><span class="kw green">semi-structured</span></div>
+      <div class="kw-why">Processing JSON/nested data in Glue. Groupfiles option merges many small files = better performance.</div>
+    </div>
+    <div class="kw-row four">
+      <div class="kw-answer">Glue DataBrew</div>
+      <div class="kw-why">No-code visual data prep. Recipes = transformations. Quality rules = data quality checks.</div>
+      <div><span class="kw blue">no-code</span></div>
+      <div class="kw-why">Business analyst (not engineer) needs to transform data, or question mentions "no code required"</div>
+    </div>
+    <div class="kw-row four">
+      <div class="kw-answer">Glue FindMatches</div>
+      <div class="kw-why">ML-based fuzzy deduplication. Finds matching records without needing a unique key</div>
+      <div><span class="kw purple">ML</span></div>
+      <div class="kw-why">"Deduplicate without unique ID" or "fuzzy match customer records"</div>
+    </div>
+    <div class="kw-row four">
+      <div class="kw-answer">Glue Sensitive Data Detection</div>
+      <div class="kw-why">Finds AND redacts PII in Glue ETL pipeline using ML + patterns</div>
+      <div><span class="kw red">PII</span></div>
+      <div class="kw-why">"Redact/obfuscate PII during ETL" — NOT Macie (Macie doesn't redact)</div>
+    </div>
+    <div class="kw-row four">
+      <div class="kw-answer">Glue Workflow</div>
+      <div class="kw-why">Automates sequences of Glue jobs and crawlers. Triggered by schedules or events</div>
+      <div><span class="kw green">orchestration</span></div>
+      <div class="kw-why">Glue-only pipeline orchestration. Simpler than Step Functions for ETL chains.</div>
+    </div>
+    <div class="kw-row four">
+      <div class="kw-answer">Glue Interactive Sessions</div>
+      <div class="kw-why">Debug and develop Glue ETL interactively (like a notebook) without running full jobs</div>
+      <div><span class="kw blue">development</span></div>
+      <div class="kw-why">"Debug Glue ETL job" or "develop ETL script interactively"</div>
+    </div>
+    <div class="kw-row four">
+      <div class="kw-answer">Glue Job Metrics / Profiler</div>
+      <div class="kw-why">Sends job metrics to CloudWatch. Use to find optimal DPU count.</div>
+      <div><span class="kw">optimization</span></div>
+      <div class="kw-why">"Determine optimal number of DPUs" = Job Metrics or Data Preview</div>
+    </div>
+    <div class="kw-row four">
+      <div class="kw-answer">Glue for Ray</div>
+      <div class="kw-why">Run Ray framework jobs in Glue for distributed Python at scale (batch + streaming)</div>
+      <div><span class="kw teal">Ray</span></div>
+      <div class="kw-why">Question mentions Ray or Python-first distributed computing</div>
+    </div>
+    <div class="kw-row four">
+      <div class="kw-answer">AWSGlueServiceRole</div>
+      <div class="kw-why">IAM managed policy that grants Glue access to EC2, S3, and CloudWatch Logs</div>
+      <div><span class="kw red">IAM</span></div>
+      <div class="kw-why">"Permissions for Glue to access S3/CloudWatch" = attach AWSGlueServiceRole</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SECTION 7: REDSHIFT DEEP DIVE -->
+<!-- ════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-head">
+    <span class="section-num">07</span>
+    <h2 class="section-title">Amazon Redshift — complete feature map</h2>
+    <div class="section-line"></div>
+    <span class="section-domain sd2">Domain 2</span>
+  </div>
+
+  <div class="kw-map" style="margin-bottom:12px;">
+    <div class="kw-header three"><span>Feature</span><span>What it does</span><span>Exam trigger phrase</span></div>
+    <div class="kw-row three">
+      <div class="kw-answer">Streaming Ingestion</div>
+      <div class="kw-why">Ingest directly from Kinesis Data Streams or MSK into Redshift materialized views with sub-second latency. No S3 staging.</div>
+      <div class="kw-why">"Real-time / near-real-time into Redshift from Kinesis without S3" = Streaming Ingestion</div>
+    </div>
+    <div class="kw-row three">
+      <div class="kw-answer">Materialized Views</div>
+      <div class="kw-why">Pre-computed query results stored as a table. Auto-refreshable. Dramatically improves performance for repeated complex aggregations.</div>
+      <div class="kw-why">"Improve query performance for repeated queries" or "pre-compute aggregations"</div>
+    </div>
+    <div class="kw-row three">
+      <div class="kw-answer">Concurrency Scaling</div>
+      <div class="kw-why">Automatically spins up additional Redshift clusters when query concurrency spikes. Enable via WLM queue setting.</div>
+      <div class="kw-why">"Handle concurrent users / peak query load" = enable Concurrency Scaling via WLM</div>
+    </div>
+    <div class="kw-row three">
+      <div class="kw-answer">Data Sharing</div>
+      <div class="kw-why">Share live Redshift data across clusters, accounts, and regions without copying. Cross-region and cross-account supported.</div>
+      <div class="kw-why">"Share Redshift data with another account/region without ETL" = Data Sharing</div>
+    </div>
+    <div class="kw-row three">
+      <div class="kw-answer">Redshift Spectrum</div>
+      <div class="kw-why">Query S3 data from within Redshift using external tables. No data loading. Uses Glue Data Catalog for schema.</div>
+      <div class="kw-why">"Query S3 from Redshift" or "data lake + warehouse in one query"</div>
+    </div>
+    <div class="kw-row three">
+      <div class="kw-answer">Federated Query</div>
+      <div class="kw-why">Query live RDS/Aurora PostgreSQL data from Redshift SQL without data movement.</div>
+      <div class="kw-why">"Query RDS from Redshift without copying" or "real-time transactional + warehouse query"</div>
+    </div>
+    <div class="kw-row three">
+      <div class="kw-answer">Redshift Data API</div>
+      <div class="kw-why">HTTP-based async API to run SQL on Redshift without persistent connections. For Lambda/web apps.</div>
+      <div class="kw-why">"No persistent DB connection" + Redshift = Data API. Not JDBC/ODBC.</div>
+    </div>
+    <div class="kw-row three">
+      <div class="kw-answer">COPY Command</div>
+      <div class="kw-why">Most efficient way to bulk-load data from S3 into Redshift. Uses parallel loading across slices.</div>
+      <div class="kw-why">"Bulk load from S3 into Redshift" = COPY. Note: COPY from S3 = batch, not real-time.</div>
+    </div>
+    <div class="kw-row three">
+      <div class="kw-answer">Sort Keys + Distribution Keys</div>
+      <div class="kw-why">Optimize query performance. <strong>Sort key</strong>: rows sorted for range/equality filters. <strong>Distribution key</strong>: controls how data is distributed across slices (avoid data skew).</div>
+      <div class="kw-why">"Optimize Redshift JOIN performance" or "reduce data skew" = distribution/sort keys</div>
+    </div>
+    <div class="kw-row three">
+      <div class="kw-answer">Redshift Serverless</div>
+      <div class="kw-why">Auto-scaling, pay-per-use Redshift without managing clusters. Scales to zero when idle.</div>
+      <div class="kw-why">"Intermittent/unpredictable query load" or "no cluster management" = Redshift Serverless</div>
+    </div>
+    <div class="kw-row three">
+      <div class="kw-answer">Audit Logging</div>
+      <div class="kw-why">Logs all DB connections and user SQL activity to S3. For compliance and security auditing.</div>
+      <div class="kw-why">"Audit Redshift user queries" or "log who ran what SQL" = enable Audit Logging</div>
+    </div>
+    <div class="kw-row three">
+      <div class="kw-answer">Query Editor V2</div>
+      <div class="kw-why">Web-based SQL editor for Redshift. Can schedule queries, visualize results, share with team.</div>
+      <div class="kw-why">"Web-based query editor" or "run and share SQL queries without a client tool"</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SECTION 8: SECURITY & GOVERNANCE -->
+<!-- ════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-head">
+    <span class="section-num">08</span>
+    <h2 class="section-title">Security &amp; governance — Domain 4</h2>
+    <div class="section-line"></div>
+    <span class="section-domain sd4">Domain 4 — 18%</span>
+  </div>
+
+  <div class="two-col" style="margin-bottom:12px;">
+    <div class="alert alert-blue">
+      <span class="alert-icon">🔐</span>
+      <div class="alert-body">
+        <div class="alert-title">Encryption rules — always KMS</div>
+        <div class="alert-desc"><strong>At rest:</strong> S3 SSE-KMS, Redshift KMS, Glue encryption, DynamoDB encryption, Kinesis SSE — all use KMS. <strong>In transit:</strong> TLS/SSL. KMS is almost always the correct encryption answer. If question says "bring your own key" = KMS CMK (Customer Managed Key).</div>
+      </div>
+    </div>
+    <div class="alert alert-amber">
+      <span class="alert-icon">👁</span>
+      <div class="alert-body">
+        <div class="alert-title">Logging hierarchy to memorize</div>
+        <div class="alert-desc"><strong>CloudTrail</strong> = API calls, account activity audit. <strong>CloudWatch Logs</strong> = application logs, pipeline logs. <strong>Redshift Audit Logging</strong> = SQL queries in Redshift. <strong>S3 Server Access Logs</strong> = who accessed which S3 object. Each serves a distinct purpose.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-grid">
+    <div class="card">
+      <div class="card-accent ca-blue"></div>
+      <div class="card-inner">
+        <span class="card-tag ct-blue">Access Control</span>
+        <div class="card-name">IAM vs Lake Formation vs S3 Bucket Policy</div>
+        <div class="card-desc"><strong>IAM</strong>: service-level access (can a user access Athena at all?). <strong>S3 Bucket Policy</strong>: bucket/prefix-level access. <strong>Lake Formation</strong>: row/column-level access on data lake. Use <strong>all three together</strong> — they're not exclusive.</div>
+        <div class="card-tip ct-tip-blue">Fine-grained row/column data access = Lake Formation. Bucket-level = S3 policy. Service access = IAM.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent ca-teal"></div>
+      <div class="card-inner">
+        <span class="card-tag ct-teal">VPC</span>
+        <div class="card-name">VPC Endpoints for private access</div>
+        <div class="card-desc"><strong>S3 Gateway Endpoint</strong>: free, for S3 access from VPC without internet. <strong>Interface Endpoints (PrivateLink)</strong>: for Kinesis, SQS, SNS, Glue from within VPC. Common exam question: Glue job in private subnet can't reach S3 → add S3 VPC Gateway Endpoint to route table.</div>
+        <div class="card-tip ct-tip-blue">Glue + S3 + VPC = S3 Gateway Endpoint in route table</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent ca-purple"></div>
+      <div class="card-inner">
+        <span class="card-tag ct-purple">Governance</span>
+        <div class="card-name">AWS Config vs CloudTrail vs Macie</div>
+        <div class="card-desc"><strong>AWS Config</strong>: tracks configuration changes to AWS resources over time (what did a resource look like before?). <strong>CloudTrail</strong>: who called what API. <strong>Macie</strong>: scans S3 for PII. Config is tested in "compliance and configuration drift" questions.</div>
+        <div class="card-tip ct-tip-purple">"Track config changes" = AWS Config. "Track API calls" = CloudTrail. "Find PII in S3" = Macie</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent ca-red"></div>
+      <div class="card-inner">
+        <span class="card-tag ct-red">Data Privacy</span>
+        <div class="card-name">Preventing cross-region data residency</div>
+        <div class="card-desc">Exam asks: "how do you prevent data from being replicated to unapproved regions?" Answer: use <strong>IAM policies with aws:RequestedRegion condition key</strong> + <strong>S3 Object Lock</strong> to prevent replication. Also: <strong>AWS Config</strong> rules to detect non-compliant cross-region copies.</div>
+        <div class="card-tip ct-tip-red">"Data residency" or "prevent cross-region replication" = IAM + Config rules</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent ca-amber"></div>
+      <div class="card-inner">
+        <span class="card-tag ct-amber">DataZone</span>
+        <div class="card-name">Amazon DataZone — new governance service</div>
+        <div class="card-desc">Fully managed <strong>data catalog + governance portal</strong> with business glossaries, custom metadata forms, and data-sharing workflows. Lower operational overhead than building custom governance. Exam tests this as the answer for "data catalog with business context and least overhead."</div>
+        <div class="card-tip ct-tip-amber">Business glossary + data catalog + governance portal = Amazon DataZone</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent ca-green"></div>
+      <div class="card-inner">
+        <span class="card-tag ct-green">S3 Access</span>
+        <div class="card-name">S3 Access Grants vs Access Points vs Bucket Policy</div>
+        <div class="card-desc"><strong>Bucket Policy</strong>: simple rules on bucket/prefix. <strong>Access Points</strong>: named per-app endpoints with their own permissions (simplifies shared bucket). <strong>Access Grants</strong>: map AD/IdP identities (corporate directory) to S3 datasets — best for enterprise identity integration.</div>
+        <div class="card-tip ct-tip-green">Corporate directory (AD) → S3 = Access Grants. Per-app access = Access Points.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SECTION 9: OPERATIONS & MONITORING -->
+<!-- ════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-head">
+    <span class="section-num">09</span>
+    <h2 class="section-title">Data operations, monitoring &amp; troubleshooting</h2>
+    <div class="section-line"></div>
+    <span class="section-domain sd3">Domain 3 — 22%</span>
+  </div>
+
+  <div class="cards" style="margin-bottom:12px;">
+    <div class="card">
+      <div class="card-accent ca-blue"></div>
+      <div class="card-inner">
+        <span class="card-tag ct-blue">Data Quality</span>
+        <div class="card-name">Data quality toolchain</div>
+        <div class="card-desc"><strong>Glue Data Quality</strong>: define rules (completeness, uniqueness, value ranges) that run as part of ETL jobs. <strong>Glue DataBrew quality rules</strong>: visual quality checks. <strong>Amazon Deequ</strong> (open source): NOT an AWS answer — eliminate if listed. AWS-native = Glue Data Quality.</div>
+        <div class="card-tip ct-tip-blue">Data quality rules in pipeline = Glue Data Quality. Not Deequ (open source, not AWS managed).</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent ca-amber"></div>
+      <div class="card-inner">
+        <span class="card-tag ct-amber">CloudWatch</span>
+        <div class="card-name">CloudWatch insights types</div>
+        <div class="card-desc"><strong>Log Insights</strong>: query log data with SQL-like syntax. <strong>Contributor Insights</strong>: find top-N contributors in logs (top IPs, throttled DynamoDB keys). <strong>Container Insights</strong>: ECS/EKS metrics. <strong>Application Insights</strong>: auto-monitoring for applications.</div>
+        <div class="card-tip ct-tip-amber">"Top consumers / throttled keys" = Contributor Insights. "Query logs" = Log Insights.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent ca-green"></div>
+      <div class="card-inner">
+        <span class="card-tag ct-green">Notifications</span>
+        <div class="card-name">SNS vs SQS</div>
+        <div class="card-desc"><strong>SNS</strong>: pub/sub, push to multiple subscribers (Lambda, SQS, email, HTTP). <strong>SQS</strong>: queue for decoupling, one consumer processes one message. Use <strong>SNS + SQS fan-out</strong> when one event needs to trigger multiple parallel pipelines.</div>
+        <div class="card-tip ct-tip-green">Fan-out pattern = SNS → multiple SQS queues. Single consumer = just SQS.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent ca-red"></div>
+      <div class="card-inner">
+        <span class="card-tag ct-red">SQS Params</span>
+        <div class="card-name">SQS parameters — memorize all four</div>
+        <div class="card-desc"><strong>maxReceiveCount</strong>: times message delivered before → DLQ. <strong>delaySeconds</strong>: delay before message is visible (0-900s). <strong>visibilityTimeout</strong>: how long message hidden while processing. <strong>ReceiveWaitTimeSeconds</strong>: long polling wait time (reduce empty responses).</div>
+        <div class="card-tip ct-tip-red">DLQ trigger = maxReceiveCount. Message reappears = visibilityTimeout expired.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent ca-teal"></div>
+      <div class="card-inner">
+        <span class="card-tag ct-teal">EMR</span>
+        <div class="card-name">EMR optimization tips</div>
+        <div class="card-desc"><strong>Use Spot instances</strong> for task nodes (cost savings). <strong>EMRFS</strong>: use S3 as persistent storage instead of HDFS. <strong>Bootstrap actions</strong>: install software on cluster startup. <strong>Step execution</strong>: run jobs as steps in sequence. Graviton instances = better price/performance.</div>
+        <div class="card-tip ct-tip-blue">EMR + S3 persistent storage = EMRFS (not HDFS, which disappears on cluster termination)</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent ca-purple"></div>
+      <div class="card-inner">
+        <span class="card-tag ct-purple">Athena</span>
+        <div class="card-name">Athena cost optimization</div>
+        <div class="card-desc"><strong>Partition pruning</strong>: add WHERE clause on partition column → Athena skips non-matching partitions. <strong>Columnar format</strong> (Parquet): scan fewer bytes. <strong>Compress data</strong>: gzip, snappy, zstd. <strong>Partition projection</strong>: avoid S3 metadata calls for highly partitioned tables.</div>
+        <div class="card-tip ct-tip-purple">"Reduce Athena query cost" = Parquet + partitions. "Many partitions slow" = Partition Projection.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SQS TABLE -->
+  <table class="sqs-table">
+    <thead>
+      <tr><th>SQS Parameter</th><th>Plain English</th><th>Default / Range</th><th>Exam scenario</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="param">maxReceiveCount</span></td>
+        <td class="param-action">How many times a message is retried before going to the Dead Letter Queue (DLQ)</td>
+        <td>1–1000</td>
+        <td class="param-exam">Q: "Message keeps failing — how do you send it to DLQ after 3 attempts?" Set maxReceiveCount = 3</td>
+      </tr>
+      <tr>
+        <td><span class="param">delaySeconds</span></td>
+        <td class="param-action">How long a NEW message waits before becoming visible in the queue</td>
+        <td>0–900 sec (0 default)</td>
+        <td class="param-exam">Q: "Delay processing new orders by 30 seconds" = set delaySeconds = 30</td>
+      </tr>
+      <tr>
+        <td><span class="param">visibilityTimeout</span></td>
+        <td class="param-action">How long a RECEIVED message is hidden while being processed. If not deleted in time, it reappears.</td>
+        <td>0–43200 sec (30s default)</td>
+        <td class="param-exam">Q: "Message being processed appears again for another consumer" = increase visibilityTimeout to match processing time</td>
+      </tr>
+      <tr>
+        <td><span class="param">ReceiveWaitTimeSeconds</span></td>
+        <td class="param-action">Long polling: how long the ReceiveMessage call waits for a message before returning empty</td>
+        <td>0–20 sec (0 = short poll)</td>
+        <td class="param-exam">Q: "Reduce empty ReceiveMessage responses and API costs" = set ReceiveWaitTimeSeconds to 20 (max long poll)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SECTION 10: EXAM STRATEGY & ELIMINATION -->
+<!-- ════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-head">
+    <span class="section-num">10</span>
+    <h2 class="section-title">Elimination rules — how to narrow answers fast</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="two-col" style="margin-bottom:12px;">
+    <div>
+      <div class="alert alert-red" style="margin-bottom:8px;">
+        <span class="alert-icon">✗</span>
+        <div class="alert-body">
+          <div class="alert-title">Eliminate immediately if the question says "real-time"</div>
+          <div class="alert-desc">Remove: <strong>Lambda, S3, Glue, Firehose, QuickSight</strong> — all serverless, none are real-time. Keep: Kinesis Data Streams, EMR, Flink, MSK.</div>
+        </div>
+      </div>
+      <div class="alert alert-red" style="margin-bottom:8px;">
+        <span class="alert-icon">✗</span>
+        <div class="alert-body">
+          <div class="alert-title">Eliminate if answer mentions non-AWS tools</div>
+          <div class="alert-desc">Options with <strong>Zeppelin, Deequ, custom Python scripts, custom Lambda code</strong> for tasks that AWS managed services already solve = wrong. AWS-native managed answers always beat custom code.</div>
+        </div>
+      </div>
+      <div class="alert alert-red">
+        <span class="alert-icon">✗</span>
+        <div class="alert-body">
+          <div class="alert-title">Eliminate "manually trigger" or "default settings"</div>
+          <div class="alert-desc">Any answer requiring <strong>manual steps, manual configuration, or default settings</strong> in a scenario asking for automation = wrong. The exam favors automated, event-driven solutions.</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="alert alert-green" style="margin-bottom:8px;">
+        <span class="alert-icon">✓</span>
+        <div class="alert-body">
+          <div class="alert-title">"Least operational overhead" = most managed service</div>
+          <div class="alert-desc">When you see <strong>"least operational overhead"</strong> — always pick the most fully managed option. Serverless &gt; managed clusters &gt; self-managed. No custom code if a managed service does it.</div>
+        </div>
+      </div>
+      <div class="alert alert-green" style="margin-bottom:8px;">
+        <span class="alert-icon">✓</span>
+        <div class="alert-body">
+          <div class="alert-title">"Most cost-effective" = serverless + right storage tier</div>
+          <div class="alert-desc"><strong>S3 + Athena</strong> is almost always the most cost-effective analytics stack. <strong>Parquet + partitions</strong> reduce scan cost. S3 Intelligent Tiering for unknown access patterns. Serverless scales to zero = no idle cost.</div>
+        </div>
+      </div>
+      <div class="alert alert-green">
+        <span class="alert-icon">✓</span>
+        <div class="alert-body">
+          <div class="alert-title">When two answers both seem right — look at scope</div>
+          <div class="alert-desc">E.g., Glue Workflow vs Step Functions: both orchestrate — pick Glue Workflow for Glue-only, Step Functions for multi-service. The <strong>narrower, purpose-built service</strong> with fewer steps beats the general one.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FINAL QUICK RULES -->
+  <div class="kw-map">
+    <div class="kw-header three"><span>If you see this phrase</span><span>Immediately pick</span><span>Because</span></div>
+    <div class="kw-row three">
+      <div class="kw-keywords"><span class="kw red">real-time analytics</span></div>
+      <div class="kw-answer">Kinesis Data Streams + (EMR or Lambda)</div>
+      <div class="kw-why">Only non-serverless streaming path. Serverless = buffered = not real-time.</div>
+    </div>
+    <div class="kw-row three">
+      <div class="kw-keywords"><span class="kw">LEAST operational overhead</span></div>
+      <div class="kw-answer">Most managed/serverless option</div>
+      <div class="kw-why">Fully managed = less you operate. This phrase is the #1 answer hint in the exam.</div>
+    </div>
+    <div class="kw-row three">
+      <div class="kw-keywords"><span class="kw green">query-efficient format</span></div>
+      <div class="kw-answer">Apache Parquet + partitioning</div>
+      <div class="kw-why">Columnar + partition pruning = minimum data scanned = lowest Athena cost.</div>
+    </div>
+    <div class="kw-row three">
+      <div class="kw-keywords"><span class="kw blue">data lake governance</span></div>
+      <div class="kw-answer">AWS Lake Formation</div>
+      <div class="kw-why">The only service that gives row/column-level permissions on S3 data lakes.</div>
+    </div>
+    <div class="kw-row three">
+      <div class="kw-keywords"><span class="kw purple">Salesforce / SaaS app</span></div>
+      <div class="kw-answer">Amazon AppFlow</div>
+      <div class="kw-why">AppFlow is the only service that natively integrates with 3rd-party SaaS connectors.</div>
+    </div>
+    <div class="kw-row three">
+      <div class="kw-keywords"><span class="kw red">redact PII</span></div>
+      <div class="kw-answer">Glue Sensitive Data Detection</div>
+      <div class="kw-why">Macie only detects. Glue actively redacts/obfuscates within the ETL job.</div>
+    </div>
+    <div class="kw-row three">
+      <div class="kw-keywords"><span class="kw">no persistent connection + Redshift</span></div>
+      <div class="kw-answer">Redshift Data API</div>
+      <div class="kw-why">JDBC/ODBC require persistent connections. Data API is HTTP-based, connectionless.</div>
+    </div>
+    <div class="kw-row three">
+      <div class="kw-keywords"><span class="kw teal">Kafka / MSK ACL</span></div>
+      <div class="kw-answer">Amazon MSK + Kafka ACLs</div>
+      <div class="kw-why">Any Kafka mention = MSK. ACLs = Kafka-native access control for topics/clients.</div>
+    </div>
+    <div class="kw-row three">
+      <div class="kw-keywords"><span class="kw blue">audit API calls</span></div>
+      <div class="kw-answer">AWS CloudTrail</div>
+      <div class="kw-why">CloudTrail = who-did-what. CloudWatch = performance/logs. Don't confuse.</div>
+    </div>
+    <div class="kw-row three">
+      <div class="kw-keywords"><span class="kw">schema discovery + populate catalog</span></div>
+      <div class="kw-answer">AWS Glue Crawler</div>
+      <div class="kw-why">Crawlers auto-discover schema and write table definitions to Glue Data Catalog.</div>
+    </div>
+    <div class="kw-row three">
+      <div class="kw-keywords"><span class="kw purple">SFTP / FTP to S3</span></div>
+      <div class="kw-answer">AWS Transfer Family</div>
+      <div class="kw-why">Managed SFTP/FTP/AS2 gateway that writes directly to S3 or EFS.</div>
+    </div>
+    <div class="kw-row three">
+      <div class="kw-keywords"><span class="kw red">ML model governance</span></div>
+      <div class="kw-answer">SageMaker ML Lineage Tracking</div>
+      <div class="kw-why">Tracks the full ML pipeline: data → code → model → output. Required for ML audit trails.</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <span class="footer-text">AWS DEA-C01 Data Engineer Associate Cheat Sheet · 2025/2026</span>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <span class="footer-badge">Pass score: 720</span>
+    <span class="footer-badge">65 questions · 130 min</span>
+  </div>
+  <span class="footer-text" style="color:var(--green);font-weight:600;">Good luck! You've got this.</span>
+</div>
+
+</div>
+</body>
+</html>

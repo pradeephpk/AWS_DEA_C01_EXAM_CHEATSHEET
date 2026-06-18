@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS DEA-C01 — Complete Service Lookup</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0c10;
+  --surface: #111318;
+  --surface2: #181c24;
+  --surface3: #1e2330;
+  --border: rgba(255,255,255,0.06);
+  --border2: rgba(255,255,255,0.11);
+  --text: #e2e8f8;
+  --muted: #6b7699;
+  --muted2: #3d4560;
+
+  --s1: #4ade80; --s1bg: rgba(74,222,128,0.08); --s1b: rgba(74,222,128,0.2);
+  --s2: #f87171; --s2bg: rgba(248,113,113,0.08); --s2b: rgba(248,113,113,0.2);
+  --s3: #fbbf24; --s3bg: rgba(251,191,36,0.08); --s3b: rgba(251,191,36,0.2);
+  --s4: #60a5fa; --s4bg: rgba(96,165,250,0.08); --s4b: rgba(96,165,250,0.2);
+  --s5: #a78bfa; --s5bg: rgba(167,139,250,0.08); --s5b: rgba(167,139,250,0.2);
+  --s6: #2dd4bf; --s6bg: rgba(45,212,191,0.08); --s6b: rgba(45,212,191,0.2);
+  --s7: #fb923c; --s7bg: rgba(251,146,60,0.08); --s7b: rgba(251,146,60,0.2);
+  --s8: #e879f9; --s8bg: rgba(232,121,249,0.08); --s8b: rgba(232,121,249,0.2);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Syne',sans-serif;font-size:13px;line-height:1.6;}
+
+/* STICKY NAV */
+.topbar{position:sticky;top:0;z-index:100;background:rgba(10,12,16,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border2);padding:0.6rem 1rem;display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;}
+.topbar-title{font-size:12px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:var(--s4);margin-right:0.5rem;white-space:nowrap;}
+.nav-pill{font-family:'Fira Code',monospace;font-size:10px;padding:3px 10px;border-radius:20px;border:1px solid var(--border2);color:var(--muted);text-decoration:none;transition:all 0.15s;white-space:nowrap;}
+.nav-pill:hover{color:var(--text);border-color:var(--border2);background:var(--surface2);}
+.np1{border-color:var(--s1b);color:var(--s1);}
+.np2{border-color:var(--s2b);color:var(--s2);}
+.np3{border-color:var(--s3b);color:var(--s3);}
+.np4{border-color:var(--s4b);color:var(--s4);}
+.np5{border-color:var(--s5b);color:var(--s5);}
+.np6{border-color:var(--s6b);color:var(--s6);}
+.np7{border-color:var(--s7b);color:var(--s7);}
+.np8{border-color:var(--s8b);color:var(--s8);}
+
+/* WRAPPER */
+.wrap{max-width:1200px;margin:0 auto;padding:2rem 1rem 5rem;}
+
+/* HERO */
+.hero{padding:2.5rem 0 2rem;border-bottom:1px solid var(--border2);margin-bottom:2.5rem;}
+.hero-label{font-family:'Fira Code',monospace;font-size:11px;color:var(--s4);letter-spacing:0.18em;text-transform:uppercase;margin-bottom:0.5rem;}
+.hero h1{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;letter-spacing:-0.02em;line-height:1.1;color:var(--text);}
+.hero h1 span{color:var(--s4);}
+.hero-sub{margin-top:0.7rem;font-size:12px;color:var(--muted);max-width:600px;line-height:1.7;}
+.score-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:1rem;}
+.score-badge{font-family:'Fira Code',monospace;font-size:10px;padding:4px 12px;border-radius:4px;border:1px solid var(--border2);color:var(--muted);}
+.sb-green{background:var(--s1bg);border-color:var(--s1b);color:var(--s1);}
+
+/* SECTION HEADER */
+.section-header{display:flex;align-items:center;gap:10px;margin-bottom:1rem;padding-top:0.5rem;}
+.section-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.section-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.15em;}
+.section-line{flex:1;height:1px;background:var(--border);}
+
+/* SERVICE GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:10px;margin-bottom:2.5rem;}
+.grid.wide{grid-template-columns:repeat(auto-fill,minmax(440px,1fr));}
+
+/* SERVICE CARD */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;transition:border-color 0.2s;}
+.card:hover{border-color:var(--border2);}
+.card-top{padding:0.75rem 1rem 0.6rem;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:10px;}
+.card-icon{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;margin-top:1px;}
+.card-head{}
+.card-name{font-size:13px;font-weight:700;color:var(--text);line-height:1.2;}
+.card-tagline{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.4;}
+.card-body{padding:0.65rem 1rem;}
+
+/* ROW ITEMS */
+.row{display:flex;gap:6px;padding:4px 0;border-bottom:1px solid var(--border);align-items:flex-start;}
+.row:last-child{border-bottom:none;}
+.row-label{font-family:'Fira Code',monospace;font-size:9px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;padding:2px 6px;border-radius:3px;flex-shrink:0;margin-top:1px;white-space:nowrap;}
+.rl-sep{background:var(--s1bg);color:var(--s1);}
+.rl-trap{background:var(--s2bg);color:var(--s2);}
+.rl-note{background:var(--s3bg);color:var(--s3);}
+.rl-kw{background:var(--s4bg);color:var(--s4);}
+.row-text{font-size:12px;color:var(--muted);line-height:1.5;flex:1;}
+.row-text strong{color:var(--text);font-weight:600;}
+.row-text .yes{color:var(--s1);}
+.row-text .no{color:var(--s2);}
+.row-text .key{color:var(--s3);font-weight:600;}
+
+/* MINI TABLE */
+.mini-table{width:100%;border-collapse:collapse;margin:4px 0;}
+.mini-table td{padding:3px 6px;font-size:11px;border-bottom:1px solid var(--border);color:var(--muted);}
+.mini-table tr:last-child td{border-bottom:none;}
+.mini-table td:first-child{color:var(--s4);font-family:'Fira Code',monospace;font-size:10px;white-space:nowrap;}
+.mini-table td strong{color:var(--text);}
+
+/* COLOR VARIANTS */
+.c1 .card-icon{background:var(--s1bg);color:var(--s1);}
+.c1 .card-top{border-color:var(--border);}
+.c1{border-top:2px solid var(--s1);}
+.c2{border-top:2px solid var(--s2);}
+.c2 .card-icon{background:var(--s2bg);color:var(--s2);}
+.c3{border-top:2px solid var(--s3);}
+.c3 .card-icon{background:var(--s3bg);color:var(--s3);}
+.c4{border-top:2px solid var(--s4);}
+.c4 .card-icon{background:var(--s4bg);color:var(--s4);}
+.c5{border-top:2px solid var(--s5);}
+.c5 .card-icon{background:var(--s5bg);color:var(--s5);}
+.c6{border-top:2px solid var(--s6);}
+.c6 .card-icon{background:var(--s6bg);color:var(--s6);}
+.c7{border-top:2px solid var(--s7);}
+.c7 .card-icon{background:var(--s7bg);color:var(--s7);}
+.c8{border-top:2px solid var(--s8);}
+.c8 .card-icon{background:var(--s8bg);color:var(--s8);}
+
+/* MASTER TABLE */
+.master-table{width:100%;border-collapse:separate;border-spacing:0;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:2.5rem;}
+.master-table th{background:var(--surface2);padding:0.5rem 0.8rem;font-family:'Fira Code',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);text-align:left;border-bottom:1px solid var(--border2);}
+.master-table td{padding:0.5rem 0.8rem;font-size:11.5px;border-bottom:1px solid var(--border);color:var(--muted);vertical-align:top;}
+.master-table tr:last-child td{border-bottom:none;}
+.master-table tr:nth-child(even) td{background:rgba(255,255,255,0.01);}
+.kw-cell{color:var(--s3);font-family:'Fira Code',monospace;font-size:10px;}
+.ans-cell{color:var(--s1);font-weight:600;}
+
+/* FOOTER */
+.footer{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--border2);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.footer-text{font-family:'Fira Code',monospace;font-size:10px;color:var(--muted2);}
+
+@media(max-width:600px){
+  .grid,.grid.wide{grid-template-columns:1fr;}
+  .topbar{gap:4px;}
+  .nav-pill{font-size:9px;padding:2px 7px;}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="topbar-title">DEA-C01</span>
+  <a href="#storage" class="nav-pill np1">Storage</a>
+  <a href="#databases" class="nav-pill np2">Databases</a>
+  <a href="#streaming" class="nav-pill np3">Streaming</a>
+  <a href="#etl" class="nav-pill np4">ETL</a>
+  <a href="#query" class="nav-pill np5">Query</a>
+  <a href="#migration" class="nav-pill np6">Migration</a>
+  <a href="#integration" class="nav-pill np7">Integration</a>
+  <a href="#security" class="nav-pill np8">Security</a>
+  <a href="#compute" class="nav-pill np1">Compute</a>
+  <a href="#devops" class="nav-pill np3">DevOps</a>
+  <a href="#master" class="nav-pill np4">Keyword Map</a>
+</div>
+
+<div class="wrap">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label">AWS Certified Data Engineer Associate</div>
+  <h1>Complete Service <span>Lookup</span></h1>
+  <p class="hero-sub">Every service covered — separator, exam traps, and key points. Read this once before the exam. Each card is a lookup unit.</p>
+  <div class="score-row">
+    <span class="score-badge sb-green">Pass: 720 / 1000</span>
+    <span class="score-badge">65 Questions</span>
+    <span class="score-badge">130 Minutes</span>
+    <span class="score-badge">~35/50 scored = pass</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ STORAGE ═══════════════════════ -->
+<div id="storage">
+<div class="section-header">
+  <div class="section-dot" style="background:var(--s1)"></div>
+  <span class="section-title" style="color:var(--s1)">Storage Services</span>
+  <div class="section-line"></div>
+</div>
+<div class="grid">
+
+<div class="card c1">
+  <div class="card-top"><div class="card-icon">S3</div><div class="card-head"><div class="card-name">Amazon S3</div><div class="card-tagline">Object storage. HTTP access. Decoupled from compute.</div></div></div>
+  <div class="card-body">
+    <div class="row"><span class="row-label rl-sep">SEP</span><span class="row-text">Only storage accessed via URL from anywhere. Not attached to instances. Pay per GB stored.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text"><strong>Replication only applies to NEW objects</strong> — existing objects not replicated. Versioning must be enabled first.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text"><strong>S3 Select = 1 object only.</strong> Athena = many objects. Never confuse these.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">Force HTTPS → <strong>aws:SecureTransport condition</strong> in bucket policy. Not IAM. Not ACL.</span></div>
+    <div class="row"><span class="row-label rl-note">NOTE</span><span class="row-text">Max object 5TB. Multipart recommended >100MB, mandatory >5GB. Multipart can be parallelized.</span></div>
+  </div>
+</div>
+
+<div class="card c1">
+  <div class="card-top"><div class="card-icon">CLS</div><div class="card-head"><div class="card-name">S3 Storage Classes</div><div class="card-tagline">Access pattern → storage tier. Exam gives all tiers as choices.</div></div></div>
+  <div class="card-body">
+    <table class="mini-table">
+      <tr><td>Frequent daily</td><td><strong>Standard</strong></td></tr>
+      <tr><td>Monthly, retrieval fee ok</td><td><strong>Standard-IA</strong></td></tr>
+      <tr><td>Same as IA, single AZ</td><td><strong>One Zone-IA</strong></td></tr>
+      <tr><td>Rare but need ms retrieval</td><td><strong>Glacier Instant</strong></td></tr>
+      <tr><td>Rare, minutes-hours ok</td><td><strong>Glacier Flexible</strong></td></tr>
+      <tr><td>Almost never, cheapest</td><td><strong>Glacier Deep Archive</strong></td></tr>
+      <tr><td>Unpredictable pattern</td><td><strong>Intelligent Tiering</strong></td></tr>
+    </table>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text"><strong>Lifecycle Policy</strong> = fixed time rules (you know pattern). <strong>Intelligent Tiering</strong> = unknown pattern. Keyword "unpredictable" = Intelligent Tiering.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">Glacier Instant vs Flexible separator = <strong>retrieval speed only.</strong> Milliseconds = Instant. Hours = Flexible.</span></div>
+  </div>
+</div>
+
+<div class="card c1">
+  <div class="card-top"><div class="card-icon">ENC</div><div class="card-head"><div class="card-name">S3 Encryption Types</div><div class="card-tagline">All four options appear as choices. Separator = who manages the key.</div></div></div>
+  <div class="card-body">
+    <table class="mini-table">
+      <tr><td>SSE-S3</td><td>AWS manages key. AES-256. Simplest. No audit trail.</td></tr>
+      <tr><td>SSE-KMS</td><td>KMS manages key. <strong>Audit trail via CloudTrail. Key rotation control.</strong></td></tr>
+      <tr><td>SSE-C</td><td>Customer provides key with EVERY request. Key never stored in AWS.</td></tr>
+      <tr><td>Client-side</td><td>Data encrypted BEFORE leaving your machine. You manage everything.</td></tr>
+    </table>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">"Keys must never be stored in AWS" → <strong>SSE-C</strong> not SSE-KMS. SSE-KMS stores key in AWS KMS.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">"Audit key usage" → <strong>SSE-KMS</strong> because CloudTrail logs all KMS API calls.</span></div>
+  </div>
+</div>
+
+<div class="card c2">
+  <div class="card-top"><div class="card-icon">EBS</div><div class="card-head"><div class="card-name">Amazon EBS</div><div class="card-tagline">Block storage. One EC2 instance. One AZ.</div></div></div>
+  <div class="card-body">
+    <div class="row"><span class="row-label rl-sep">SEP</span><span class="row-text">Locked to one AZ. One instance at a time. Like a hard drive for EC2. Persists after instance terminates.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text"><strong>Root EBS deleted when EC2 terminates</strong> by default. Additional EBS volumes are RETAINED. This is directly tested.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">Move to different AZ → <strong>snapshot then restore</strong>. Cannot directly attach across AZs.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">Multiple EC2 share same EBS → <strong>only io1 or io2</strong> with Multi-Attach. Not gp2 or gp3.</span></div>
+    <table class="mini-table">
+      <tr><td>gp2/gp3</td><td>General purpose, balanced</td></tr>
+      <tr><td>io1/io2</td><td>High IOPS, databases, I/O intensive</td></tr>
+      <tr><td>st1</td><td>Sequential big data, low cost HDD</td></tr>
+      <tr><td>sc1</td><td>Coldest, cheapest, infrequent large data</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="card c3">
+  <div class="card-top"><div class="card-icon">EFS</div><div class="card-head"><div class="card-name">Amazon EFS</div><div class="card-tagline">Shared file system. Multiple EC2 instances. Multi-AZ.</div></div></div>
+  <div class="card-body">
+    <div class="row"><span class="row-label rl-sep">SEP</span><span class="row-text"><strong>Linux only</strong> (NFSv4.1). Multiple instances mount simultaneously across AZs. Auto-scales. Pay per use.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">EFS is <strong>Linux only</strong>. Windows instances cannot use EFS. EBS supports Linux and Windows.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">EFS performance modes: <strong>General Purpose</strong> = low latency apps. <strong>Max I/O</strong> = parallel big data but higher latency.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">Throughput modes: <strong>Bursting</strong>=scales with size. <strong>Provisioned</strong>=consistent regardless of size. <strong>Elastic</strong>=unpredictable workloads.</span></div>
+    <div class="row"><span class="row-label rl-note">NOTE</span><span class="row-text">EFS storage tiers: Standard → IA → Archive. Lifecycle policies auto-move files between tiers.</span></div>
+  </div>
+</div>
+
+<div class="card c4">
+  <div class="card-top"><div class="card-icon">BAK</div><div class="card-head"><div class="card-name">AWS Backup</div><div class="card-tagline">Centralized backup across ALL AWS services. One console.</div></div></div>
+  <div class="card-body">
+    <div class="row"><span class="row-label rl-sep">SEP</span><span class="row-text"><strong>Single console</strong> manages backups for EC2, EBS, S3, RDS, Aurora, DynamoDB, EFS, FSx together.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">"Centralized backup across multiple services" → <strong>AWS Backup</strong>. Individual service snapshots = per-service management.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">WORM protection → <strong>Backup Vault Lock</strong>. Even root cannot delete. Retention cannot be shortened. Keyword "immutable backups" = Vault Lock.</span></div>
+    <div class="row"><span class="row-label rl-note">NOTE</span><span class="row-text">Cross-region = protect against regional failure. Cross-account = protect against account compromise.</span></div>
+  </div>
+</div>
+
+</div><!-- /grid -->
+</div><!-- /storage -->
+
+<!-- ═══════════════════════════════ DATABASES ═══════════════════════ -->
+<div id="databases">
+<div class="section-header">
+  <div class="section-dot" style="background:var(--s2)"></div>
+  <span class="section-title" style="color:var(--s2)">Database Services</span>
+  <div class="section-line"></div>
+</div>
+<div class="grid">
+
+<div class="card c2">
+  <div class="card-top"><div class="card-icon">RDS</div><div class="card-head"><div class="card-name">Amazon RDS</div><div class="card-tagline">Managed relational DB. OLTP. Web apps. Transactional.</div></div></div>
+  <div class="card-body">
+    <div class="row"><span class="row-label rl-sep">SEP</span><span class="row-text">OLTP transactional workloads. Supports Aurora, MySQL, PostgreSQL, MariaDB, Oracle, SQL Server.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text"><strong>Multi-AZ</strong> = high availability + failover. Standby NOT used for reads. <strong>Read Replicas</strong> = read scaling. They are NOT the same.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">"Too many read requests slowing DB" → <strong>Read Replicas</strong> not Multi-AZ.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">DNS TTL must be <strong>≤30 seconds</strong> for fast Multi-AZ failover. High TTL = clients still connecting to old IP.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">"Retain backup after deleting RDS instance" → take <strong>manual snapshot</strong> first. Automated backups disappear with the instance.</span></div>
+  </div>
+</div>
+
+<div class="card c2">
+  <div class="card-top"><div class="card-icon">AUR</div><div class="card-head"><div class="card-name">Amazon Aurora</div><div class="card-tagline">MySQL + PostgreSQL compatible. 5x faster. 128TB. 15 replicas.</div></div></div>
+  <div class="card-body">
+    <div class="row"><span class="row-label rl-sep">SEP</span><span class="row-text">5x faster than MySQL, 3x faster than PostgreSQL. 1/10th cost of commercial DB. Up to 15 read replicas. Part of RDS.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">Aurora encrypts <strong>data + backups + snapshots + replicas</strong> all together when enabled. Other RDS engines don't do all four automatically.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">Aurora Serverless → auto-scales DB capacity for <strong>variable app load</strong>. Redshift Serverless → auto-scales for <strong>sporadic analytics</strong>. Different services.</span></div>
+    <div class="row"><span class="row-label rl-note">NOTE</span><span class="row-text">Max 128TB per volume. Continuous backups to S3. Multi-AZ by default.</span></div>
+  </div>
+</div>
+
+<div class="card c5">
+  <div class="card-top"><div class="card-icon">DDB</div><div class="card-head"><div class="card-name">Amazon DynamoDB</div><div class="card-tagline">NoSQL key-value. Single-digit ms latency. Massive scale.</div></div></div>
+  <div class="card-body">
+    <div class="row"><span class="row-label rl-sep">SEP</span><span class="row-text">Use ONLY for low-latency key-value lookups. NOT for analytics. If question says "analytics" → Redshift or Athena.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text"><strong>LSI</strong> = same partition key, different sort key, created at TABLE CREATION only. <strong>GSI</strong> = different partition key, can be added ANYTIME.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">"Table exists and needs new access pattern" → <strong>GSI</strong> because LSI cannot be added after creation.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">DynamoDB Streams = 24hr retention. <strong>Kinesis Data Streams for DynamoDB</strong> = up to 1 year + multiple consumers.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">TTL = auto-delete items at expiry. <strong>No cost. No WCUs consumed.</strong> Not Lambda, not Lifecycle.</span></div>
+    <div class="row"><span class="row-label rl-note">NOTE</span><span class="row-text">Max item size 400KB. Provisioned = predictable. On-Demand = unpredictable. PartiQL = SQL syntax on DynamoDB.</span></div>
+  </div>
+</div>
+
+<div class="card c4">
+  <div class="card-top"><div class="card-icon">RED</div><div class="card-head"><div class="card-name">Amazon Redshift</div><div class="card-tagline">Data warehouse. OLAP. Petabyte scale. Columnar. SQL analytics.</div></div></div>
+  <div class="card-body">
+    <div class="row"><span class="row-label rl-sep">SEP</span><span class="row-text">OLAP analytics only. Columnar storage. Petabyte scale. NOT for OLTP or web apps. 10x faster than traditional warehouses.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text"><strong>Spectrum</strong> = query S3. <strong>Federated Query</strong> = query RDS/Aurora. Both avoid data movement but from DIFFERENT sources.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text"><strong>Streaming Ingestion</strong> = Kinesis/MSK → Redshift directly, NO S3 staging. COPY = S3 → Redshift, batch, NOT real-time.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text"><strong>COPY loads INTO Redshift. UNLOAD exports OUT to S3.</strong> Direction is always swapped in wrong answers.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">Concurrency Scaling must be <strong>enabled via WLM queue</strong>. Does not auto-enable. Directly tested.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">"No persistent connection + Redshift" → <strong>Redshift Data API</strong>. Not JDBC/ODBC.</span></div>
+    <div class="row"><span class="row-label rl-note">NOTE</span><span class="row-text">Distribution styles: AUTO, EVEN, KEY (join optimization), ALL (small tables). Sort keys speed up WHERE clause filters. VACUUM + ANALYZE = regular maintenance.</span></div>
+  </div>
+</div>
+
+<div class="card c6">
+  <div class="card-top"><div class="card-icon">SDB</div><div class="card-head"><div class="card-name">Specialized Databases</div><div class="card-tagline">Five specialty services. Separator = data type.</div></div></div>
+  <div class="card-body">
+    <table class="mini-table">
+      <tr><td>DocumentDB</td><td>MongoDB-compatible. <strong>JSON documents.</strong> Scales 10GB increments.</td></tr>
+      <tr><td>MemoryDB</td><td>Redis-compatible. <strong>Durable</strong> in-memory. Primary DB. 160M req/s.</td></tr>
+      <tr><td>Keyspaces</td><td>Cassandra-compatible. IoT. Distributed. PITR 35 days.</td></tr>
+      <tr><td>Neptune</td><td><strong>Graph DB.</strong> Social networks, fraud detection, recommendations.</td></tr>
+      <tr><td>Timestream</td><td><strong>Time-series.</strong> IoT sensor data. 1000x faster than relational for time-series.</td></tr>
+    </table>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">MemoryDB vs ElastiCache: both Redis-compatible. <strong>MemoryDB = durable primary DB. ElastiCache = cache layer only.</strong> "Durable" keyword = MemoryDB.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">Timestream: <strong>recent data in memory, historical in cost-optimized storage</strong> automatically. Directly tested.</span></div>
+  </div>
+</div>
+
+<div class="card c7">
+  <div class="card-top"><div class="card-icon">OSS</div><div class="card-head"><div class="card-name">Amazon OpenSearch Service</div><div class="card-tagline">Full-text search. Log analytics. OpenSearch Dashboards (Kibana).</div></div></div>
+  <div class="card-body">
+    <div class="row"><span class="row-label rl-sep">SEP</span><span class="row-text">Full-text search, log analytics, Kibana-style dashboards. NOT for SQL analytics (Athena) or OLTP (RDS).</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">Storage tiers: <strong>Hot</strong>=EBS fast. <strong>UltraWarm</strong>=S3+cache cheap. <strong>Cold</strong>=S3 cheapest. "Old infrequent log data" → UltraWarm.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">"Automate moving OpenSearch indices to cheaper storage" → <strong>Index State Management (ISM)</strong>. Not Lambda. Not CloudWatch.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">"Secure OpenSearch Dashboards with user login" → <strong>Amazon Cognito</strong>. Not IAM alone.</span></div>
+  </div>
+</div>
+
+</div><!-- /grid -->
+</div><!-- /databases -->
+
+<!-- ═══════════════════════════════ STREAMING ═══════════════════════ -->
+<div id="streaming">
+<div class="section-header">
+  <div class="section-dot" style="background:var(--s3)"></div>
+  <span class="section-title" style="color:var(--s3)">Streaming Services</span>
+  <div class="section-line"></div>
+</div>
+<div class="grid">
+
+<div class="card c3">
+  <div class="card-top"><div class="card-icon">KDS</div><div class="card-head"><div class="card-name">Kinesis Data Streams</div><div class="card-tagline">TRUE real-time. Milliseconds. Replay. Multiple consumers.</div></div></div>
+  <div class="card-body">
+    <div class="row"><span class="row-label rl-sep">SEP</span><span class="row-text"><strong>Only truly real-time AWS streaming.</strong> Millisecond latency. Supports replay. Multiple consumers. You manage shards.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">Standard consumer = 200ms, shared 2MB/s per shard. <strong>Enhanced Fan-Out</strong> = 70ms, dedicated 2MB/s per consumer. "Multiple consumers need low latency" → Enhanced Fan-Out.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">"Preserve ordering for customer records" → use <strong>customer ID as partition key</strong>. Same key → same shard → ordered.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">Producer duplicates → embed <strong>unique record ID</strong>. Consumer duplicates → design <strong>idempotent consumer</strong>.</span></div>
+    <div class="row"><span class="row-label rl-note">NOTE</span><span class="row-text">1MB/s write or 1000 records/s per shard. 2MB/s read per shard. Retention 1-365 days. Records immutable. 1MB hard size limit per record.</span></div>
+  </div>
+</div>
+
+<div class="card c3">
+  <div class="card-top"><div class="card-icon">KFH</div><div class="card-head"><div class="card-name">Kinesis Data Firehose</div><div class="card-tagline">Near real-time. Fully managed. Deliver to S3/Redshift/OpenSearch.</div></div></div>
+  <div class="card-body">
+    <div class="row"><span class="row-label rl-sep">SEP</span><span class="row-text">Buffer data then deliver. <strong>NOT real-time.</strong> Fully managed, no shard management. Single destination. No replay.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">Firehose to Redshift = <strong>must use GZIP compression</strong>. SNAPPY is for S3 only. GZIP = Redshift. Directly tested.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">"Too many small files in S3 from Firehose" → <strong>increase buffer size and time</strong>. More accumulation = fewer larger files.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">"Transform data without writing consumer code" → <strong>Firehose with Lambda</strong> built-in transformation. Kinesis Streams requires custom consumer code.</span></div>
+    <div class="row"><span class="row-label rl-note">NOTE</span><span class="row-text">Delivers to: S3, Redshift, OpenSearch, Splunk. Automatic scaling. Pay per data volume. Buffer flushes on SIZE or TIME — whichever triggers first.</span></div>
+  </div>
+</div>
+
+<div class="card c7">
+  <div class="card-top"><div class="card-icon">MSK</div><div class="card-head"><div class="card-name">Amazon MSK</div><div class="card-tagline">Managed Apache Kafka. Use when Kafka is mentioned.</div></div></div>
+  <div class="card-body">
+    <div class="row"><span class="row-label rl-sep">SEP</span><span class="row-text"><strong>Kafka mentioned = MSK immediately.</strong> Topics + partitions data model. EBS storage. Configurable message size up to 10MB+.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">Kinesis = 1MB hard limit. <strong>MSK = configurable above 1MB.</strong> "Messages > 1MB" → MSK is the only answer.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">MSK auth: Mutual TLS, SASL/SCRAM, IAM. <strong>"Mutual TLS" or "SASL/SCRAM" = MSK immediately.</strong> Kinesis = IAM only.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">"Replicate Kafka topic to S3 without custom consumer" → <strong>MSK Connect</strong> with S3 connector. $0.11/worker/hr.</span></div>
+    <div class="row"><span class="row-label rl-note">NOTE</span><span class="row-text">Data on EBS volumes (1GB–16TB). MSK Serverless = no capacity management, IAM auth only. 2-3 AZs (3 recommended).</span></div>
+  </div>
+</div>
+
+<div class="card c5">
+  <div class="card-top"><div class="card-icon">FLK</div><div class="card-head"><div class="card-name">Apache Flink (MSAF)</div><div class="card-tagline">Stateful stream processing. Windowing. Complex aggregations.</div></div></div>
+  <div class="card-body">
+    <div class="row"><span class="row-label rl-sep">SEP</span><span class="row-text">Keywords: <strong>stateful, windowing, sliding window, tumbling window, complex event processing.</strong> Java, Python, Scala.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">Kinesis Streams = ingests/stores. Flink = <strong>processes and computes</strong>. "Aggregate stream" → Flink. "Store stream" → Kinesis.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text"><strong>RANDOM_CUT_FOREST</strong> = built-in anomaly detection on streaming numeric data. "Detect anomalies in stream without custom ML" = this function.</span></div>
+    <div class="row"><span class="row-label rl-note">NOTE</span><span class="row-text">KPU = 1 vCPU + 4GB memory. Fully serverless. Automatically scales. Priced per KPU-hour.</span></div>
+  </div>
+</div>
+
+</div><!-- /grid -->
+</div><!-- /streaming -->
+
+<!-- ═══════════════════════════════ ETL ═══════════════════════ -->
+<div id="etl">
+<div class="section-header">
+  <div class="section-dot" style="background:var(--s4)"></div>
+  <span class="section-title" style="color:var(--s4)">ETL & Data Integration</span>
+  <div class="section-line"></div>
+</div>
+<div class="grid wide">
+
+<div class="card c4">
+  <div class="card-top"><div class="card-icon">GLU</div><div class="card-head"><div class="card-name">AWS Glue — Full Feature Map</div><div class="card-tagline">Serverless ETL. Spark-based. Data Catalog. All sub-features tested.</div></div></div>
+  <div class="card-body">
+    <table class="mini-table">
+      <tr><td>Crawler</td><td>Auto-discovers schema → populates Data Catalog</td></tr>
+      <tr><td>Data Catalog</td><td>Stores table definitions. Used by Athena, Redshift Spectrum, EMR</td></tr>
+      <tr><td>ETL Job</td><td>Runs Spark/Python serverlessly. Transforms data.</td></tr>
+      <tr><td>DynamicFrame</td><td>Handles semi-structured/nested data. ResolveChoice for type conflicts.</td></tr>
+      <tr><td>DataBrew</td><td>No-code visual prep. Recipes=transforms. Quality rules=quality checks.</td></tr>
+      <tr><td>FindMatches ML</td><td>Deduplicate without unique ID. Fuzzy matching.</td></tr>
+      <tr><td>Sensitive Data Detection</td><td>Finds AND redacts PII in ETL pipeline.</td></tr>
+      <tr><td>Workflow</td><td>Orchestrate Glue-only pipelines (jobs + crawlers).</td></tr>
+      <tr><td>Interactive Sessions</td><td>Debug ETL interactively. Like a notebook.</td></tr>
+      <tr><td>Job Bookmarks</td><td>Avoid reprocessing. Remember where last run stopped.</td></tr>
+      <tr><td>Job Metrics/DPU</td><td>Find optimal DPUs via Job Metrics or Data Preview.</td></tr>
+      <tr><td>For Ray</td><td>Distributed Python. Batch + real-time.</td></tr>
+    </table>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text"><strong>Macie = detect PII only. Glue Sensitive Data Detection = detect AND redact.</strong> "Redact" keyword → Glue. Never Macie.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">"Glue reprocessing already-processed data" → enable <strong>Job Bookmarks</strong>. Directly tested.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">Crawler creates multiple tables → <strong>files have different schema, format, or compression.</strong> Fix = make all files consistent.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">New S3 partitions not in catalog → use <strong>enableUpdateCatalog</strong> in ETL script or run MSCK REPAIR TABLE in Athena.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">DynamicFrame type conflict → use <strong>ResolveChoice</strong> transform. Directly tested.</span></div>
+    <div class="row"><span class="row-label rl-note">NOTE</span><span class="row-text">EMR can use Glue Data Catalog as Hive metastore. AWSGlueServiceRole = access to EC2, S3, CloudWatch Logs. Billed per second.</span></div>
+  </div>
+</div>
+
+<div class="card c4">
+  <div class="card-top"><div class="card-icon">EMR</div><div class="card-head"><div class="card-name">Amazon EMR</div><div class="card-tagline">Managed Hadoop/Spark clusters. Full control. Custom code.</div></div></div>
+  <div class="card-body">
+    <div class="row"><span class="row-label rl-sep">SEP</span><span class="row-text">Use when: <strong>Hadoop, Hive, HBase, Presto, custom Spark, full cluster control</strong> is mentioned. More control than Glue.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text"><strong>Task nodes = no data</strong> → safe for Spot instances. <strong>Core nodes = HDFS data</strong> → never use Spot. Data loss risk.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text"><strong>HDFS</strong> = data LOST when cluster terminates. <strong>EMRFS</strong> = data in S3, persists after cluster. "Persist after cluster" → EMRFS.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">Managed Scaling scale-down removes <strong>task nodes first, then core nodes. Spot before On-Demand.</strong> Directly tested order.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">EMR Serverless → <strong>no cluster management</strong>. EMR on EKS → <strong>run on Kubernetes</strong>. EMR on EC2 → full cluster control.</span></div>
+    <div class="row"><span class="row-label rl-note">NOTE</span><span class="row-text">Transient cluster = auto-terminates after job. Long-running = manual termination. Pre-initialize EMR Serverless with 10% extra memory for overhead.</span></div>
+  </div>
+</div>
+
+<div class="card c6">
+  <div class="card-top"><div class="card-icon">LKF</div><div class="card-head"><div class="card-name">AWS Lake Formation</div><div class="card-tagline">Data lake governance. Row + column level security. On top of Glue.</div></div></div>
+  <div class="card-body">
+    <div class="row"><span class="row-label rl-sep">SEP</span><span class="row-text">Adds <strong>row-level and column-level security</strong> on top of Glue Data Catalog. Only service that can restrict which rows each user sees in S3 data.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">Glue Catalog = stores <strong>technical metadata</strong>. Lake Formation = adds <strong>security + permissions</strong> on that metadata. They work together.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">"Country-level data access" → <strong>Lake Formation row-level security</strong>. Not separate S3 buckets (high overhead). Not Redshift views.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">Lake Formation Governed Tables = <strong>ACID transactions + streaming + auto compaction</strong>. Regular tables don't have this.</span></div>
+    <div class="row"><span class="row-label rl-note">NOTE</span><span class="row-text">Think: Glue builds the data lake. Lake Formation secures it. DataZone adds business context on top.</span></div>
+  </div>
+</div>
+
+<div class="card c5">
+  <div class="card-top"><div class="card-icon">DZN</div><div class="card-head"><div class="card-name">Amazon DataZone</div><div class="card-tagline">Business data catalog. Glossary. Self-service. Data marketplace.</div></div></div>
+  <div class="card-body">
+    <div class="row"><span class="row-label rl-sep">SEP</span><span class="row-text">Keywords that ONLY point here: <strong>business glossary, custom metadata forms, data sharing workflows between teams, self-service discovery.</strong></span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">Glue Catalog = <strong>technical schema only</strong>. DataZone = <strong>business context + glossary + sharing workflows.</strong> "Business glossary" = DataZone instantly.</span></div>
+    <div class="row"><span class="row-label rl-note">NOTE</span><span class="row-text">Newer service. Answer when question says "business-friendly data catalog" or "least overhead data marketplace within organization."</span></div>
+  </div>
+</div>
+
+</div><!-- /grid -->
+</div><!-- /etl -->
+
+<!-- ═══════════════════════════════ QUERY ═══════════════════════ -->
+<div id="query">
+<div class="section-header">
+  <div class="section-dot" style="background:var(--s5)"></div>
+  <span class="section-title" style="color:var(--s5)">Query & Analytics</span>
+  <div class="section-line"></div>
+</div>
+<div class="grid">
+
+<div class="card c5">
+  <div class="card-top"><div class="card-icon">ATH</div><div class="card-head"><div class="card-name">Amazon Athena</div><div class="card-tagline">Serverless SQL on S3. Pay per TB scanned. Ad-hoc queries.</div></div></div>
+  <div class="card-body">
+    <div class="row"><span class="row-label rl-sep">SEP</span><span class="row-text">Best for <strong>one-time ad-hoc SQL on S3</strong>. $5/TB scanned. No infrastructure. DDL operations free.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">"New S3 partitions not visible in Athena" → run <strong>MSCK REPAIR TABLE</strong>. Directly and specifically tested.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">"Convert CSV to Parquet in Athena" → use <strong>CTAS (CREATE TABLE AS SELECT)</strong>. No Glue needed.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">"ACID transactions on S3 in Athena" → <strong>Apache Iceberg</strong> table format. Set table_type='ICEBERG'.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">"Track cost per team in Athena" → <strong>Workgroups</strong> with per-workgroup scan limits. Not IAM alone.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">"Recover deleted data in Athena" → <strong>time travel with Iceberg</strong>. Not S3 versioning.</span></div>
+    <div class="row"><span class="row-label rl-note">NOTE</span><span class="row-text">Powered by Presto. Federated Query = join S3 + RDS + DynamoDB in one SQL. Athena for Spark = serverless Spark without EMR. Encryption for results: SSE-S3, SSE-KMS, CSE-KMS.</span></div>
+  </div>
+</div>
+
+<div class="card c8">
+  <div class="card-top"><div class="card-icon">QS</div><div class="card-head"><div class="card-name">Amazon QuickSight</div><div class="card-tagline">BI dashboards. SPICE. Serverless. NOT real-time.</div></div></div>
+  <div class="card-body">
+    <div class="row"><span class="row-label rl-sep">SEP</span><span class="row-text">BI visualizations + dashboards for business users. Serverless. SPICE in-memory engine. Each user gets 10GB SPICE.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">"Athena queries timing out in QuickSight" → import data into <strong>SPICE</strong>. Not add Athena capacity.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text"><strong>Column-level security (CLS) = Enterprise edition only.</strong> Standard = row-level only. "Restrict columns" → must use Enterprise.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">"Real-time streaming dashboard" → <strong>NOT QuickSight</strong>. QuickSight is serverless = not real-time. Use OpenSearch Dashboards.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">Cross-region QuickSight to Redshift → <strong>VPC peering or PrivateLink</strong>. Not change region.</span></div>
+    <div class="row"><span class="row-label rl-note">NOTE</span><span class="row-text">Standard $9/user/month (annual). Enterprise $18. Extra SPICE $0.25/GB (Standard) $0.38/GB (Enterprise). Anti-pattern: highly formatted static reports, real-time.</span></div>
+  </div>
+</div>
+
+</div><!-- /grid -->
+</div><!-- /query -->
+
+<!-- ═══════════════════════════════ MIGRATION ═══════════════════════ -->
+<div id="migration">
+<div class="section-header">
+  <div class="section-dot" style="background:var(--s6)"></div>
+  <span class="section-title" style="color:var(--s6)">Migration & Transfer</span>
+  <div class="section-line"></div>
+</div>
+<div class="grid">
+
+<div class="card c6">
+  <div class="card-top"><div class="card-icon">DMS</div><div class="card-head"><div class="card-name">AWS DMS</div><div class="card-tagline">Database migration. CDC replication. Rows and tables.</div></div></div>
+  <div class="card-body">
+    <div class="row"><span class="row-label rl-sep">SEP</span><span class="row-text">Migrates <strong>database rows and tables</strong> between DB engines. Supports full load + CDC for ongoing replication.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">DMS vs DataSync: <strong>DMS = database rows. DataSync = files from NFS/SMB.</strong> "Database" → DMS. "Files/NFS/SMB" → DataSync.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">Same-engine migration (PostgreSQL → PostgreSQL) → <strong>DMS only, no SCT needed.</strong> Different engines → SCT first, then DMS.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">DMS Multi-AZ = <strong>replication instance is HA</strong>. Not the database itself. Different configurations.</span></div>
+    <div class="row"><span class="row-label rl-note">NOTE</span><span class="row-text">Targets include: Kinesis Data Streams, OpenSearch, Neptune, Redis (Kinesis = target only, not source). OLTP: Oracle→Aurora. OLAP: Teradata→Redshift.</span></div>
+  </div>
+</div>
+
+<div class="card c6">
+  <div class="card-top"><div class="card-icon">SCT</div><div class="card-head"><div class="card-name">AWS SCT</div><div class="card-tagline">Schema conversion only. Always used BEFORE DMS for heterogeneous migration.</div></div></div>
+  <div class="card-body">
+    <div class="row"><span class="row-label rl-sep">SEP</span><span class="row-text">Converts DDL, stored procedures, and triggers from one engine to another. Does NOT migrate data — DMS does that.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">SCT + DMS always in sequence: <strong>SCT converts schema FIRST → DMS migrates data SECOND.</strong> Never just DMS for heterogeneous.</span></div>
+    <div class="row"><span class="row-label rl-note">NOTE</span><span class="row-text">OLTP: SQL Server/Oracle → MySQL/PostgreSQL/Aurora. OLAP: Teradata/Oracle → Redshift.</span></div>
+  </div>
+</div>
+
+<div class="card c6">
+  <div class="card-top"><div class="card-icon">DS</div><div class="card-head"><div class="card-name">AWS DataSync</div><div class="card-tagline">File transfer. NFS/SMB/HDFS → S3/EFS/FSx. Preserves metadata.</div></div></div>
+  <div class="card-body">
+    <div class="row"><span class="row-label rl-sep">SEP</span><span class="row-text">Moves <strong>files and objects</strong> from on-premises file systems to S3, EFS, or FSx. Up to 10 Gbps. Preserves permissions.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">DataSync vs Transfer Family: <strong>DataSync = automated bulk file transfer. Transfer Family = SFTP/FTP protocol ongoing workflow.</strong></span></div>
+    <div class="row"><span class="row-label rl-note">NOTE</span><span class="row-text">Supports NFS, SMB, HDFS, S3 API as sources. Scheduling: hourly, daily, weekly.</span></div>
+  </div>
+</div>
+
+<div class="card c7">
+  <div class="card-top"><div class="card-icon">TRF</div><div class="card-head"><div class="card-name">AWS Transfer Family</div><div class="card-tagline">SFTP/FTP/FTPS/AS2 → S3 or EFS. Protocol-based file transfer.</div></div></div>
+  <div class="card-body">
+    <div class="row"><span class="row-label rl-sep">SEP</span><span class="row-text">Answer ONLY when <strong>SFTP, FTP, FTPS, or AS2 protocol</strong> is mentioned. Delivers files directly to S3 or EFS.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">Integrates with Active Directory, LDAP, Okta, Cognito for user authentication. "Partners drop files via SFTP" = Transfer Family.</span></div>
+  </div>
+</div>
+
+<div class="card c1">
+  <div class="card-top"><div class="card-icon">SNW</div><div class="card-head"><div class="card-name">AWS Snow Family</div><div class="card-tagline">Physical device. Petabytes. When internet is too slow.</div></div></div>
+  <div class="card-body">
+    <div class="row"><span class="row-label rl-sep">SEP</span><span class="row-text">Physical device shipped to you. Load data, ship back. AWS loads into S3. Device wiped after.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">"Limited bandwidth" or "petabytes" or "network transfer would take weeks" → <strong>Snow Family</strong>. DataSync = network transfer.</span></div>
+  </div>
+</div>
+
+</div><!-- /grid -->
+</div><!-- /migration -->
+
+<!-- ═══════════════════════════════ INTEGRATION ═══════════════════════ -->
+<div id="integration">
+<div class="section-header">
+  <div class="section-dot" style="background:var(--s7)"></div>
+  <span class="section-title" style="color:var(--s7)">Application Integration</span>
+  <div class="section-line"></div>
+</div>
+<div class="grid">
+
+<div class="card c7">
+  <div class="card-top"><div class="card-icon">SQS</div><div class="card-head"><div class="card-name">Amazon SQS</div><div class="card-tagline">Queue. Decouple. One consumer. DLQ for failures.</div></div></div>
+  <div class="card-body">
+    <div class="row"><span class="row-label rl-sep">SEP</span><span class="row-text">One producer → queue → one consumer processes one message. Decoupling and buffering. Not fan-out.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">Standard = unlimited throughput, possible out-of-order. <strong>FIFO = exactly-once + ordered = 3000 TPS max.</strong> "Order critical" = FIFO.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">4 parameters — all tested as answer choices:<br>
+    <strong>maxReceiveCount</strong> → DLQ trigger after N failures<br>
+    <strong>visibilityTimeout</strong> → hide while processing (increase if message reappears)<br>
+    <strong>delaySeconds</strong> → delay NEW messages on arrival<br>
+    <strong>ReceiveWaitTimeSeconds</strong> → long polling, reduces empty responses</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">visibilityTimeout vs delaySeconds: <strong>delay = hides on arrival. visibility = hides during processing.</strong> Different lifecycle stage.</span></div>
+  </div>
+</div>
+
+<div class="card c7">
+  <div class="card-top"><div class="card-icon">SNS</div><div class="card-head"><div class="card-name">Amazon SNS</div><div class="card-tagline">Pub/sub. One message → many subscribers. Fan-out.</div></div></div>
+  <div class="card-body">
+    <div class="row"><span class="row-label rl-sep">SEP</span><span class="row-text">Push one message to <strong>many subscribers simultaneously.</strong> HTTP, email, SMS, Lambda, SQS all supported as subscribers.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">"One S3 upload triggers three processing pipelines" → <strong>SNS → 3 SQS queues</strong>. Not three separate S3 notifications.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">SNS Message Filtering → subscribers receive <strong>only messages matching their filter</strong>. Avoids every subscriber getting every message.</span></div>
+  </div>
+</div>
+
+<div class="card c7">
+  <div class="card-top"><div class="card-icon">EVB</div><div class="card-head"><div class="card-name">Amazon EventBridge</div><div class="card-tagline">Event bus. Route events by rules. Cron scheduling. SaaS events.</div></div></div>
+  <div class="card-body">
+    <div class="row"><span class="row-label rl-sep">SEP</span><span class="row-text">Routes events from sources to targets based on rules. Supports cron/rate schedules. Schema Registry auto-discovers event formats.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">EventBridge vs EventBridge Pipes: <strong>EventBridge rules = one→many targets. Pipes = one→one with enrichment.</strong></span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">"Cron schedule to trigger Glue job" → <strong>EventBridge</strong>. "Glue-only pipeline chain" → Glue Workflow.</span></div>
+  </div>
+</div>
+
+<div class="card c5">
+  <div class="card-top"><div class="card-icon">SFN</div><div class="card-head"><div class="card-name">AWS Step Functions</div><div class="card-tagline">Multi-service workflow orchestration. Retries. Error handling. State machine.</div></div></div>
+  <div class="card-body">
+    <div class="row"><span class="row-label rl-sep">SEP</span><span class="row-text">Orchestrate workflows across multiple AWS services. Built-in retries, error catching, parallel steps, wait states. Visual state machine.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">Step Functions vs Glue Workflow vs MWAA:<br>
+    <strong>Glue-only pipeline</strong> → Glue Workflow<br>
+    <strong>Multi-service pipeline</strong> → Step Functions<br>
+    <strong>Airflow DAGs / existing Airflow</strong> → MWAA</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">"Retries and error handling in pipeline" → <strong>Step Functions</strong>. Lambda requires custom retry code.</span></div>
+  </div>
+</div>
+
+<div class="card c8">
+  <div class="card-top"><div class="card-icon">APF</div><div class="card-head"><div class="card-name">Amazon AppFlow</div><div class="card-tagline">SaaS → AWS. No custom code. Salesforce, Zendesk, SAP, Snowflake.</div></div></div>
+  <div class="card-body">
+    <div class="row"><span class="row-label rl-sep">SEP</span><span class="row-text"><strong>Any SaaS product name in question = AppFlow.</strong> Salesforce, Zendesk, ServiceNow, Marketo, Google Analytics. No custom API code.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">"Transfer from Salesforce to Snowflake" → <strong>AppFlow</strong>. Snowflake is non-AWS but AppFlow supports it. Unique fact tested directly.</span></div>
+  </div>
+</div>
+
+<div class="card c6">
+  <div class="card-top"><div class="card-icon">MWA</div><div class="card-head"><div class="card-name">Amazon MWAA</div><div class="card-tagline">Managed Apache Airflow. DAG-based. Complex scheduling.</div></div></div>
+  <div class="card-body">
+    <div class="row"><span class="row-label rl-sep">SEP</span><span class="row-text">Keywords: <strong>Airflow, DAG, existing Airflow code, Python-defined workflows.</strong> Managed infrastructure for Airflow.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">MWAA vs Step Functions: MWAA = Airflow/DAG-specific. Step Functions = AWS-native multi-service. No Airflow mention = Step Functions.</span></div>
+  </div>
+</div>
+
+</div><!-- /grid -->
+</div><!-- /integration -->
+
+<!-- ═══════════════════════════════ SECURITY ═══════════════════════ -->
+<div id="security">
+<div class="section-header">
+  <div class="section-dot" style="background:var(--s8)"></div>
+  <span class="section-title" style="color:var(--s8)">Security & Governance</span>
+  <div class="section-line"></div>
+</div>
+<div class="grid">
+
+<div class="card c8">
+  <div class="card-top"><div class="card-icon">KMS</div><div class="card-head"><div class="card-name">AWS KMS</div><div class="card-tagline">Encryption keys. Almost always the right encryption answer.</div></div></div>
+  <div class="card-body">
+    <div class="row"><span class="row-label rl-sep">SEP</span><span class="row-text">Default encryption answer for S3, EBS, EFS, RDS, Redshift, Glue, Kinesis, DynamoDB. Integrates with CloudTrail for key audit.</span></div>
+    <table class="mini-table">
+      <tr><td>AWS Owned Keys</td><td>Free. AWS manages. No visibility. Auto for S3/DynamoDB.</td></tr>
+      <tr><td>AWS Managed Keys</td><td>Free. Service-specific. Visible in console. Auto rotation.</td></tr>
+      <tr><td>Customer Managed (CMK)</td><td>$1/key/month. Full control. Cross-account. Audit trail.</td></tr>
+      <tr><td>Imported Keys</td><td>$1/key/month. You provide key material. Most control.</td></tr>
+    </table>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">"Keys must never be in AWS" → <strong>SSE-C or Imported Keys</strong> not CMK. CMK is still stored in AWS KMS.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">Symmetric = AES-256, one key, at rest. Asymmetric = RSA/ECC, public+private, for external parties to encrypt without AWS access.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">CloudHSM = dedicated hardware HSM. Only pick when question says <strong>"dedicated hardware" or "FIPS 140-2 Level 3."</strong> KMS for everything else.</span></div>
+  </div>
+</div>
+
+<div class="card c8">
+  <div class="card-top"><div class="card-icon">MCE</div><div class="card-head"><div class="card-name">Amazon Macie</div><div class="card-tagline">Detect PII in S3. ONLY detects. NEVER redacts.</div></div></div>
+  <div class="card-body">
+    <div class="row"><span class="row-label rl-sep">SEP</span><span class="row-text">Scans S3 buckets for PII using ML. <strong>Generates alerts. Cannot modify, move, or redact data.</strong></span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">"Detect AND redact PII" → <strong>Glue Sensitive Data Detection</strong>. Macie = detect only. This is the #1 Macie trap.</span></div>
+  </div>
+</div>
+
+<div class="card c8">
+  <div class="card-top"><div class="card-icon">SEC</div><div class="card-head"><div class="card-name">AWS Secrets Manager</div><div class="card-tagline">Store secrets. Auto-rotate credentials. RDS/Redshift integration.</div></div></div>
+  <div class="card-body">
+    <div class="row"><span class="row-label rl-sep">SEP</span><span class="row-text"><strong>Automatic rotation</strong> is the killer feature. Native RDS, Redshift credential rotation. Multi-region secret replication. All secrets encrypted with KMS.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">Secrets Manager vs SSM Parameter Store: <strong>"Automatic rotation" = Secrets Manager.</strong> SSM has no built-in rotation. Cost: Secrets Manager charges per secret.</span></div>
+  </div>
+</div>
+
+<div class="card c2">
+  <div class="card-top"><div class="card-icon">WAF</div><div class="card-head"><div class="card-name">AWS WAF + Shield</div><div class="card-tagline">WAF = Layer 7 app attacks. Shield = DDoS protection.</div></div></div>
+  <div class="card-body">
+    <div class="row"><span class="row-label rl-sep">SEP</span><span class="row-text">WAF = SQL injection, XSS, HTTP attack filtering. Web ACLs. Deployed on ALB, API Gateway, CloudFront. Shield = DDoS.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">"SQL injection / XSS" → WAF. "DDoS floods" → Shield Standard (free). "Advanced DDoS + 24/7 + cost coverage" → <strong>Shield Advanced</strong>.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">"Rate limit requests from one IP" → <strong>WAF rate-based rules</strong>. Not Shield.</span></div>
+  </div>
+</div>
+
+<div class="card c4">
+  <div class="card-top"><div class="card-icon">CWx</div><div class="card-head"><div class="card-name">CloudWatch vs CloudTrail vs Config</div><div class="card-tagline">Three monitoring services. Most confused trio on the exam.</div></div></div>
+  <div class="card-body">
+    <table class="mini-table">
+      <tr><td>CloudWatch</td><td><strong>App performance.</strong> Metrics, logs, alarms, dashboards. "Monitor ETL job" "CPU usage" "set alarm."</td></tr>
+      <tr><td>CloudTrail</td><td><strong>API call audit.</strong> Who did what, when, from where. "Who deleted bucket" "account activity" "forensics."</td></tr>
+      <tr><td>AWS Config</td><td><strong>Resource config compliance.</strong> Track changes to AWS resources. "Configuration drift" "compliance rules" "what did resource look like before."</td></tr>
+    </table>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">CloudTrail = global (all regions by default). CloudWatch = regional (can aggregate). Config = regional.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">"S3 bucket became public — auto alert" → <strong>AWS Config rule + SNS</strong>. Not CloudWatch. Not CloudTrail.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">CloudWatch types: <strong>Log Insights</strong>=query logs. <strong>Contributor Insights</strong>=top N contributors. <strong>Container Insights</strong>=ECS/EKS. <strong>Application Insights</strong>=auto app monitoring.</span></div>
+  </div>
+</div>
+
+<div class="card c1">
+  <div class="card-top"><div class="card-icon">CFN</div><div class="card-head"><div class="card-name">Amazon CloudFront</div><div class="card-tagline">CDN. 216 edge locations. Cache static content globally.</div></div></div>
+  <div class="card-body">
+    <div class="row"><span class="row-label rl-sep">SEP</span><span class="row-text">Cache content at edge globally. Reduces latency for static content. 216 PoPs worldwide. Integrates with WAF + Shield.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">CloudFront vs S3 CRR: CloudFront = cached (may be slightly stale, TTL-based). CRR = always current (near real-time). "Always fresh in specific region" → CRR. "Global low latency" → CloudFront.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">"Block direct S3 access, only via CloudFront" → <strong>Origin Access Control (OAC)</strong>. OAC replaced OAI. Always pick OAC in answers.</span></div>
+  </div>
+</div>
+
+</div><!-- /grid -->
+</div><!-- /security -->
+
+<!-- ═══════════════════════════════ COMPUTE ═══════════════════════ -->
+<div id="compute">
+<div class="section-header">
+  <div class="section-dot" style="background:var(--s1)"></div>
+  <span class="section-title" style="color:var(--s1)">Compute Services</span>
+  <div class="section-line"></div>
+</div>
+<div class="grid">
+
+<div class="card c1">
+  <div class="card-top"><div class="card-icon">EC2</div><div class="card-head"><div class="card-name">Amazon EC2 Instance Types</div><div class="card-tagline">On-Demand vs Spot vs Reserved. Match to workload.</div></div></div>
+  <div class="card-body">
+    <table class="mini-table">
+      <tr><td>On-Demand</td><td>Variable workloads. Flexible. No commitment.</td></tr>
+      <tr><td>Spot</td><td>Fault-tolerant only. Up to 90% cheaper. Can be interrupted. Big data, ML, batch.</td></tr>
+      <tr><td>Reserved</td><td>1-3 year commit. Long-running stable workloads. Databases, persistent clusters.</td></tr>
+    </table>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">EMR task nodes = Spot (no data risk). EMR core nodes = <strong>NEVER Spot</strong> (HDFS data on them). This is directly tested.</span></div>
+    <div class="row"><span class="row-label rl-note">NOTE</span><span class="row-text">Graviton = ARM-based, best price-performance. Used in MSK, RDS, MemoryDB, ElastiCache, OpenSearch, EMR, Lambda, Fargate.</span></div>
+  </div>
+</div>
+
+<div class="card c3">
+  <div class="card-top"><div class="card-icon">LMB</div><div class="card-head"><div class="card-name">AWS Lambda</div><div class="card-tagline">Serverless. Event-driven. Stateless. 15-min max timeout.</div></div></div>
+  <div class="card-body">
+    <div class="row"><span class="row-label rl-sep">SEP</span><span class="row-text">Event-driven, stateless, serverless. Triggers: S3, Kinesis, DynamoDB Streams, SQS, API Gateway, EventBridge.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">Lambda anti-patterns: <strong>"runs for 2 hours"</strong> → use EC2 (Lambda max = 15 min). <strong>"Stateful"</strong> → Lambda is stateless. <strong>"Real-time"</strong> → Lambda is serverless = not real-time.</span></div>
+    <div class="row"><span class="row-label rl-note">NOTE</span><span class="row-text">Free tier: 1M requests/month, 400K GB-seconds. $0.20/million requests. Billed per request + duration.</span></div>
+  </div>
+</div>
+
+<div class="card c4">
+  <div class="card-top"><div class="card-icon">BAT</div><div class="card-head"><div class="card-name">AWS Batch</div><div class="card-tagline">Any batch computing job in a Docker container. General purpose.</div></div></div>
+  <div class="card-body">
+    <div class="row"><span class="row-label rl-sep">SEP</span><span class="row-text">Any computing job as Docker container. Not ETL-specific. No data catalog. General batch compute.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">Batch vs Glue: <strong>Glue = ETL + data catalog + Spark.</strong> Batch = general compute jobs beyond ETL. "Non-ETL batch job in container" → Batch.</span></div>
+  </div>
+</div>
+
+</div><!-- /grid -->
+</div><!-- /compute -->
+
+<!-- ═══════════════════════════════ DEVOPS ═══════════════════════ -->
+<div id="devops">
+<div class="section-header">
+  <div class="section-dot" style="background:var(--s3)"></div>
+  <span class="section-title" style="color:var(--s3)">DevOps & IaC</span>
+  <div class="section-line"></div>
+</div>
+<div class="grid">
+
+<div class="card c3">
+  <div class="card-top"><div class="card-icon">CFM</div><div class="card-head"><div class="card-name">AWS CloudFormation</div><div class="card-tagline">Infrastructure as Code. Declarative. Stacks. YAML/JSON.</div></div></div>
+  <div class="card-body">
+    <div class="row"><span class="row-label rl-sep">SEP</span><span class="row-text">Declarative IaC. You say WHAT you want, CloudFormation figures out HOW and in what ORDER to create it.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">"Delete all dev resources at 5PM, recreate at 8AM" → <strong>delete and recreate CloudFormation stack</strong>. Stack = all resources as one unit.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">"Track costs per environment" → CloudFormation tags all resources in a stack → easy per-environment cost tracking.</span></div>
+  </div>
+</div>
+
+<div class="card c3">
+  <div class="card-top"><div class="card-icon">CIC</div><div class="card-head"><div class="card-name">Code Services — CI/CD</div><div class="card-tagline">Four services. Each owns one pipeline stage.</div></div></div>
+  <div class="card-body">
+    <table class="mini-table">
+      <tr><td>CodeCommit</td><td>Store code. Managed Git. Source stage.</td></tr>
+      <tr><td>CodeBuild</td><td>Compile + test. Build artifacts. Build stage.</td></tr>
+      <tr><td>CodeDeploy</td><td>Deploy to EC2, Lambda, ECS, on-premises. Deploy stage.</td></tr>
+      <tr><td>CodePipeline</td><td>Orchestrate ALL stages end-to-end. The glue.</td></tr>
+    </table>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">"Automate full release from commit to production" → <strong>CodePipeline</strong>. It orchestrates, not individual Code services.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">CodeDeploy: <strong>blue/green = new version on fresh instances, traffic switched.</strong> Rolling = incremental replacement. Both support rollback via CloudWatch.</span></div>
+    <div class="row"><span class="row-label rl-trap">TRAP</span><span class="row-text">"Deploy to on-premises AND EC2" → <strong>CodeDeploy</strong>. It supports hybrid deployments. Directly tested.</span></div>
+  </div>
+</div>
+
+</div><!-- /grid -->
+</div><!-- /devops -->
+
+<!-- ═══════════════════════════════ MASTER KEYWORD MAP ═══════════════════════ -->
+<div id="master">
+<div class="section-header">
+  <div class="section-dot" style="background:var(--s4)"></div>
+  <span class="section-title" style="color:var(--s4)">Master Keyword → Answer Map</span>
+  <div class="section-line"></div>
+</div>
+<p style="font-size:12px;color:var(--muted);margin-bottom:1rem;">See a keyword in the question → instantly know the answer. The exam's most tested phrase-to-service mappings.</p>
+<table class="master-table">
+  <thead><tr><th>Keyword / Phrase in Question</th><th>Answer</th><th>Why</th></tr></thead>
+  <tbody>
+    <tr><td class="kw-cell">real-time / milliseconds / sub-second</td><td class="ans-cell">Kinesis Data Streams</td><td>Only truly real-time AWS streaming. Serverless = NOT real-time.</td></tr>
+    <tr><td class="kw-cell">near real-time / buffer / deliver to S3</td><td class="ans-cell">Kinesis Firehose</td><td>Buffers 60s+ before delivery. Fully managed.</td></tr>
+    <tr><td class="kw-cell">Kafka / Kafka ACL / Kafka topics</td><td class="ans-cell">Amazon MSK</td><td>Immediately. Any Kafka mention = MSK.</td></tr>
+    <tr><td class="kw-cell">stateful / windowing / sliding window</td><td class="ans-cell">Apache Flink (MSAF)</td><td>Only Flink does stateful stream processing with windowing.</td></tr>
+    <tr><td class="kw-cell">anomaly detection on stream</td><td class="ans-cell">RANDOM_CUT_FOREST (Flink)</td><td>Built-in function. No custom ML needed.</td></tr>
+    <tr><td class="kw-cell">query S3 / ad-hoc SQL / pay per query</td><td class="ans-cell">Amazon Athena</td><td">Serverless SQL on S3. $5/TB. Best for one-time queries.</td></tr>
+    <tr><td class="kw-cell">data warehouse / OLAP / petabyte analytics</td><td class="ans-cell">Amazon Redshift</td><td>Columnar warehouse. Not for OLTP.</td></tr>
+    <tr><td class="kw-cell">query S3 FROM Redshift without loading</td><td class="ans-cell">Redshift Spectrum</td><td>External tables on S3. Uses Glue Catalog.</td></tr>
+    <tr><td class="kw-cell">query RDS FROM Redshift without copying</td><td class="ans-cell">Redshift Federated Query</td><td>Live RDS/Aurora from Redshift SQL. No ETL.</td></tr>
+    <tr><td class="kw-cell">Kinesis → Redshift, no S3 staging</td><td class="ans-cell">Redshift Streaming Ingestion</td><td>Direct into materialized views. No S3 hop.</td></tr>
+    <tr><td class="kw-cell">no persistent connection + Redshift</td><td class="ans-cell">Redshift Data API</td><td>HTTP-based, async, no JDBC needed.</td></tr>
+    <tr><td class="kw-cell">ETL / transform data / Spark / data catalog</td><td class="ans-cell">AWS Glue</td><td>Serverless ETL. Crawler + Catalog + Jobs.</td></tr>
+    <tr><td class="kw-cell">redact PII in ETL pipeline</td><td class="ans-cell">Glue Sensitive Data Detection</td><td>Macie = detect only. Glue = detect + redact.</td></tr>
+    <tr><td class="kw-cell">deduplicate without unique ID</td><td class="ans-cell">Glue FindMatches ML</td><td>Fuzzy ML deduplication. No key needed.</td></tr>
+    <tr><td class="kw-cell">Glue reprocessing old data</td><td class="ans-cell">Enable Job Bookmarks</td><td>Remembers where last run stopped.</td></tr>
+    <tr><td class="kw-cell">no-code visual data prep</td><td class="ans-cell">Glue DataBrew</td><td>Business analysts. Recipes = transforms.</td></tr>
+    <tr><td class="kw-cell">Glue-only pipeline orchestration</td><td class="ans-cell">Glue Workflow</td><td>Multi-service = Step Functions.</td></tr>
+    <tr><td class="kw-cell">Hadoop / Hive / HBase / custom Spark cluster</td><td class="ans-cell">Amazon EMR</td><td>Full cluster control. Hadoop ecosystem.</td></tr>
+    <tr><td class="kw-cell">persist data after EMR cluster terminates</td><td class="ans-cell">EMRFS (S3)</td><td>HDFS = lost on termination. EMRFS = persists.</td></tr>
+    <tr><td class="kw-cell">data lake governance / row-column access</td><td class="ans-cell">AWS Lake Formation</td><td>Only service with row + column level S3 security.</td></tr>
+    <tr><td class="kw-cell">business glossary / data marketplace</td><td class="ans-cell">Amazon DataZone</td><td>Business context catalog. Not Glue. Not Lake Formation.</td></tr>
+    <tr><td class="kw-cell">Salesforce / ServiceNow / Zendesk / SaaS app</td><td class="ans-cell">Amazon AppFlow</td><td>Any SaaS name = AppFlow. No custom code.</td></tr>
+    <tr><td class="kw-cell">fan-out / one event many pipelines</td><td class="ans-cell">SNS → multiple SQS queues</td><td>SNS fan-out pattern.</td></tr>
+    <tr><td class="kw-cell">decouple / buffer messages / queue</td><td class="ans-cell">Amazon SQS</td><td">One producer, one consumer pattern.</td></tr>
+    <tr><td class="kw-cell">order of messages critical</td><td class="ans-cell">SQS FIFO Queue</td><td>Exactly-once + ordered. 3000 TPS limit.</td></tr>
+    <tr><td class="kw-cell">message fails → move to separate queue</td><td class="ans-cell">SQS DLQ + maxReceiveCount</td><td>Set maxReceiveCount then configure DLQ.</td></tr>
+    <tr><td class="kw-cell">message reappears during processing</td><td class="ans-cell">Increase visibilityTimeout</td><td>Timeout shorter than processing time = reappears.</td></tr>
+    <tr><td class="kw-cell">multi-service workflow / retries / error handling</td><td class="ans-cell">AWS Step Functions</td><td>State machine. Built-in retries. Multi-service.</td></tr>
+    <tr><td class="kw-cell">Airflow / DAG / existing Airflow workflows</td><td class="ans-cell">Amazon MWAA</td><td>Managed Airflow. DAG = MWAA.</td></tr>
+    <tr><td class="kw-cell">who deleted / who made API call / audit</td><td class="ans-cell">AWS CloudTrail</td><td">API call history. Not CloudWatch.</td></tr>
+    <tr><td class="kw-cell">configuration drift / compliance rules</td><td class="ans-cell">AWS Config</td><td>Resource config tracking. Not CloudWatch.</td></tr>
+    <tr><td class="kw-cell">app metrics / alarms / dashboards / logs</td><td class="ans-cell">Amazon CloudWatch</td><td">Performance monitoring. Not auditing.</td></tr>
+    <tr><td class="kw-cell">encrypt almost anything</td><td class="ans-cell">AWS KMS</td><td">Almost always correct. S3/EBS/RDS/Glue/Kinesis/DynamoDB.</td></tr>
+    <tr><td class="kw-cell">automatically rotate DB credentials</td><td class="ans-cell">AWS Secrets Manager</td><td>SSM has no built-in rotation.</td></tr>
+    <tr><td class="kw-cell">detect PII in S3</td><td class="ans-cell">Amazon Macie</td><td">Detect only. Cannot modify data.</td></tr>
+    <tr><td class="kw-cell">SQL injection / XSS / web app attacks</td><td class="ans-cell">AWS WAF</td><td>Layer 7 protection. Web ACLs.</td></tr>
+    <tr><td class="kw-cell">DDoS + 24/7 + cost coverage</td><td class="ans-cell">AWS Shield Advanced</td><td>Standard = free basic DDoS. Advanced = paid, full.</td></tr>
+    <tr><td class="kw-cell">MongoDB / JSON documents</td><td class="ans-cell">Amazon DocumentDB</td><td>MongoDB-compatible. Not DynamoDB.</td></tr>
+    <tr><td class="kw-cell">graph / social network / fraud via connections</td><td class="ans-cell">Amazon Neptune</td><td">Graph DB. Billions of relationships.</td></tr>
+    <tr><td class="kw-cell">time-series / IoT sensor readings over time</td><td class="ans-cell">Amazon Timestream</td><td>1000x faster than relational for time-series.</td></tr>
+    <tr><td class="kw-cell">in-memory durable / Redis primary DB</td><td class="ans-cell">Amazon MemoryDB</td><td>Durable = MemoryDB. Cache only = ElastiCache.</td></tr>
+    <tr><td class="kw-cell">migrate database files/NFS to S3</td><td class="ans-cell">AWS DataSync</td><td>Files = DataSync. DB rows = DMS.</td></tr>
+    <tr><td class="kw-cell">SFTP / FTP into S3</td><td class="ans-cell">AWS Transfer Family</td><td>Protocol-based file transfer.</td></tr>
+    <tr><td class="kw-cell">petabytes / limited bandwidth / physical device</td><td class="ans-cell">AWS Snow Family</td><td">Ship physical device. Too much data for internet.</td></tr>
+    <tr><td class="kw-cell">BI dashboard / visualize / SPICE</td><td class="ans-cell">Amazon QuickSight</td><td">Business intelligence. Not real-time.</td></tr>
+    <tr><td class="kw-cell">query-efficient format / reduce Athena cost</td><td class="ans-cell">Apache Parquet + partitions</td><td">Columnar. Scan only needed columns. Always.</td></tr>
+    <tr><td class="kw-cell">new partitions not visible in Athena</td><td class="ans-cell">MSCK REPAIR TABLE</td><td">Updates partition metadata. Directly tested.</td></tr>
+    <tr><td class="kw-cell">ACID transactions on S3 / Athena</td><td class="ans-cell">Apache Iceberg table</td><td>table_type='ICEBERG' in CREATE TABLE.</td></tr>
+    <tr><td class="kw-cell">automate full CI/CD commit to production</td><td class="ans-cell">AWS CodePipeline</td><td">Orchestrates CodeCommit + CodeBuild + CodeDeploy.</td></tr>
+    <tr><td class="kw-cell">IaC / provision AWS resources as code</td><td class="ans-cell">AWS CloudFormation</td><td">Declarative. Stacks group resources.</td></tr>
+    <tr><td class="kw-cell">least operational overhead</td><td class="ans-cell">Most managed / serverless option</td><td">Always pick the service requiring least custom code/config.</td></tr>
+  </tbody>
+</table>
+</div><!-- /master -->
+
+<!-- FINAL TIPS -->
+<div style="background:var(--surface);border:1px solid var(--border2);border-radius:8px;padding:1.2rem 1.4rem;margin-bottom:2rem;">
+  <div style="font-family:'Fira Code',monospace;font-size:10px;color:var(--s3);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.8rem;">5 elimination rules — apply to every question</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px;">
+    <div style="background:var(--surface2);border-radius:6px;padding:0.6rem 0.8rem;font-size:12px;color:var(--muted);border-left:3px solid var(--s2);">Question says <strong style="color:var(--text)">"real-time"</strong> → eliminate Lambda, S3, Glue, Firehose, QuickSight immediately</div>
+    <div style="background:var(--surface2);border-radius:6px;padding:0.6rem 0.8rem;font-size:12px;color:var(--muted);border-left:3px solid var(--s1);">Question says <strong style="color:var(--text)">"least operational overhead"</strong> → pick most fully managed option</div>
+    <div style="background:var(--surface2);border-radius:6px;padding:0.6rem 0.8rem;font-size:12px;color:var(--muted);border-left:3px solid var(--s3);">Question says <strong style="color:var(--text)">"no custom code"</strong> → eliminate Lambda scripts and custom solutions</div>
+    <div style="background:var(--surface2);border-radius:6px;padding:0.6rem 0.8rem;font-size:12px;color:var(--muted);border-left:3px solid var(--s4);">Answer mentions <strong style="color:var(--text)">Deequ, Zeppelin, non-AWS tools</strong> → eliminate immediately</div>
+    <div style="background:var(--surface2);border-radius:6px;padding:0.6rem 0.8rem;font-size:12px;color:var(--muted);border-left:3px solid var(--s5);">Two options seem equal → pick the <strong style="color:var(--text)">narrower purpose-built service</strong> over the general one</div>
+  </div>
+</div>
+
+<div class="footer">
+  <span class="footer-text">AWS DEA-C01 Complete Service Lookup · 2025/2026</span>
+  <span class="footer-text" style="color:var(--s1);">You are ready. Go pass. ✓</span>
+</div>
+
+</div><!-- /wrap -->
+</body>
+</html>

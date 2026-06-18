@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>AWS DEA-C01 Complete Study Guide</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#0a0f1e;color:#e2e8f0;line-height:1.6;font-size:14px}
+/* NAV */
+.top-nav{position:sticky;top:0;z-index:200;background:#0d1424;border-bottom:2px solid #1e40af;display:flex;align-items:center;gap:0;overflow-x:auto}
+.nav-tab{padding:14px 24px;cursor:pointer;font-weight:700;font-size:0.85rem;border-bottom:3px solid transparent;white-space:nowrap;color:#64748b;transition:all 0.2s}
+.nav-tab:hover{color:#93c5fd;background:#111827}
+.nav-tab.active{color:#38bdf8;border-bottom-color:#38bdf8;background:#111827}
+.nav-brand{padding:14px 20px;font-weight:900;font-size:0.95rem;color:#1d4ed8;border-right:1px solid #1e293b;white-space:nowrap}
+/* PAGES */
+.page{display:none}.page.active{display:block}
+/* HERO */
+.hero{background:linear-gradient(135deg,#0f2044 0%,#0a0f1e 70%);padding:40px 20px;text-align:center;border-bottom:1px solid #1e3a5f}
+.hero h1{font-size:1.9rem;font-weight:900;color:#38bdf8;letter-spacing:-0.5px}
+.hero p{color:#64748b;margin-top:8px}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.badge{background:#0f2044;border:1px solid #1e40af;color:#93c5fd;padding:4px 12px;border-radius:20px;font-size:0.75rem;font-weight:700}
+/* DOMAIN HEADER */
+.domain-hdr{display:flex;align-items:center;gap:12px;padding:13px 18px;border-radius:8px;margin:24px 0 12px;cursor:pointer;user-select:none}
+.domain-hdr h2{font-size:1rem;font-weight:800;color:#fff;flex:1}
+.domain-hdr .pct{font-size:0.75rem;font-weight:700;padding:3px 10px;background:rgba(255,255,255,0.1);border-radius:10px;color:#e2e8f0}
+.domain-hdr .tog{font-size:0.8rem;color:rgba(255,255,255,0.5);transition:transform 0.2s}
+.domain-hdr.open .tog{transform:rotate(180deg)}
+/* SECTION */
+.cs-section{background:#111827;border:1px solid #1e293b;border-radius:8px;margin-bottom:10px;overflow:hidden}
+.cs-sec-title{background:#1e293b;padding:9px 16px;font-weight:700;font-size:0.83rem;color:#e2e8f0;cursor:pointer;display:flex;justify-content:space-between;user-select:none}
+.cs-sec-title:hover{background:#263548}
+.cs-sec-body{display:none}
+.cs-sec-body.open{display:block}
+/* TABLE */
+table.cs-table{width:100%;border-collapse:collapse}
+table.cs-table td{padding:9px 14px;border-bottom:1px solid #1a2236;vertical-align:top;font-size:0.82rem}
+table.cs-table tr:last-child td{border-bottom:none}
+table.cs-table td:first-child{width:190px;color:#7dd3fc;font-weight:700;background:#0d1a2e;white-space:nowrap}
+table.cs-table td:last-child{color:#cbd5e1}
+table.cs-table tr:hover td{background:rgba(14,165,233,0.05)}
+.hl{color:#fde047;font-weight:700}
+.g{color:#4ade80;font-weight:600}
+.r{color:#f87171}
+/* QUICK DECIDE */
+table.qd td{font-size:0.82rem}
+table.qd td:first-child{width:auto;color:#94a3b8;white-space:normal}
+table.qd td:last-child{color:#4ade80;font-weight:700}
+/* NUMBERS GRID */
+.num-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;padding:12px}
+.num-card{background:#0d1a2e;border:1px solid #1e293b;border-radius:6px;padding:10px 14px}
+.num-card .val{color:#38bdf8;font-size:1.2rem;font-weight:900}
+.num-card .lbl{color:#64748b;font-size:0.75rem;margin-top:2px}
+/* TRAPS */
+table.trap td:first-child{width:200px;color:#f87171;font-weight:700;background:#1a0a0a;white-space:normal}
+/* CONTAINER */
+.ctn{max-width:960px;margin:0 auto;padding:16px}
+/* ===== Q&A ===== */
+.qa-controls{background:#0d1424;border-bottom:1px solid #1e293b;padding:12px 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;position:sticky;top:49px;z-index:150}
+.btn{padding:7px 16px;border:none;border-radius:6px;cursor:pointer;font-weight:700;font-size:0.8rem;transition:all 0.2s}
+.btn-blue{background:#1d4ed8;color:#fff}.btn-blue:hover{background:#1e40af}
+.btn-green{background:#15803d;color:#fff}.btn-green:hover{background:#166534}
+.btn-slate{background:#334155;color:#e2e8f0}.btn-slate:hover{background:#475569}
+.btn.active-mode{outline:2px solid #fde047;outline-offset:2px}
+.score-pill{background:#0f2044;border:1px solid #1e40af;border-radius:20px;padding:5px 14px;font-size:0.8rem;color:#93c5fd;font-weight:700}
+.filter-row{background:#080d1a;padding:8px 16px;display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid #1e293b}
+.fb{padding:4px 12px;border:1px solid #1e293b;border-radius:20px;background:transparent;color:#64748b;cursor:pointer;font-size:0.75rem;font-weight:600}
+.fb.act{background:#0f2044;border-color:#1d4ed8;color:#93c5fd}
+/* Q CARD */
+.q-card{background:#111827;border:1px solid #1e293b;border-radius:10px;margin-bottom:14px;overflow:hidden;transition:border-color 0.2s}
+.q-card.ok{border-color:#16a34a}
+.q-card.bad{border-color:#dc2626}
+.q-hdr{padding:14px 16px;background:#0d1424;display:flex;gap:10px;align-items:flex-start}
+.q-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.q-num{background:#1d4ed8;color:#fff;font-weight:800;font-size:0.72rem;padding:2px 9px;border-radius:12px}
+.dtag{font-size:0.68rem;padding:2px 7px;border-radius:10px;font-weight:700}
+.dt1{background:#0c3460;color:#60a5fa}.dt2{background:#064e3b;color:#6ee7b7}
+.dt3{background:#3b1a6e;color:#c4b5fd}.dt4{background:#4a1020;color:#fca5a5}
+.multi-tag{font-size:0.68rem;color:#fde047;background:#2a2600;padding:2px 7px;border-radius:10px;font-weight:700}
+.q-txt{color:#e2e8f0;font-size:0.88rem;line-height:1.6;flex:1}
+.opts{padding:10px 14px;display:flex;flex-direction:column;gap:7px}
+.opt{display:flex;align-items:flex-start;gap:9px;padding:9px 12px;border:1px solid #1e293b;border-radius:7px;cursor:pointer;transition:all 0.15s;font-size:0.83rem;color:#cbd5e1}
+.opt:hover{background:#1a2a40;border-color:#1d4ed8}
+.opt.sel{background:#1a2a40;border-color:#1d4ed8}
+.opt.cor{background:#0a2a0a;border-color:#16a34a;color:#86efac}
+.opt.wrn{background:#2a0a0a;border-color:#dc2626;color:#fca5a5}
+.opt.sho{background:#0a2a0a;border-color:#16a34a}
+.oltr{background:#1e293b;color:#94a3b8;font-weight:800;padding:2px 8px;border-radius:5px;font-size:0.75rem;min-width:26px;text-align:center;flex-shrink:0;margin-top:1px}
+.opt.cor .oltr,.opt.sho .oltr{background:#16a34a;color:#fff}
+.opt.wrn .oltr{background:#dc2626;color:#fff}
+.q-foot{padding:8px 14px;border-top:1px solid #1e293b;display:flex;gap:8px;align-items:center}
+.sub-btn{padding:6px 16px;background:#1d4ed8;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:700;font-size:0.8rem}
+.sub-btn:hover{background:#1e40af}
+.sub-btn:disabled{background:#1e293b;color:#475569;cursor:not-allowed}
+.exp-box{display:none;background:#0a1020;padding:12px 16px;border-top:1px solid #1e293b;font-size:0.82rem}
+.exp-box.show{display:block}
+.exp-ans{color:#4ade80;font-weight:700;margin-bottom:5px}
+.exp-txt{color:#94a3b8;line-height:1.7}
+.exp-tip{color:#fde047;font-size:0.79rem;margin-top:6px;padding:6px 10px;background:#1a1600;border-left:3px solid #fde047;border-radius:0 4px 4px 0}
+.prog-bar{height:3px;background:#1e293b}
+.prog-fill{height:3px;background:#1d4ed8;transition:width 0.3s}
+@media(max-width:600px){
+  .top-nav{font-size:0.75rem}
+  .nav-tab{padding:12px 14px}
+  table.cs-table td:first-child{width:110px;font-size:0.75rem}
+  table.cs-table td:last-child{font-size:0.77rem}
+  .q-txt{font-size:0.82rem}
+  .opt{font-size:0.78rem}
+  .num-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="top-nav">
+  <div class="nav-brand">🎯 DEA-C01</div>
+  <div class="nav-tab active" onclick="showPage('cs')">📋 Cheatsheet</div>
+  <div class="nav-tab" onclick="showPage('qa')">❓ Practice Q&A</div>
+</div>
+
+<!-- ===================== CHEATSHEET PAGE ===================== -->
+<div id="page-cs" class="page active">
+<div class="hero">
+  <h1>AWS Certified Data Engineer Associate — DEA-C01</h1>
+  <p>Master Cheatsheet · All 4 Domains · Every Exam-Critical Service</p>
+  <div class="badges">
+    <span class="badge">65 Questions</span><span class="badge">130 Minutes</span>
+    <span class="badge">Pass: 720/1000</span><span class="badge">$150 USD</span><span class="badge">Valid 3 Years</span>
+    <span class="badge">Compensatory Scoring — no per-domain minimum</span>
+  </div>
+</div>
+<div class="ctn">
+
+<!-- D1 -->
+<div class="domain-hdr open" style="background:linear-gradient(90deg,#0c3460,#111827)" onclick="toggleDomain(this)">
+  <span style="font-size:1.5rem">⚡</span><h2>Domain 1 — Data Ingestion &amp; Transformation</h2>
+  <span class="pct">34% · ~22 Qs</span><span class="tog">▼</span>
+</div>
+<div class="d1-body">
+
+<div class="cs-section"><div class="cs-sec-title" onclick="toggleSec(this)">Amazon Kinesis <span>▼</span></div>
+<div class="cs-sec-body open"><table class="cs-table">
+<tr><td>Data Streams (KDS)</td><td>Real-time &lt;1s. <span class="hl">Shard = 1MB/s in · 2MB/s out · 1000 rec/s in</span>. Retention: 24hr→365d. <span class="g">REPLAY supported</span>. Enhanced Fan-Out = dedicated 2MB/s/consumer via HTTP/2 push. Producers: SDK, KPL, Agent. Consumers: Lambda, KCL, Flink, Firehose</td></tr>
+<tr><td>Firehose</td><td>Near real-time (60s buffer). <span class="r">NO replay</span>. Serverless. Destinations: S3, Redshift, OpenSearch, Splunk, HTTP. Built-in Lambda transform. Built-in JSON→Parquet/ORC conversion. At-least-once delivery (duplicates possible)</td></tr>
+<tr><td>KDS vs Firehose</td><td>Replay needed → KDS. Simple delivery to S3/Redshift, no replay → Firehose (cheaper). Firehose buffers; KDS is true sub-second streaming</td></tr>
+<tr><td>KDS vs SQS</td><td>KDS: ordered within shard, replay, multiple consumers. SQS: at-least-once, auto-delete, decoupling. FIFO SQS: ordered but capped throughput. Use KDS for streaming analytics</td></tr>
+<tr><td>KDS vs MSK</td><td>KDS: AWS-native, simpler, limited ecosystem. MSK: managed Kafka, open-source (Kafka Connect, Schema Registry). Choose MSK for existing Kafka workloads</td></tr>
+<tr><td>Enhanced Fan-Out</td><td>Dedicated 2MB/s per consumer per shard, HTTP/2 push (vs polling). Use when multiple consumers each need full throughput independently</td></tr>
+<tr><td>Shard Math</td><td>Need 6MB/s → 6 shards. <span class="hl">GetRecords.IteratorAgeMilliseconds</span> = consumer lag. WriteProvisionedThroughputExceeded → add shards</td></tr>
+</table></div></div>
+
+<div class="cs-section"><div class="cs-sec-title" onclick="toggleSec(this)">AWS Glue <span>▼</span></div>
+<div class="cs-sec-body open"><table class="cs-table">
+<tr><td>ETL Jobs</td><td>Serverless Apache Spark/PySpark. DynamicFrame &gt; DataFrame for semi-structured data. <span class="hl">Job Bookmarks</span> = track processed data to avoid reprocessing on rerun (enable for incremental loads)</td></tr>
+<tr><td>Crawlers</td><td>Auto-detect schema + partitions → Glue Data Catalog. Schedule or trigger via EventBridge. Supports S3, JDBC (RDS/Redshift), DynamoDB, MongoDB, Delta Lake</td></tr>
+<tr><td>Data Catalog</td><td>Central metadata repo. One per account per region. Used by Athena, Redshift Spectrum, EMR, Lake Formation. Stores table definitions, schemas, partition info</td></tr>
+<tr><td>Glue Studio</td><td>Visual drag-and-drop pipeline builder. Generates PySpark. Good for building pipelines without writing code</td></tr>
+<tr><td>Glue DataBrew</td><td>No-code visual data prep. 250+ transforms. Profiling + quality rules. For business analysts. <span class="hl">DataBrew = data cleaning. Studio = pipeline building</span></td></tr>
+<tr><td>Glue Workflows</td><td>Orchestrate Glue jobs + crawlers <span class="r">ONLY</span>. Cannot trigger Lambda, SNS, EMR → use Step Functions for cross-service pipelines</td></tr>
+<tr><td>Glue vs EMR</td><td><span class="g">Glue</span>: serverless, managed, LEAST operational overhead. <span class="g">EMR</span>: full cluster, Spot savings (up to 90%), custom libs, cheaper at scale. EXAM: "least effort" → Glue. "Cost optimization at scale" → EMR</td></tr>
+<tr><td>Worker Types</td><td>G.1X (4vCPU/16GB), G.2X (8vCPU/32GB), G.4X (16vCPU/64GB), G.8X (32vCPU/128GB). Flex = Spot (cheap, non-urgent). Auto Scaling: set min/max workers</td></tr>
+</table></div></div>
+
+<div class="cs-section"><div class="cs-sec-title" onclick="toggleSec(this)">AWS DMS &amp; MSK <span>▼</span></div>
+<div class="cs-sec-body"><table class="cs-table">
+<tr><td>DMS — CDC</td><td>Full Load + CDC (Change Data Capture). <span class="hl">Source DB stays ONLINE</span>. Near-zero downtime. Sources: Oracle, SQL Server, MySQL, PostgreSQL, MongoDB. Targets: RDS, Redshift, DynamoDB, S3, Kinesis, Kafka</td></tr>
+<tr><td>DMS vs SCT</td><td><span class="hl">SCT</span> = converts schema/DDL (Oracle→Aurora). <span class="hl">DMS</span> = migrates data. <span class="r">Need BOTH</span> for different-engine migrations (e.g. Oracle→Aurora PostgreSQL)</td></tr>
+<tr><td>MSK</td><td>Managed Apache Kafka. Multi-AZ. Supports Kafka Connect, Schema Registry, ksqlDB. MSK Serverless = auto-scale, pay per use. Auth: IAM, SASL/SCRAM, mTLS</td></tr>
+<tr><td>MSK vs KDS</td><td>MSK: open-source ecosystem, long retention, richer features. KDS: simpler, AWS-native, less ops. Choose MSK for existing Kafka workloads</td></tr>
+</table></div></div>
+
+<div class="cs-section"><div class="cs-sec-title" onclick="toggleSec(this)">Orchestration &amp; Pipeline Services <span>▼</span></div>
+<div class="cs-sec-body"><table class="cs-table">
+<tr><td>Step Functions</td><td>Orchestrate <span class="hl">any AWS service</span>. Visual state machine. <span class="g">Standard</span>: durable, up to 1yr, exactly-once, full audit. <span class="g">Express</span>: high-volume, async, max 5min, lower cost. Built-in retry, error handling, parallel branches</td></tr>
+<tr><td>MWAA (Airflow)</td><td>Managed Apache Airflow. Python DAGs. Best for migrating existing Airflow workloads. Always-on cluster (cannot scale to zero). Higher cost for simple pipelines</td></tr>
+<tr><td>EventBridge</td><td>Event bus + cron scheduler. Route events with filter rules → Lambda, Step Functions, Glue, SNS, SQS, Kinesis. Backbone of event-driven architectures</td></tr>
+<tr><td>Lambda</td><td>Serverless functions. <span class="hl">Max 15min · 10GB memory · 10GB /tmp</span>. Layers = shared code across functions. Triggers: Kinesis, S3, DynamoDB Streams, EventBridge, SQS, API Gateway</td></tr>
+<tr><td>AppFlow</td><td>No-code SaaS integration. Salesforce, SAP, ServiceNow, Slack → S3/Redshift. EXAM: "ingest from SaaS with LEAST effort" → AppFlow</td></tr>
+<tr><td>Data Exchange</td><td>Marketplace for 3rd-party datasets → direct delivery to S3. EXAM: "incorporate 3rd-party data with LEAST effort" → AWS Data Exchange</td></tr>
+<tr><td>DataSync</td><td>Migrate files from on-prem NFS/SMB/HDFS → S3/EFS/FSx. NOT for SaaS. NOT streaming. Scheduled or on-demand file transfer</td></tr>
+<tr><td>EMR</td><td>Managed Hadoop ecosystem (Spark, Hive, Presto, HBase). EMR Serverless = no cluster mgmt. Spot on task nodes = up to 90% savings. Use for large-scale batch or custom ML workloads</td></tr>
+</table></div></div>
+
+</div><!-- end d1-body -->
+
+<!-- D2 -->
+<div class="domain-hdr open" style="background:linear-gradient(90deg,#064e3b,#111827)" onclick="toggleDomain(this)">
+  <span style="font-size:1.5rem">🗄️</span><h2>Domain 2 — Data Store Management</h2>
+  <span class="pct">26% · ~17 Qs</span><span class="tog">▼</span>
+</div>
+<div class="d2-body">
+
+<div class="cs-section"><div class="cs-sec-title" onclick="toggleSec(this)">Amazon S3 <span>▼</span></div>
+<div class="cs-sec-body open"><table class="cs-table">
+<tr><td>Storage Classes</td><td>Standard → Standard-IA (30d min) → One Zone-IA → <span class="hl">Glacier Instant</span> (ms, 90d) → <span class="hl">Glacier Flexible</span> (mins-hrs, 90d) → <span class="hl">Glacier Deep Archive</span> (hrs, 180d) → Intelligent-Tiering (auto)</td></tr>
+<tr><td>Lifecycle Policies</td><td>Automate transitions + expiration. Rules by object age or prefix/tag. Delete incomplete multipart uploads. Core cost-optimization tool</td></tr>
+<tr><td>Best Formats</td><td><span class="g">Parquet/ORC</span>: columnar, compressed, splittable → best for Athena/Glue (90%+ cheaper). <span class="hl">Avro</span>: row-based, schema-in-header → best for Kafka. <span class="r">JSON/CSV</span>: ingestion only, always convert downstream</td></tr>
+<tr><td>Partitioning</td><td>s3://bucket/year=2024/month=01/day=15/. Partition pruning reduces Athena scanned data. <span class="r">Don't use sequential timestamps as S3 key prefix</span> → causes hot partitions</td></tr>
+<tr><td>Object Lock</td><td><span class="hl">Compliance mode</span>: cannot delete even by root. <span class="hl">Governance mode</span>: privileged users can override. Use Compliance for 7-year regulatory immutability requirements</td></tr>
+<tr><td>Versioning</td><td>Keep all versions. Required for replication. DELETE creates delete marker (original preserved). MFA Delete = extra protection</td></tr>
+<tr><td>Access Points</td><td>Named endpoints per app/team with own policy. Can be VPC-restricted. Simplify multi-team access management</td></tr>
+<tr><td>Replication</td><td>CRR: cross-region DR/compliance. SRR: same-region log aggregation/test. Both require versioning enabled on source and dest</td></tr>
+</table></div></div>
+
+<div class="cs-section"><div class="cs-sec-title" onclick="toggleSec(this)">Amazon Redshift <span>▼</span></div>
+<div class="cs-sec-body open"><table class="cs-table">
+<tr><td>Distribution Styles</td><td><span class="hl">EVEN</span>: round-robin (no joins). <span class="hl">KEY</span>: co-locate same values on same node (large table joins — match join columns). <span class="hl">ALL</span>: copy to every node (small dimension tables). <span class="hl">AUTO</span>: Redshift decides</td></tr>
+<tr><td>Sort Keys</td><td><span class="hl">COMPOUND</span>: filter on leading columns (range, ORDER BY). <span class="hl">INTERLEAVED</span>: equal weight multiple columns. AUTO: Redshift manages. Reduce data scanned significantly</td></tr>
+<tr><td>COPY Command</td><td><span class="hl">FASTEST bulk load</span>. Parallel from S3 (one reader per slice). Use MANIFEST for specific files. COMPUPDATE ON for auto compression. Always use COPY, never INSERT for bulk</td></tr>
+<tr><td>UNLOAD</td><td>Export query results to S3. Parallel, compressed, can output Parquet. For Redshift→S3 data movement</td></tr>
+<tr><td>Spectrum</td><td>Query S3 directly via Redshift SQL. Uses Glue Data Catalog. Join S3 tables with internal Redshift tables. No loading. EXAM: "already have Redshift + query S3" → Spectrum</td></tr>
+<tr><td>Materialized Views</td><td>Pre-computed cache. Auto-refresh. <span class="hl">Streaming Ingestion</span>: Kinesis/MSK → MV directly (low latency, no S3 hop)</td></tr>
+<tr><td>Federated Queries</td><td>Query RDS/Aurora directly from Redshift SQL. Cross-database joins without data movement. Uses Secrets Manager for creds</td></tr>
+<tr><td>Data Sharing</td><td>Live read-only data to other clusters/accounts. No copying. Consumer pays compute. Near real-time</td></tr>
+<tr><td>RA3 Nodes</td><td>Separate compute from storage (S3 Managed Storage). Scale independently. Best for growing DW</td></tr>
+<tr><td>Serverless</td><td>No cluster. RPU-based. Auto-scales. Zero cost when idle. Good for dev/test, variable workloads</td></tr>
+<tr><td>WLM</td><td>Auto WLM (recommended). Manual: define queues, concurrency, memory %. Concurrency Scaling = burst capacity. SQA = fast lane for short queries</td></tr>
+</table></div></div>
+
+<div class="cs-section"><div class="cs-sec-title" onclick="toggleSec(this)">Amazon DynamoDB <span>▼</span></div>
+<div class="cs-sec-body"><table class="cs-table">
+<tr><td>Key Design</td><td>Partition Key (required) + Sort Key (optional). HIGH cardinality partition key = even load distribution. Single-table design for performance</td></tr>
+<tr><td>Capacity Modes</td><td><span class="hl">On-Demand</span>: pay/request, instant auto-scale, ideal for spiky traffic. <span class="hl">Provisioned</span>: set RCU/WCU, Auto Scaling optional, cheaper for predictable workloads</td></tr>
+<tr><td>RCU / WCU</td><td>1 RCU = 1 strongly-consistent 4KB read/s (or 2 eventually consistent). 1 WCU = 1 write ≤1KB/s. Transactional = 2× cost</td></tr>
+<tr><td>GSI vs LSI</td><td><span class="hl">LSI</span>: same PK + different SK. Created at TABLE CREATION only. <span class="hl">GSI</span>: different PK. Created anytime. Own RCU/WCU. Up to 20 GSIs per table</td></tr>
+<tr><td>Streams</td><td>Ordered change record (INSERT/MODIFY/REMOVE). 24hr retention. Trigger Lambda. Views: KEYS_ONLY, NEW_IMAGE, OLD_IMAGE, NEW_AND_OLD_IMAGES</td></tr>
+<tr><td>Global Tables</td><td>Multi-region multi-active. All regions read+write. Last-writer-wins. Requires Streams enabled. &lt;1s replication lag</td></tr>
+<tr><td>DAX</td><td>In-memory cache. Microsecond reads. Same API (transparent). Best for read-heavy, hot-key workloads. Does NOT help write-heavy workloads</td></tr>
+<tr><td>TTL</td><td>Auto-expire items. Free. Eventual deletion within 48hrs. Store epoch timestamp in attribute. Good for sessions, temp data</td></tr>
+</table></div></div>
+
+<div class="cs-section"><div class="cs-sec-title" onclick="toggleSec(this)">RDS · Aurora · Lake Formation · Data Formats <span>▼</span></div>
+<div class="cs-sec-body"><table class="cs-table">
+<tr><td>RDS Multi-AZ</td><td>Synchronous standby. Auto-failover 1–2min. For HA only. <span class="r">NOT for read scaling</span>. Standby is NOT queryable</td></tr>
+<tr><td>RDS Read Replicas</td><td>Async replication. Up to 5 (MySQL/PG) or 15 (Aurora). Cross-region. For read scaling + reporting. Can promote to standalone</td></tr>
+<tr><td>Aurora</td><td>MySQL/PG compatible. 5× faster MySQL. 6 copies across 3 AZs. Self-healing. Serverless v2 = fine-grained auto-scale. Global DB = &lt;1s cross-region lag, &lt;1min failover</td></tr>
+<tr><td>RDS Proxy</td><td>Connection pooler for Lambda/ECS. IAM auth + Secrets Manager. Failover 2× faster. Prevents connection exhaustion</td></tr>
+<tr><td>Lake Formation</td><td>Central governance for S3 data lake. Column/row/cell-level security. <span class="hl">IAM alone CANNOT do column-level security on S3</span>. LF-Tags = ABAC at scale. Cross-account sharing via RAM</td></tr>
+<tr><td>Parquet</td><td>Columnar, compressed, splittable. <span class="g">DEFAULT choice for analytics</span>. 90%+ Athena cost savings vs CSV</td></tr>
+<tr><td>ORC</td><td>Columnar like Parquet. Better for Hive ACID. Use for EMR Hive workloads</td></tr>
+<tr><td>Avro</td><td>Row-based. Schema in header. Excellent schema evolution. Best for Kafka/MSK streaming</td></tr>
+<tr><td>Apache Iceberg</td><td>Open table format. ACID transactions on S3. Time travel. Schema evolution. Hidden partitioning. Supported: Athena, Glue, EMR, Redshift</td></tr>
+</table></div></div>
+
+</div><!-- end d2-body -->
+
+<!-- D3 -->
+<div class="domain-hdr open" style="background:linear-gradient(90deg,#2e1065,#111827)" onclick="toggleDomain(this)">
+  <span style="font-size:1.5rem">⚙️</span><h2>Domain 3 — Data Operations &amp; Support</h2>
+  <span class="pct">22% · ~14 Qs</span><span class="tog">▼</span>
+</div>
+<div class="d3-body">
+
+<div class="cs-section"><div class="cs-sec-title" onclick="toggleSec(this)">Monitoring, Logging &amp; Observability <span>▼</span></div>
+<div class="cs-sec-body open"><table class="cs-table">
+<tr><td>CloudWatch</td><td>Metrics (1-min default, custom any interval). Alarms → SNS/Lambda/Auto Scaling. <span class="hl">Log Insights</span> = SQL-like queries on logs. Contributor Insights = top-N analysis. Dashboards for visualization</td></tr>
+<tr><td>CW — Kinesis</td><td><span class="hl">GetRecords.IteratorAgeMilliseconds</span> = consumer lag. WriteProvisionedThroughputExceeded = write throttling. ReadProvisionedThroughputExceeded = read throttling</td></tr>
+<tr><td>CW — Glue</td><td>glue.driver.aggregate.numOutputRows, glue.driver.BlockManager.disk.diskSpaceUsed_MB. Monitor for memory/disk bottlenecks</td></tr>
+<tr><td>CW — Redshift</td><td>CPUUtilization, DatabaseConnections, QueryDuration, ReadLatency, DiskSpaceUsed. Alert on high CPU or slow QueryDuration</td></tr>
+<tr><td>CloudTrail</td><td>Records ALL API calls (who, what, when, from where). Management events = on by default. <span class="hl">Data events</span> (S3 object ops, Lambda invokes) = must enable manually. Who deleted that S3 object? → CloudTrail with data events</td></tr>
+<tr><td>CloudTrail Lake</td><td>Immutable queryable event store. SQL directly on audit logs. 7-year retention. No Athena setup needed. Better than S3-based CloudTrail for compliance queries</td></tr>
+<tr><td>AWS Config</td><td>Records resource CONFIGURATION STATE over time. Config Rules = compliance checks. "Was bucket ever public?" → Config. Remediation via SSM Automation. NOT real-time (near real-time)</td></tr>
+<tr><td>OpenSearch</td><td>Managed Elasticsearch/OpenSearch. Full-text search, log analytics. Ingest via Firehose, CW Logs, Logstash. OpenSearch Dashboards for viz</td></tr>
+</table></div></div>
+
+<div class="cs-section"><div class="cs-sec-title" onclick="toggleSec(this)">Query, Analysis &amp; Data Quality <span>▼</span></div>
+<div class="cs-sec-body"><table class="cs-table">
+<tr><td>Athena</td><td>Serverless SQL on S3. Pay per TB scanned ($5/TB). <span class="hl">Parquet + partitions = 90%+ cost savings</span>. Federated Query = query RDS/DynamoDB/custom from one SQL. CTAS = materialize results. Partition Projection = auto infer partitions</td></tr>
+<tr><td>QuickSight</td><td>BI/visualization. <span class="hl">SPICE</span> = in-memory engine for fast dashboards. ML Insights: anomaly detection, forecasting. Row-level security per user. Connects to Athena, Redshift, S3, RDS, Salesforce</td></tr>
+<tr><td>DataBrew</td><td>250+ no-code visual transforms. Profiling (distributions, missing values, statistics). Quality rules. EXAM: "non-technical analysts need to clean data" → DataBrew</td></tr>
+<tr><td>Glue Data Quality</td><td>DQDL rules inline in Glue jobs. Checks: Completeness, Uniqueness, Referential Integrity, Custom SQL. Score 0–100. Quarantine bad records</td></tr>
+<tr><td>Data Sampling</td><td>Systematic (every Nth), Random, Stratified (proportional by group). Use for large datasets</td></tr>
+<tr><td>Data Skew</td><td>Unequal partition distribution. Fix Spark: repartition() or key salting. Fix Redshift: better DISTSTYLE KEY column</td></tr>
+</table></div></div>
+
+</div><!-- end d3-body -->
+
+<!-- D4 -->
+<div class="domain-hdr open" style="background:linear-gradient(90deg,#4a0a20,#111827)" onclick="toggleDomain(this)">
+  <span style="font-size:1.5rem">🔐</span><h2>Domain 4 — Data Security &amp; Governance</h2>
+  <span class="pct">18% · ~11 Qs</span><span class="tog">▼</span>
+</div>
+<div class="d4-body">
+
+<div class="cs-section"><div class="cs-sec-title" onclick="toggleSec(this)">IAM &amp; Access Control <span>▼</span></div>
+<div class="cs-sec-body open"><table class="cs-table">
+<tr><td>Policy Types</td><td>Identity-based (user/role/group). Resource-based (S3 bucket policy, KMS key policy — needs Principal). Permission boundaries. SCPs (org-level, restrict even root)</td></tr>
+<tr><td>Evaluation Logic</td><td><span class="hl">Explicit DENY always wins</span> → resource-based allow → identity-based allow → implicit deny. Most restrictive wins</td></tr>
+<tr><td>Least Privilege</td><td>Grant only required permissions. Use IAM Access Analyzer for excess. Condition keys: aws:SourceIP, aws:RequestedRegion, s3:prefix</td></tr>
+<tr><td>SCPs</td><td>AWS Organizations level. Restrict ALL principals including root. DENY only — cannot grant. Preventive control. Use to block public S3, restrict regions org-wide</td></tr>
+<tr><td>ABAC</td><td>Tag-based access control. Scale without updating policies per resource. Lake Formation LF-Tags = ABAC for data lake</td></tr>
+</table></div></div>
+
+<div class="cs-section"><div class="cs-sec-title" onclick="toggleSec(this)">Encryption &amp; Key Management <span>▼</span></div>
+<div class="cs-sec-body open"><table class="cs-table">
+<tr><td>SSE-S3</td><td>AWS manages keys (AES-256). Default for new buckets. Free. No CloudTrail for key usage. Simplest</td></tr>
+<tr><td>SSE-KMS</td><td>Customer-managed CMK. <span class="hl">CloudTrail logs every key use</span>. Extra cost/API call. EXAM: "control keys" or "audit key usage" → SSE-KMS with CMK</td></tr>
+<tr><td>SSE-C</td><td>Customer provides key per request. AWS doesn't store key. Key lost = data gone. Must send key on every GET/PUT</td></tr>
+<tr><td>Envelope Encryption</td><td>KMS → DEK → encrypts data. KMS key encrypts DEK. Only encrypted DEK stored. KMS never sees raw data. Standard for all AWS services</td></tr>
+<tr><td>KMS Rotation</td><td>Annual auto-rotation for CMKs. Old backing keys retained. Cross-account: KMS key policy (Account A) + IAM policy (Account B) — BOTH required</td></tr>
+<tr><td>In-Transit</td><td>TLS/HTTPS for all endpoints. Enforce in S3 via aws:SecureTransport condition in bucket policy</td></tr>
+</table></div></div>
+
+<div class="cs-section"><div class="cs-sec-title" onclick="toggleSec(this)">Privacy, Compliance &amp; Governance Services <span>▼</span></div>
+<div class="cs-sec-body"><table class="cs-table">
+<tr><td>Amazon Macie</td><td>ML-based PII discovery in S3. Finds: SSN, credit cards, passports, API keys. Findings → EventBridge → SNS/Lambda. EXAM: "discover PII in S3" → Macie</td></tr>
+<tr><td>Secrets Manager</td><td>Store + <span class="hl">auto-rotate</span> credentials. Native rotation: RDS, Aurora, Redshift, DocumentDB. EXAM: "auto-rotation" → Secrets Manager (not Parameter Store)</td></tr>
+<tr><td>SSM Parameter Store</td><td>Config + secrets. Free (Standard). SecureString uses KMS. NO auto-rotation. Use for non-rotating config values</td></tr>
+<tr><td>VPC Gateway Endpoint</td><td>S3/DynamoDB traffic within AWS network (free). <span class="hl">Controlled by ROUTE TABLE — not security groups</span>. Classic exam trap</td></tr>
+<tr><td>VPC Interface Endpoint</td><td>PrivateLink. Private IP access to most AWS services. Hourly + data transfer cost. No internet transit</td></tr>
+<tr><td>AWS Config</td><td>Compliance monitoring. Built-in rules (s3-bucket-public-read-prohibited). Auto-remediation. Who changed what when</td></tr>
+<tr><td>Object Lock — Compliance</td><td>Immutable even for root. 7-year retention. Object Lock Governance = admin CAN override. Use Compliance for strict regulatory requirements</td></tr>
+</table></div></div>
+
+</div><!-- end d4-body -->
+
+<!-- QUICK DECIDE -->
+<div class="domain-hdr open" style="background:linear-gradient(90deg,#4a3000,#111827)" onclick="toggleDomain(this)">
+  <span style="font-size:1.5rem">⚡</span><h2>Quick Decision Guide — Scenario → Answer</h2>
+  <span class="pct">High Frequency</span><span class="tog">▼</span>
+</div>
+<div class="qd-body">
+<div class="cs-section"><div class="cs-sec-title" onclick="toggleSec(this)">Service Selection (expand to study) <span>▼</span></div>
+<div class="cs-sec-body open"><table class="cs-table qd">
+<tr><td>Real-time streaming WITH replay</td><td><span class="g">Kinesis Data Streams</span></td></tr>
+<tr><td>Near real-time to S3/Redshift, NO replay</td><td><span class="g">Kinesis Firehose</span></td></tr>
+<tr><td>Managed Kafka / existing Kafka workloads</td><td><span class="g">Amazon MSK</span></td></tr>
+<tr><td>Serverless ETL, LEAST operational overhead</td><td><span class="g">AWS Glue</span></td></tr>
+<tr><td>Large-scale batch, CHEAPEST at scale</td><td><span class="g">EMR + Spot Instances</span></td></tr>
+<tr><td>Ad-hoc SQL on S3, serverless, pay-per-query</td><td><span class="g">Amazon Athena</span></td></tr>
+<tr><td>SQL across S3 + RDS + DynamoDB in one query</td><td><span class="g">Athena Federated Query</span></td></tr>
+<tr><td>Query S3 FROM Redshift, join with warehouse</td><td><span class="g">Redshift Spectrum</span></td></tr>
+<tr><td>Petabyte data warehouse, complex SQL, BI</td><td><span class="g">Amazon Redshift</span></td></tr>
+<tr><td>High-throughput NoSQL, flexible schema</td><td><span class="g">Amazon DynamoDB</span></td></tr>
+<tr><td>Relational DB, complex joins, ACID</td><td><span class="g">Amazon Aurora / RDS</span></td></tr>
+<tr><td>In-memory cache for DynamoDB</td><td><span class="g">Amazon DAX</span></td></tr>
+<tr><td>Column/row-level security on data lake</td><td><span class="g">AWS Lake Formation</span></td></tr>
+<tr><td>Ingest from Salesforce/SAP/ServiceNow, no code</td><td><span class="g">Amazon AppFlow</span></td></tr>
+<tr><td>Subscribe to 3rd-party datasets</td><td><span class="g">AWS Data Exchange</span></td></tr>
+<tr><td>Migrate on-prem files to S3/EFS</td><td><span class="g">AWS DataSync</span></td></tr>
+<tr><td>Coordinate multi-step workflows, any service</td><td><span class="g">AWS Step Functions</span></td></tr>
+<tr><td>Complex Python DAG / existing Airflow</td><td><span class="g">Amazon MWAA</span></td></tr>
+<tr><td>Shared libraries across Lambda functions</td><td><span class="g">Lambda Layers</span></td></tr>
+<tr><td>BI dashboards, in-memory engine</td><td><span class="g">QuickSight + SPICE</span></td></tr>
+<tr><td>Full-text search + log analytics</td><td><span class="g">Amazon OpenSearch</span></td></tr>
+<tr><td>No-code visual data cleaning for analysts</td><td><span class="g">AWS Glue DataBrew</span></td></tr>
+<tr><td>Discover PII in S3</td><td><span class="g">Amazon Macie</span></td></tr>
+<tr><td>Store + auto-rotate DB credentials</td><td><span class="g">AWS Secrets Manager</span></td></tr>
+<tr><td>Audit trail of all API calls</td><td><span class="g">AWS CloudTrail</span></td></tr>
+<tr><td>Track resource configuration changes</td><td><span class="g">AWS Config</span></td></tr>
+<tr><td>Customer-controlled encryption + key audit</td><td><span class="g">SSE-KMS with CMK</span></td></tr>
+<tr><td>ACID transactions on S3 data lake</td><td><span class="g">Apache Iceberg</span></td></tr>
+<tr><td>Immutable data, even root can't delete</td><td><span class="g">S3 Object Lock — Compliance Mode</span></td></tr>
+<tr><td>Schema conversion Oracle → Aurora PostgreSQL</td><td><span class="g">AWS SCT + AWS DMS</span></td></tr>
+<tr><td>Real-time Kinesis → Redshift, no S3 hop</td><td><span class="g">Redshift Streaming Ingestion (MVs)</span></td></tr>
+<tr><td>Managed SFTP endpoint that writes to S3</td><td><span class="g">AWS Transfer Family</span></td></tr>
+</table></div></div>
+</div>
+
+<!-- TRAPS -->
+<div class="domain-hdr open" style="background:linear-gradient(90deg,#3a0a0a,#111827)" onclick="toggleDomain(this)">
+  <span style="font-size:1.5rem">⚠️</span><h2>Exam Traps — Mistakes That Fail Candidates</h2>
+  <span class="pct">Read All!</span><span class="tog">▼</span>
+</div>
+<div class="traps-body">
+<div class="cs-section"><div class="cs-sec-title" onclick="toggleSec(this)">Top 12 Traps <span>▼</span></div>
+<div class="cs-sec-body open"><table class="cs-table trap">
+<tr><td>🪤 Firehose has replay</td><td><span class="r">WRONG.</span> Firehose = NO replay. Only KDS. "Replay" or "reprocess" → KDS</td></tr>
+<tr><td>🪤 Glue Workflow = any service</td><td><span class="r">WRONG.</span> Glue Workflows = Glue jobs/crawlers ONLY. Cross-service → Step Functions</td></tr>
+<tr><td>🪤 IAM can do column-level S3 security</td><td><span class="r">WRONG.</span> IAM = object-level only. Column/row security on S3 → Lake Formation</td></tr>
+<tr><td>🪤 SSE-S3 = SSE-KMS for compliance</td><td><span class="r">WRONG.</span> SSE-KMS = customer key control + CloudTrail audit. "Control keys" → SSE-KMS</td></tr>
+<tr><td>🪤 S3 Security Groups control Gateway Endpoint</td><td><span class="r">WRONG.</span> S3 Gateway Endpoint = ROUTE TABLE. Not security groups. Classic Q1 trap</td></tr>
+<tr><td>🪤 INSERT is fine for bulk loading Redshift</td><td><span class="r">WRONG.</span> Always COPY for bulk loads. INSERT = row-by-row, extremely slow</td></tr>
+<tr><td>🪤 DMS alone handles heterogeneous migration</td><td><span class="r">WRONG.</span> Oracle→Aurora PostgreSQL = SCT (schema) + DMS (data). Both required</td></tr>
+<tr><td>🪤 Parameter Store auto-rotates credentials</td><td><span class="r">WRONG.</span> No auto-rotation. "Auto-rotation" → Secrets Manager only</td></tr>
+<tr><td>🪤 Glue is always better than EMR</td><td>Not always. EMR + Spot = 90% cheaper at scale. "Cost at scale" → EMR</td></tr>
+<tr><td>🪤 Object Lock Governance = immutable for all</td><td><span class="r">WRONG.</span> Governance = privileged can override. COMPLIANCE = truly immutable for everyone including root</td></tr>
+<tr><td>🪤 Athena = Redshift Spectrum</td><td>Athena: no warehouse, fully serverless. Spectrum: FROM Redshift, joins S3 with Redshift data</td></tr>
+<tr><td>🪤 EventBridge = SNS = SQS</td><td>EventBridge: event routing + rules. SNS: fan-out pub/sub. SQS: queue/decoupling. Not interchangeable</td></tr>
+</table></div></div>
+</div>
+
+<!-- NUMBERS -->
+<div class="domain-hdr open" style="background:linear-gradient(90deg,#0c2a4a,#111827)" onclick="toggleDomain(this)">
+  <span style="font-size:1.5rem">🔢</span><h2>Numbers to Memorize</h2>
+  <span class="pct">Memorize All</span><span class="tog">▼</span>
+</div>
+<div class="nums-body">
+<div class="cs-section"><div class="cs-sec-title" onclick="toggleSec(this)">Critical Numbers <span>▼</span></div>
+<div class="cs-sec-body open">
+<div class="num-grid">
+<div class="num-card"><div class="val">1 MB/s</div><div class="lbl">KDS shard — write throughput</div></div>
+<div class="num-card"><div class="val">2 MB/s</div><div class="lbl">KDS shard — read throughput</div></div>
+<div class="num-card"><div class="val">1,000/s</div><div class="lbl">KDS shard — max records per second in</div></div>
+<div class="num-card"><div class="val">24hr → 365d</div><div class="lbl">KDS data retention range</div></div>
+<div class="num-card"><div class="val">60 – 900s</div><div class="lbl">Firehose buffer window range</div></div>
+<div class="num-card"><div class="val">15 min</div><div class="lbl">Lambda max timeout</div></div>
+<div class="num-card"><div class="val">10 GB</div><div class="lbl">Lambda max memory</div></div>
+<div class="num-card"><div class="val">10 GB</div><div class="lbl">Lambda max /tmp ephemeral storage</div></div>
+<div class="num-card"><div class="val">400 KB</div><div class="lbl">DynamoDB max item size</div></div>
+<div class="num-card"><div class="val">5 TB</div><div class="lbl">S3 max object size</div></div>
+<div class="num-card"><div class="val">100MB / 5GB</div><div class="lbl">S3 multipart: recommended / required</div></div>
+<div class="num-card"><div class="val">720 / 1000</div><div class="lbl">DEA-C01 minimum passing score</div></div>
+<div class="num-card"><div class="val">50 + 15</div><div class="lbl">Scored + unscored (65 total)</div></div>
+<div class="num-card"><div class="val">130 min</div><div class="lbl">Exam duration (~2 min/question)</div></div>
+<div class="num-card"><div class="val">4 vCPU 16 GB</div><div class="lbl">1 Glue DPU specification</div></div>
+<div class="num-card"><div class="val">&lt;1 second</div><div class="lbl">Aurora Global DB replication lag</div></div>
+</div>
+</div></div>
+</div>
+
+</div><!-- end ctn -->
+</div><!-- end page-cs -->
+
+
+<!-- ===================== Q&A PAGE ===================== -->
+<div id="page-qa" class="page">
+<div class="qa-controls">
+  <button class="btn btn-blue active-mode" id="btnStudy" onclick="setMode('study')">📖 Study Mode</button>
+  <button class="btn btn-slate" id="btnPractice" onclick="setMode('practice')">🧪 Practice Mode</button>
+  <button class="btn btn-green" onclick="resetAll()">🔄 Reset</button>
+  <div class="score-pill" id="scorePill" style="display:none">Score: <span id="sPct">0%</span> | ✅<span id="sC">0</span> ❌<span id="sW">0</span></div>
+</div>
+<div class="filter-row">
+  <button class="fb act" onclick="setFilter('all',this)">All 100</button>
+  <button class="fb" onclick="setFilter('1',this)">⚡ Domain 1 (34%)</button>
+  <button class="fb" onclick="setFilter('2',this)">🗄️ Domain 2 (26%)</button>
+  <button class="fb" onclick="setFilter('3',this)">⚙️ Domain 3 (22%)</button>
+  <button class="fb" onclick="setFilter('4',this)">🔐 Domain 4 (18%)</button>
+</div>
+<div class="ctn" id="qCtn"></div>
+</div>
+
+<script>
+// ===== NAVIGATION =====
+function showPage(p){
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(el=>el.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  event.target.classList.add('active');
+  if(p==='qa') renderQA();
+}
+
+// ===== CHEATSHEET TOGGLES =====
+function toggleDomain(hdr){
+  hdr.classList.toggle('open');
+  const body=hdr.nextElementSibling;
+  body.style.display=body.style.display==='none'?'':'none';
+}
+function toggleSec(title){
+  const body=title.nextElementSibling;
+  body.classList.toggle('open');
+  title.querySelector('span:last-child').textContent=body.classList.contains('open')?'▲':'▼';
+}
+
+// ===== QUESTIONS DATA =====
+const QS=[
+{d:1,q:"A data engineer configures a Glue job to read from S3 but gets an S3 VPC gateway endpoint error. Which fix resolves this?",o:["A. Update Glue security group to allow inbound traffic from S3 endpoint","B. Add an S3 bucket policy granting Glue job permissions","C. Add a fully qualified domain name to Glue connection details","D. Add a route for S3 to the VPC route table via the gateway endpoint"],a:["D"],ex:"S3 VPC Gateway Endpoints are controlled by ROUTE TABLE entries, not security groups. The VPC route table must have a route pointing S3 traffic (com.amazonaws.region.s3) to the endpoint.",tip:"TRAP: Most people choose A (security groups) — but gateway endpoints use route tables."},
+{d:1,q:"A company needs to incorporate third-party datasets into its analytics platform with MINIMAL effort. Which solution has the LEAST operational overhead?",o:["A. Use AWS Data Exchange API to access and integrate third-party datasets","B. Use AWS DataSync to import third-party datasets","C. Use Kinesis Data Streams to pull from CodeCommit","D. Use Kinesis Data Streams from Amazon ECR"],a:["A"],ex:"AWS Data Exchange is a marketplace where you subscribe to third-party datasets delivered directly to S3 — zero ETL, zero custom code. DataSync is for migrating on-prem files, not third-party data.",tip:"'3rd-party datasets, least effort' → AWS Data Exchange."},
+{d:1,q:"A data engineer maintains shared Python scripts used by many Lambda functions. Updates require manual changes to all functions. What is the LEAST effort fix?",o:["A. Store scripts in S3 execution context","B. Package scripts into Lambda Layers and attach to all functions","C. Store scripts in environment variables","D. Assign same alias to each Lambda function"],a:["B"],ex:"Lambda Layers package shared code once. All functions reference the same layer. Update the layer → redeploy → all functions use new code instantly.",tip:"Shared code across Lambda functions → Lambda Layers."},
+{d:1,q:"A pipeline streams data at 5 MB/s and 3 independent consumers each need to process ALL records at full speed. Which solution works?",o:["A. Kinesis Data Streams with 5 shards + Enhanced Fan-Out per consumer","B. Kinesis Firehose delivering to S3 for consumers to poll","C. SQS FIFO queues, one per consumer","D. MSK with a single partition"],a:["A"],ex:"5 MB/s needs 5 shards. Enhanced Fan-Out gives each registered consumer dedicated 2MB/s per shard via HTTP/2 push — independent, full-throughput consumption. Firehose has no replay and buffers.",tip:"Multiple consumers + full throughput each → KDS + Enhanced Fan-Out."},
+{d:1,q:"A company must stream CDC changes from on-premises Oracle to Kinesis Data Streams in real-time with zero downtime on Oracle. Which service handles this?",o:["A. AWS Glue with a JDBC connector","B. AWS DMS with CDC enabled","C. Amazon AppFlow with Oracle source","D. AWS DataSync with change tracking"],a:["B"],ex:"AWS DMS with CDC captures ongoing changes from Oracle (or any supported source) and streams them to Kinesis Data Streams while the source stays fully online.",tip:"Real-time CDC from Oracle with zero downtime → AWS DMS with CDC."},
+{d:1,q:"A pipeline includes Glue jobs, a Lambda validation step, and an SNS alert when done. Which orchestration service is MOST appropriate?",o:["A. AWS Glue Workflows","B. Amazon MWAA","C. AWS Step Functions","D. Amazon EventBridge Pipes"],a:["C"],ex:"Step Functions orchestrates any AWS service (Glue, Lambda, SNS) in a single visual state machine with error handling and retries. Glue Workflows can ONLY orchestrate Glue resources.",tip:"Pipeline includes non-Glue services → Step Functions, not Glue Workflows."},
+{d:1,q:"A company needs to ingest data from Salesforce into Redshift daily with NO custom code. Which solution has LEAST overhead?",o:["A. Lambda function calling Salesforce API, load to Redshift","B. Amazon AppFlow: Salesforce → S3, then COPY into Redshift","C. AWS Glue with a custom Salesforce connector","D. AWS DMS with a Salesforce source"],a:["B"],ex:"AppFlow is purpose-built no-code SaaS integration. It connects to Salesforce natively and delivers to S3/Redshift with no code. DMS doesn't support Salesforce as a source.",tip:"Ingest from SaaS (Salesforce/SAP/ServiceNow) no code → Amazon AppFlow."},
+{d:1,q:"A Kinesis Data Stream is receiving WriteProvisionedThroughputExceeded errors at peak. What is the BEST fix?",o:["A. Enable Enhanced Fan-Out","B. Switch to Kinesis Firehose","C. Increase number of shards","D. Enable extended data retention"],a:["C"],ex:"WriteProvisionedThroughputExceeded = write limits hit (1MB/s or 1000 rec/s per shard). Fix = add more shards. Enhanced Fan-Out affects reads, not writes. Firehose is a different service.",tip:"Write throttling on KDS → add more shards."},
+{d:1,q:"A data engineer needs to convert JSON files in S3 to Parquet without managing servers. Which is MOST appropriate?",o:["A. EC2 instance with Apache Spark","B. AWS Glue ETL job with DynamicFrame format conversion","C. Amazon EMR with Hive","D. AWS Batch with custom Docker"],a:["B"],ex:"AWS Glue is fully serverless with built-in JSON→Parquet conversion via DynamicFrames. No servers to manage. EMR requires cluster setup.",tip:"Serverless JSON→Parquet conversion → AWS Glue."},
+{d:1,q:"A Glue job reprocesses all data on reruns after failures, causing duplicates. What is the BEST fix?",o:["A. Add DISTINCT to the SQL queries","B. Enable Glue Job Bookmarks","C. Use DynamoDB to track processed records","D. Enable Glue data quality checks"],a:["B"],ex:"Glue Job Bookmarks track which data was already processed. Reruns only process new data. This is the native AWS solution for incremental processing.",tip:"Glue reprocessing all data on rerun → enable Job Bookmarks."},
+{d:1,q:"A team migrated from on-prem Apache Airflow to AWS with minimal refactoring. Which service is MOST appropriate?",o:["A. AWS Step Functions","B. Amazon MWAA","C. AWS Glue Workflows","D. EventBridge + Lambda"],a:["B"],ex:"MWAA is managed Apache Airflow. Existing Python DAGs run with minimal changes. Step Functions requires rewriting logic in a different paradigm.",tip:"Existing Airflow DAGs / Python-based scheduling → Amazon MWAA."},
+{d:1,q:"A company wants to deliver IoT JSON data to S3 in Parquet format with NO code for the conversion. Which solution achieves this?",o:["A. KDS → Lambda for conversion → S3","B. Kinesis Firehose with built-in JSON→Parquet conversion → S3","C. MSK → Glue Streaming → S3","D. Kinesis Analytics → S3"],a:["B"],ex:"Kinesis Firehose has a built-in format conversion feature (JSON to Parquet/ORC) using the Glue Data Catalog schema definition. Zero custom code required.",tip:"No-code JSON→Parquet delivery to S3 → Kinesis Firehose format conversion."},
+{d:1,q:"A Step Functions workflow must retry a failed Glue task up to 3 times with 30-second intervals. How is this configured?",o:["A. Add a Catch block in the state machine","B. Configure Retry in the Task state: MaxAttempts=3, IntervalSeconds=30","C. Add try/except inside the Glue Python script","D. Use EventBridge to detect failure and restart"],a:["B"],ex:"Step Functions Task states have a native Retry field with MaxAttempts, IntervalSeconds, BackoffRate. This is the built-in retry mechanism. Catch is for handling errors after retries are exhausted.",tip:"Retries in Step Functions → Retry field on the Task state."},
+{d:1,q:"A company migrates SQL Server to Aurora PostgreSQL. The schema needs converting AND data needs moving. Which tools are required?",o:["A. AWS DMS only","B. AWS SCT only","C. AWS SCT to convert schema, then AWS DMS to migrate data","D. Glue DataBrew + AWS DMS"],a:["C"],ex:"Heterogeneous migrations (different DB engines) require both: SCT converts schema/DDL from SQL Server to PostgreSQL. DMS migrates the actual data with optional CDC.",tip:"Different engine migration → SCT (schema) + DMS (data). Always both."},
+{d:1,q:"Records from the same customer must be processed in order in Kinesis. What partition key strategy ensures this?",o:["A. Random UUID for all records","B. Customer ID as the partition key","C. Current timestamp as partition key","D. Record type as partition key"],a:["B"],ex:"Kinesis maintains order within a shard. Using customer ID as the partition key guarantees all records for a customer go to the same shard, preserving order. Different customers may go to different shards.",tip:"Ordered processing per customer in Kinesis → use customer ID as partition key."},
+{d:1,q:"A pipeline fires immediately when a file lands in S3, runs a Glue job, waits for it to complete, then sends SNS. Which service orchestrates this?",o:["A. EventBridge + Lambda only","B. AWS Step Functions Standard Workflow","C. AWS Glue Workflow","D. Amazon MWAA"],a:["B"],ex:"Step Functions Standard Workflow natively waits for Glue job completion (.sync integration). Glue Workflows can't send SNS. EventBridge+Lambda would need custom polling logic.",tip:"Trigger Glue → wait → notify → Step Functions Standard Workflow."},
+{d:1,q:"A Lambda function reading from Kinesis is blocking on a bad record, preventing subsequent records in the shard from being processed. What is the BEST fix?",o:["A. Enable Enhanced Fan-Out","B. Set BisectBatchOnFunctionError=true and configure an on-failure SQS destination","C. Increase Lambda reserved concurrency","D. Reduce Kinesis shard count"],a:["B"],ex:"BisectBatchOnFunctionError splits the failing batch in half to isolate the bad record. On-failure destination routes bad records to SQS for quarantine. This prevents a single bad record from blocking the entire shard.",tip:"Lambda+Kinesis blocking on bad record → BisectBatchOnFunctionError + failure destination."},
+{d:1,q:"A company needs to run Spark jobs without managing any cluster. Which option requires the LEAST operational effort?",o:["A. EMR with Auto Scaling","B. Amazon EMR Serverless","C. AWS Glue with Spark job type","D. EKS with Spark operator"],a:["B"],ex:"EMR Serverless runs Spark/Hive jobs with zero cluster management. Auto-provisions per job, scales to zero when idle. Glue is also serverless but has less control over Spark configuration.",tip:"Serverless Spark with full control → EMR Serverless."},
+{d:1,q:"A company receives CSV files via SFTP nightly and needs them ingested into S3 to trigger Glue. Minimum operational overhead?",o:["A. EC2 SFTP server with cron job to sync to S3","B. AWS Transfer Family SFTP endpoint with S3 backend + S3 event to trigger Glue","C. AWS DataSync with SFTP connector","D. Lambda function polling the SFTP server"],a:["B"],ex:"AWS Transfer Family provides a managed SFTP endpoint that writes directly to S3. S3 event notifications then trigger Glue. Fully managed, no EC2.",tip:"Managed SFTP ingestion to S3 → AWS Transfer Family."},
+{d:1,q:"A streaming app built with KDS must guarantee no data loss when the consumer restarts. Which feature provides this?",o:["A. Enhanced Fan-Out","B. Server-side encryption","C. Shard-level metrics","D. KCL with DynamoDB checkpointing"],a:["D"],ex:"KCL uses DynamoDB to checkpoint sequence numbers. On restart, the consumer resumes from the last checkpoint — no data lost, no unlimited reprocessing.",tip:"No data loss on consumer restart → KCL with DynamoDB checkpointing (sequence number tracking)."},
+{d:1,q:"A real-time streaming app needs to detect anomalies using 5-minute tumbling windows over sensor data. Which service is BEST?",o:["A. Kinesis Firehose with Lambda transform","B. Amazon Managed Service for Apache Flink","C. AWS Glue Streaming ETL","D. EMR Spark Structured Streaming"],a:["B"],ex:"Amazon Managed Service for Apache Flink (formerly Kinesis Data Analytics) is purpose-built for stateful real-time stream processing: time windows, aggregations, anomaly detection.",tip:"Stateful streaming + time windows → Amazon Managed Service for Apache Flink."},
+{d:1,q:"A Lambda function runs every 15 minutes, takes ~3 minutes, and calls AWS APIs before writing to S3. Most cost-effective solution?",o:["A. EC2 t3.micro with cron","B. Lambda triggered by EventBridge scheduled rule","C. Glue Python Shell job + EventBridge","D. Fargate task + EventBridge"],a:["B"],ex:"Lambda + EventBridge is the cheapest option. You pay only for ~3 minutes of execution time per run. EC2 and Fargate incur fixed costs even when idle. Lambda has 15-min max, well within the 3-min requirement.",tip:"Short script (<15min) on a schedule → Lambda + EventBridge rule (cheapest)."},
+{d:1,q:"A data engineer needs to deploy a serverless pipeline of Lambda + DynamoDB + Step Functions using infrastructure-as-code. Which tool is purpose-built for this?",o:["A. AWS CloudFormation templates only","B. AWS SAM (Serverless Application Model)","C. AWS CDK","D. AWS Elastic Beanstalk"],a:["B"],ex:"AWS SAM is specifically designed for packaging and deploying serverless applications (Lambda, API Gateway, DynamoDB, Step Functions) with simplified syntax and built-in local testing.",tip:"Package + deploy serverless pipeline (Lambda + DynamoDB + Step Functions) → AWS SAM."},
+// D2
+{d:2,q:"A retail company needs analysts to access only data for customers in their own country. S3 data lake with Glue Catalog. LEAST operational effort?",o:["A. Separate S3 bucket per country with IAM policies","B. Register S3 in Lake Formation, use row-level security data filters","C. Create Redshift views per country with IAM roles","D. Move data to separate AWS Regions"],a:["B"],ex:"Lake Formation row-level security filters restrict which rows each analyst can query — enforced transparently across Athena, Glue, Redshift Spectrum. No data duplication needed.",tip:"Row-level access control on data lake → Lake Formation row-level security."},
+{d:2,q:"A data mesh needs centralized governance using Glue for catalogs and ETL. Which combination of services implements it?",o:["A. Aurora + Redshift provisioned cluster","B. S3 + Athena + Lake Formation for governance","C. Glue DataBrew for governance + RDS for storage","D. RDS + EMR"],a:["B"],ex:"Data mesh on AWS: S3 as distributed data storage, Athena for serverless querying, Lake Formation for centralized governance and access control across all data products.",tip:"Data mesh on AWS → S3 + Athena + Lake Formation."},
+{d:2,q:"Redshift join queries between a large fact table and dimension tables are slow. Which distribution strategy is BEST?",o:["A. EVEN on fact table, ALL on dimension tables","B. KEY on both tables using the join column","C. Add more Redshift nodes","D. Use Redshift Spectrum instead"],a:["A"],ex:"Small dimension tables with DISTSTYLE ALL are copied to every node — join data is always co-located with no data movement. Large fact table uses KEY or EVEN. This is the classic Redshift join optimization.",tip:"Optimize Redshift fact-dimension joins → ALL on small dimension tables."},
+{d:2,q:"Athena query costs are very high on a petabyte S3 dataset. What is the MOST effective cost optimization?",o:["A. Compress with gzip","B. Convert to Parquet and partition by query date column","C. Enable S3 Intelligent-Tiering","D. Move to Redshift Spectrum"],a:["B"],ex:"Parquet = columnar (Athena only reads needed columns). Partitioning = only scans matching partitions. Together: 90-99% scan reduction and cost savings. Gzip helps but Parquet has far greater impact.",tip:"Reduce Athena costs → Parquet format + date partitioning. #1 optimization."},
+{d:2,q:"A DynamoDB table with a low-cardinality partition key (e.g., status='ACTIVE'/'INACTIVE') has hot partitions. Best fix?",o:["A. Switch to On-Demand capacity","B. Add a GSI on a different attribute","C. Write sharding: append random suffix to partition key","D. Enable DynamoDB Streams"],a:["C"],ex:"Write sharding distributes writes across multiple logical partitions by appending a random suffix (e.g., status_1, status_2). Reads aggregate across shards. Standard pattern for low-cardinality keys.",tip:"DynamoDB hot partition from low-cardinality key → write sharding."},
+{d:2,q:"A team needs to query S3 data directly FROM Amazon Redshift without loading it, joining with internal warehouse tables. Which feature?",o:["A. Redshift COPY command","B. Redshift Spectrum with external tables","C. Athena Federated Query","D. Redshift materialized views"],a:["B"],ex:"Redshift Spectrum allows querying S3 via external tables defined in the Glue Data Catalog, directly from within Redshift SQL — no loading needed. You can join S3 external tables with internal Redshift tables.",tip:"Query S3 from Redshift without loading → Redshift Spectrum."},
+{d:2,q:"Athena queries return HIVE_PARTITION_SCHEMA_MISMATCH after converting files from CSV to Parquet. What is the cause?",o:["A. Parquet files too large","B. Glue Data Catalog partitions still reference old JSON/CSV schema","C. Athena doesn't support Parquet","D. S3 permissions blocking Parquet reads"],a:["B"],ex:"When file format changes, the Glue Data Catalog partition metadata still references the old schema. Athena detects the mismatch. Fix: re-run the Glue crawler or run MSCK REPAIR TABLE.",tip:"HIVE_PARTITION_SCHEMA_MISMATCH → run Glue crawler to update the Data Catalog."},
+{d:2,q:"A company needs S3 objects older than 90 days to be automatically deleted for compliance. MOST efficient solution?",o:["A. Lambda scanning S3 daily for old objects","B. S3 Lifecycle policy with Expiration action after 90 days","C. S3 Object Lock with 90-day retention","D. AWS Config auto-remediation"],a:["B"],ex:"S3 Lifecycle policies natively support automatic expiration (deletion) after a configured number of days. Fully managed, no code. Object Lock PREVENTS deletion — the opposite of what's needed.",tip:"Auto-delete S3 objects after N days → S3 Lifecycle Expiration policy."},
+{d:2,q:"500 GB of CSV files need to be loaded into Redshift as fast as possible. Which approach is FASTEST?",o:["A. INSERT INTO SELECT from Redshift external table","B. Lambda calling Redshift Data API row by row","C. Redshift COPY command from S3","D. AWS Glue writing via JDBC"],a:["C"],ex:"The Redshift COPY command is MPP-parallel: reads from S3 in parallel across all cluster nodes/slices simultaneously. It is 10-100x faster than JDBC inserts or Data API calls.",tip:"Bulk load into Redshift → COPY command from S3. Always."},
+{d:2,q:"A DynamoDB table needs multi-region active-active replication with write capability in both regions for DR. Which feature enables this?",o:["A. DynamoDB Streams + Lambda cross-region replication","B. DynamoDB Global Tables","C. AWS DMS cross-region replication","D. EventBridge Pipes"],a:["B"],ex:"DynamoDB Global Tables provides multi-region, multi-active replication — all regions can read AND write. Last-writer-wins conflict resolution. Replication lag <1s.",tip:"Multi-region active-active DynamoDB → Global Tables."},
+{d:2,q:"An analytics team in a different AWS account needs live access to a Redshift database with no ETL or data copying. Which feature?",o:["A. UNLOAD to S3 and share the bucket","B. Redshift Data Sharing","C. Lake Formation cross-account","D. Aurora Global Database"],a:["B"],ex:"Redshift Data Sharing allows live, read-only access to a Redshift database from another cluster or AWS account. No data movement, no copies, near real-time.",tip:"Share live Redshift data cross-account → Redshift Data Sharing."},
+{d:2,q:"A DynamoDB table with Provisioned capacity throttles during spikes but has predictable baseline traffic. Lowest cost fix?",o:["A. Switch to On-Demand","B. Enable DynamoDB Auto Scaling on Provisioned mode","C. Add a DAX cluster","D. Permanently provision peak capacity"],a:["B"],ex:"Auto Scaling on Provisioned mode adjusts RCU/WCU automatically, handling spikes without constant over-provisioning. Cheaper than On-Demand for workloads with predictable baseline. DAX helps reads, not writes.",tip:"Predictable base + spikes → Provisioned + Auto Scaling (cheaper than On-Demand)."},
+{d:2,q:"Aurora must survive regional failure and failover within 1 minute with minimal data loss. Which solution?",o:["A. Multi-AZ Aurora in same region","B. Aurora Global Database with secondary region","C. Aurora Read Replicas in two other regions","D. RDS Cross-Region backups"],a:["B"],ex:"Aurora Global Database: <1s replication lag to secondary regions, promoted to primary in under 1 minute. Multi-AZ is single-region. Read Replicas can be promoted but aren't as fast as Global Database for DR.",tip:"Cross-region failover <1 minute → Aurora Global Database."},
+{d:2,q:"A company wants ACID transactions on their S3 data lake to support concurrent read/write operations. Which solution?",o:["A. S3 Object Versioning","B. Apache Iceberg tables managed by Glue","C. S3 Object Lock","D. S3 Inventory"],a:["B"],ex:"Apache Iceberg provides full ACID semantics on S3: snapshot isolation, concurrent reads/writes, time travel, rollback. Natively supported by Glue, Athena, EMR, Redshift.",tip:"ACID transactions on S3 data lake → Apache Iceberg."},
+{d:2,q:"Lambda functions overwhelm RDS with connection requests during traffic spikes. Best solution?",o:["A. Increase RDS max_connections parameter","B. Use ElastiCache as a connection buffer","C. Use Amazon RDS Proxy between Lambda and RDS","D. Reduce Lambda concurrency"],a:["C"],ex:"RDS Proxy maintains a pool of actual database connections and lets Lambda connect to the proxy. Thousands of Lambda invocations share a small connection pool — preventing exhaustion. Also supports IAM auth.",tip:"Lambda + RDS connection exhaustion → RDS Proxy."},
+{d:2,q:"New S3 partitions are created hourly but Athena queries don't see them without manual MSCK REPAIR. Automated fix?",o:["A. Drop and recreate table after each load","B. Run MSCK REPAIR TABLE on a schedule","C. Use Athena Partition Projection","D. Re-run Glue crawler after each load"],a:["C"],ex:"Partition Projection automatically computes and projects partition locations based on a defined pattern. New S3 data matching the pattern is immediately visible to Athena with zero delay and no maintenance.",tip:"Auto-discover new partitions in Athena → Partition Projection."},
+{d:2,q:"A company needs to separate Redshift compute scaling from storage scaling to reduce costs during low activity. Which feature?",o:["A. Enable Concurrency Scaling","B. Migrate to RA3 nodes with Managed Storage","C. Move to Redshift Serverless","D. Enable automatic table optimization"],a:["B"],ex:"RA3 nodes decouple compute (you size the cluster) from storage (Managed Storage auto-scales on S3). Resize compute without migrating data. Pay for each independently.",tip:"Decouple Redshift compute and storage → RA3 nodes with Managed Storage."},
+{d:2,q:"Redshift queries slow after many DELETE/UPDATE operations. What should be done first?",o:["A. Redistribute the table with new DISTSTYLE","B. Run VACUUM and ANALYZE","C. Add more Redshift nodes","D. Move to Serverless"],a:["B"],ex:"DELETEs/UPDATEs in Redshift soft-delete rows. VACUUM reclaims space and re-sorts data. ANALYZE updates query planner statistics. Both together restore performance.",tip:"Redshift slow after many DELETEs/UPDATEs → VACUUM + ANALYZE."},
+{d:2,q:"A team needs to query S3, RDS, and DynamoDB data together in a single SQL query without building ETL pipelines. Which service?",o:["A. Redshift Federated Queries","B. Amazon Athena Federated Query","C. AWS Glue DataBrew","D. EMR with Presto"],a:["B"],ex:"Athena Federated Query uses Lambda connectors to query external sources (RDS, DynamoDB, CloudWatch, etc.) alongside S3 data in one SQL statement — no ETL or data movement.",tip:"Single SQL across S3 + RDS + DynamoDB, no ETL → Athena Federated Query."},
+// D3
+{d:3,q:"A team needs to monitor whether Kinesis Data Stream consumers are falling behind producers. Which CloudWatch metric is KEY?",o:["A. PutRecord.Success","B. GetRecords.IteratorAgeMilliseconds","C. IncomingRecords","D. ReadProvisionedThroughputExceeded"],a:["B"],ex:"GetRecords.IteratorAgeMilliseconds measures the age of the last record fetched. High values = consumer lag. This is the primary KDS consumer health metric.",tip:"Consumer lag in Kinesis → GetRecords.IteratorAgeMilliseconds."},
+{d:3,q:"The team needs to identify who deleted an S3 object and when. Which service provides this?",o:["A. Amazon CloudWatch Logs","B. AWS CloudTrail with S3 data events enabled","C. Amazon S3 Server Access Logging","D. AWS Config"],a:["B"],ex:"CloudTrail with S3 data events records object-level operations (DeleteObject, PutObject) including requester identity, IP, and timestamp. Must be explicitly enabled — not on by default.",tip:"Who deleted an S3 object → CloudTrail with S3 data events enabled."},
+{d:3,q:"Business analysts need a no-code solution to clean, normalize, and profile 10 million customer records in S3. Which service?",o:["A. Redshift SQL transformations","B. Athena CTAS","C. AWS Glue DataBrew","D. Glue Studio Spark job"],a:["C"],ex:"Glue DataBrew has 250+ no-code visual transformations, data profiling (distributions, nulls, statistics), and quality rules — designed for business analysts without coding skills.",tip:"No-code data cleaning + profiling for analysts → Glue DataBrew."},
+{d:3,q:"Athena queries on a large unpartitioned CSV dataset are slow and expensive. Which two changes have GREATEST impact?",o:["A. Convert to Parquet AND add date partitions","B. Enable Athena query result caching only","C. Move to Redshift","D. Increase Athena query concurrency"],a:["A"],ex:"(1) Parquet = columnar → Athena reads only needed columns (90%+ scan reduction). (2) Date partitions → Athena skips non-matching partitions. Together: 90-99% cost and time reduction.",tip:"Athena on unpartitioned CSV → Parquet + partitioning = biggest win."},
+{d:3,q:"An alert must be sent whenever a Glue job fails. Which combination of services is MOST direct?",o:["A. Poll Glue status with Lambda every minute → send email if failed","B. CloudWatch Alarm on Glue metrics → SNS","C. EventBridge rule for Glue job state FAILED → SNS topic","D. AWS Config rule monitoring Glue failures"],a:["C"],ex:"EventBridge natively emits events for Glue job state changes including FAILED. An EventBridge rule routes FAILED events to SNS instantly — fully event-driven, no polling.",tip:"Alert on Glue failure → EventBridge on Glue state change → SNS."},
+{d:3,q:"A team needs to run SQL-like queries to find top error patterns in Amazon CloudWatch Logs. Which service?",o:["A. Amazon Athena","B. CloudWatch Logs Insights","C. Amazon OpenSearch Service","D. Glue DataBrew"],a:["B"],ex:"CloudWatch Logs Insights is the native analytics layer for CloudWatch Logs, with a SQL-like query language for filtering, aggregating, and visualizing logs directly — no data movement needed.",tip:"SQL queries on CloudWatch Logs → CloudWatch Logs Insights."},
+{d:3,q:"A Glue job must check for NULL values in a required column before processing. Which native AWS solution?",o:["A. Python try/except in Glue job","B. Glue Data Quality with a Completeness rule","C. Amazon Macie to detect NULLs","D. Query in Athena first, check for NULLs"],a:["B"],ex:"Glue Data Quality (DQDL) has a native Completeness rule type checking what percentage of column values are non-null. Integrates into Glue jobs, halts pipeline on failure, generates quality scores.",tip:"NULL check in Glue → Glue Data Quality, Completeness rule."},
+{d:3,q:"The ops team must be alerted when an S3 bucket becomes public. Which services implement this?",o:["A. S3 Event Notifications + SNS","B. AWS Config rule (s3-bucket-public-read-prohibited) + SNS on non-compliance","C. Macie scan + EventBridge","D. CloudTrail data events + Lambda"],a:["B"],ex:"AWS Config continuously monitors bucket configurations. The built-in s3-bucket-public-read-prohibited rule triggers non-compliance notification to SNS when a bucket becomes public.",tip:"Alert when S3 bucket becomes public → AWS Config rule + SNS."},
+{d:3,q:"A company needs to explore S3 data with interactive SQL and build dashboards showing trends. Serverless preferred. Which combination?",o:["A. EMR + Apache Zeppelin","B. Amazon Athena + Amazon QuickSight","C. Redshift + Tableau","D. Glue DataBrew + Redshift"],a:["B"],ex:"Athena: serverless SQL on S3. QuickSight: connects natively to Athena, uses SPICE for fast dashboards. Fully serverless combo — no clusters, pay per use.",tip:"Serverless SQL on S3 + BI dashboards → Athena + QuickSight."},
+{d:3,q:"A compliance audit needs 6 months of historical AWS resource configuration changes. Which service provides this?",o:["A. AWS CloudTrail","B. Amazon CloudWatch","C. AWS Config Configuration History","D. Amazon Inspector"],a:["C"],ex:"AWS Config records the configuration state of resources over time and provides a timeline (Configuration History) of all changes. CloudTrail records API calls (actions), not configuration state.",tip:"Historical resource configuration changes → AWS Config. CloudTrail = API calls, Config = config state."},
+{d:3,q:"A pipeline must isolate bad records without stopping processing. Which Glue solution?",o:["A. Python try/except, log to CloudWatch","B. Glue Data Quality to detect bad records, route to quarantine S3 path","C. Lambda to pre-validate files","D. Job Bookmarks to skip bad files"],a:["B"],ex:"Glue Data Quality can identify records failing rules and route them to a quarantine S3 path while good records continue processing — native bad-record isolation.",tip:"Isolate bad records in Glue without stopping pipeline → Glue Data Quality with quarantine output."},
+{d:3,q:"Large EMR Spark jobs run nightly, take 4 hours, are not time-sensitive. How to reduce cost MOST?",o:["A. Switch to Glue with Auto Scaling","B. Use EMR with Spot Instances for task nodes","C. Use Athena for processing","D. Move to Fargate"],a:["B"],ex:"EMR Spot Instances on task nodes reduce cost up to 90%. Non-time-sensitive jobs are ideal for Spot — interruptions are handled by EMR automatically. Never use Spot for master/core nodes.",tip:"Reduce EMR cost for non-urgent jobs → Spot Instances on task nodes."},
+{d:3,q:"Repeated expensive Redshift aggregation queries run hundreds of times daily on large tables. Reduce cost without changing queries?",o:["A. Enable Concurrency Scaling","B. Create Materialized Views for common aggregations","C. Move data to S3 + Spectrum","D. Enable Short Query Acceleration"],a:["B"],ex:"Materialized Views pre-compute expensive aggregation results and cache them. Queries read from the MV cache — fast and cheap. Auto-refresh keeps data current.",tip:"Repeated expensive Redshift aggregations → Materialized Views."},
+{d:3,q:"A company needs to alert when any Redshift query takes longer than 5 minutes. Which combination?",o:["A. Parse Redshift audit logs with Lambda","B. CloudWatch Alarm on QueryDuration metric → SNS","C. AWS Config monitoring query duration","D. Schedule Lambda to query STL_QUERY"],a:["B"],ex:"Redshift publishes QueryDuration to CloudWatch. A CloudWatch Alarm with threshold >300s triggers SNS notification. Fully managed, no custom code.",tip:"Alert on slow Redshift queries → CloudWatch Alarm on QueryDuration → SNS."},
+{d:3,q:"50 TB of JSON event logs in S3 need SQL search for error patterns. Most cost-effective?",o:["A. Load into Redshift","B. Amazon Athena on S3","C. EMR Hadoop MapReduce","D. Amazon OpenSearch"],a:["B"],ex:"Athena charges per TB scanned. With partitioning and compression on 50TB, costs stay low. Loading 50TB into Redshift requires huge cluster. OpenSearch has high ingestion costs for this volume.",tip:"Search large log archive with SQL cost-effectively → Athena on S3."},
+{d:3,q:"A Glue job fails with incorrect results after new columns were added to the source CSV. Fastest fix?",o:["A. Rewrite the entire Glue job","B. Re-run the Glue crawler to update the Data Catalog schema","C. Use Lambda to remove new columns before Glue reads them","D. Switch from DynamicFrame to DataFrame"],a:["B"],ex:"Re-running the Glue crawler detects schema changes and updates the Glue Data Catalog. The Glue job (using DynamicFrames) automatically picks up the new schema on the next run.",tip:"Glue breaks after source schema change → re-run crawler to update Data Catalog."},
+// D4
+{d:4,q:"Data analysts must see only their role-specific columns in a Glue Data Catalog table. LEAST operational effort?",o:["A. Separate S3 prefixes per role + IAM policies","B. Lake Formation column-level permissions on the Glue table","C. Encrypt sensitive columns, share keys selectively","D. Redshift views per role"],a:["B"],ex:"Lake Formation provides native column-level permissions on Glue Data Catalog tables. Grant/revoke per user/role per column. Enforced transparently across Athena, Glue, Redshift Spectrum.",tip:"Column-level access control on data lake → Lake Formation column-level permissions."},
+{d:4,q:"Database credentials are stored in application code in CodeCommit. Security team flags this. Most secure fix?",o:["A. Encrypt code repo with KMS","B. Store in Secrets Manager, retrieve via API at runtime","C. Store in SSM Parameter Store SecureString","D. Use IAM database authentication — no credentials needed"],a:["D"],ex:"IAM database authentication eliminates stored passwords entirely — the app authenticates with an IAM token. No credentials to store, rotate, or leak. If IAM auth isn't available, Secrets Manager (B) is the next best option.",tip:"Eliminate hardcoded DB credentials → IAM database authentication (best) or Secrets Manager."},
+{d:4,q:"All S3 data must be encrypted with company-managed keys, and all key usage must be auditable. Which encryption option?",o:["A. SSE-S3 (AES-256)","B. SSE-KMS with Customer Managed Key (CMK)","C. SSE-C with customer-provided keys","D. Client-side encryption"],a:["B"],ex:"SSE-KMS with CMK: customer controls the key (policies, rotation, revocation). CloudTrail records every KMS API call — full audit trail. AWS performs encryption but the key belongs to you.",tip:"Customer key control + audit trail → SSE-KMS with CMK."},
+{d:4,q:"A company needs to automatically identify which S3 buckets contain PII and alert the security team. Which service?",o:["A. AWS Config with custom rules","B. Amazon GuardDuty","C. Amazon Macie","D. AWS Security Hub"],a:["C"],ex:"Amazon Macie uses ML to discover and classify sensitive data (PII) in S3 objects. Findings can be routed via EventBridge → SNS for alerts. Purpose-built for S3 data classification.",tip:"Discover PII in S3 automatically → Amazon Macie."},
+{d:4,q:"A Lambda function needs DB credentials securely without hardcoding. MOST secure approach?",o:["A. Lambda environment variables","B. Download from S3 at runtime","C. AWS Secrets Manager — retrieve via API at runtime","D. Hardcode in deployment package"],a:["C"],ex:"Secrets Manager stores credentials encrypted, provides via API at runtime. Lambda's execution role needs secretsmanager:GetSecretValue. Auto-rotates credentials. Environment variables are visible to anyone with Lambda access.",tip:"DB credentials in Lambda → AWS Secrets Manager."},
+{d:4,q:"A Glue job in a VPC fails to connect to S3 despite correct IAM permissions. Most likely fix?",o:["A. Add S3 bucket policy for Glue role","B. Update Glue security group for outbound HTTPS","C. Add S3 route to VPC route table via S3 VPC gateway endpoint","D. Enable S3 Transfer Acceleration"],a:["C"],ex:"Glue in a VPC requires an S3 VPC Gateway Endpoint with a matching route in the VPC route table. Without the route table entry, S3 traffic has no path. IAM permissions are separate from network routing.",tip:"Glue in VPC can't reach S3 → add S3 gateway endpoint route to route table."},
+{d:4,q:"Regulation requires specific S3 objects cannot be deleted for 7 years, even by the root account. Which feature?",o:["A. S3 Versioning with MFA Delete","B. S3 Object Lock in Governance mode","C. S3 Object Lock in Compliance mode","D. S3 Bucket Policy with explicit Deny Delete"],a:["C"],ex:"Object Lock Compliance mode: no user (including root) can delete or overwrite the object until retention period expires. Governance mode allows privileged users to override. Bucket policy Deny can be modified by admin.",tip:"Immutable even for root → S3 Object Lock COMPLIANCE mode."},
+{d:4,q:"No AWS account in the organization should be able to make S3 buckets public, regardless of account admin settings. How to enforce?",o:["A. AWS Config with auto-remediation in each account","B. IAM permission boundaries on all users","C. Service Control Policies (SCPs) in AWS Organizations","D. S3 Block Public Access in each account"],a:["C"],ex:"SCPs apply to ALL principals (including root) in ALL accounts in the organization. Cannot be overridden by any account admin. An SCP denying s3:PutBucketPublicAccessBlock enforces this across the org.",tip:"Enforce policy across all org accounts, even admins can't override → SCPs."},
+{d:4,q:"A partner in another AWS account must decrypt specific S3 objects encrypted with a KMS CMK in your account. What must be configured?",o:["A. Add partner account to S3 bucket policy only","B. Add partner account to KMS key policy AND partner needs IAM policy allowing kms:Decrypt","C. Create a new KMS key in partner's account and re-encrypt","D. Enable KMS cross-region replication"],a:["B"],ex:"Cross-account KMS requires TWO things: (1) KMS key policy in Account A must allow the external account. (2) IAM policy in Account B must allow the principal to call kms:Decrypt. Neither alone is sufficient.",tip:"Cross-account KMS decryption → key policy (Account A) + IAM policy (Account B). Both required."},
+{d:4,q:"All API activity across the organization must be queryable for the past 5 years from a single place. Most appropriate solution?",o:["A. CloudTrail in each account → central S3 → Athena","B. AWS CloudTrail Lake with organization trail","C. AWS Config Aggregator","D. CloudWatch Cross-Account Observability"],a:["B"],ex:"CloudTrail Lake creates an immutable, directly-queryable event store. Organization trail collects all accounts' events into one store. SQL queries directly, 7-year retention, immutable.",tip:"Centralized queryable audit across all org accounts → CloudTrail Lake with organization trail."},
+{d:4,q:"Redshift data must be encrypted with a key the security team controls. Which solution?",o:["A. Default Redshift-managed encryption","B. Redshift cluster with KMS CMK encryption","C. SSL/TLS to encrypt data in transit","D. SSE-KMS on S3 backups only"],a:["B"],ex:"Redshift supports KMS encryption at rest. Selecting a CMK gives the security team full control: key policies, rotation, CloudTrail audit. Redshift-managed key is controlled by AWS, not the customer.",tip:"Customer-controlled Redshift encryption at rest → KMS CMK on the cluster."},
+{d:4,q:"Credit card numbers in S3 data must be automatically masked before analysts can access it. Which combination?",o:["A. Macie to find PII + Lake Formation column masking","B. KMS to encrypt credit card column + IAM to restrict decryption","C. GuardDuty to detect PII + Object Lock to prevent access","D. Config to identify PII + Lambda remediation"],a:["A"],ex:"Macie identifies PII (credit card columns/files). Lake Formation cell-level security and column masking then restrict or mask those columns for specific users. Integrated AWS PII governance solution.",tip:"Discover + mask PII in S3 data lake → Macie (discover) + Lake Formation (mask)."},
+{d:4,q:"No IAM user or role in the organization should be able to disable CloudTrail. How to enforce this preventively?",o:["A. Permission boundaries on all users denying cloudtrail:StopLogging","B. SCP denying cloudtrail:StopLogging for all accounts","C. AWS Config rule to re-enable CloudTrail if disabled","D. IAM policy Deny cloudtrail:StopLogging on all groups"],a:["B"],ex:"SCPs apply to ALL principals including root and cannot be overridden. An SCP denying cloudtrail:StopLogging ensures no one in any account can disable CloudTrail. Config is reactive (after the fact), not preventive.",tip:"Prevent disabling CloudTrail org-wide → SCP denying cloudtrail:StopLogging."},
+{d:4,q:"Sensitive KMS-encrypted data in S3 must never leave a specific AWS region. Which control enforces this?",o:["A. S3 Block Public Access","B. S3 bucket policy denying cross-region replication","C. KMS key policy with aws:RequestedRegion condition denying other regions","D. S3 Object Lock Compliance mode"],a:["C"],ex:"A KMS key policy condition denying requests where aws:RequestedRegion is not the allowed region prevents the key from being used outside that region — effectively preventing data from being decrypted or used elsewhere.",tip:"Restrict KMS key to specific region → KMS key policy with aws:RequestedRegion condition."},
+{d:4,q:"A company implements tag-based access control to a data lake at scale, avoiding per-table IAM policy updates. Which feature?",o:["A. IAM Permission Boundaries","B. Lake Formation LF-Tags (ABAC)","C. S3 Access Points","D. AWS Organizations SCPs"],a:["B"],ex:"Lake Formation LF-Tags implement ABAC. Tag catalog resources with attributes (sensitivity, team, domain). Grant permissions by tag — adding a new table with the right tag automatically applies the right access controls without policy updates.",tip:"Scalable tag-based data lake access control → Lake Formation LF-Tags (ABAC)."},
+{d:2,q:"An analytics team needs to run queries on Aurora production data without impacting production workload. Which solution?",o:["A. Query Aurora primary during off-peak hours","B. Create an Aurora Read Replica and run analytics on it","C. Export Aurora data to S3 daily, query with Athena","D. Use Redshift Federated Query to access Aurora"],a:["B"],ex:"Aurora Read Replicas use async replication. Analytics queries on the replica have zero impact on the primary. Queries can run continuously.",tip:"Analytics on Aurora without impacting production → Aurora Read Replica."},
+{d:1,q:"Multiple downstream consumers each need to receive all Kinesis stream records independently. LEAST changes to existing setup?",o:["A. Create a separate Kinesis stream per consumer","B. Enable Enhanced Fan-Out — register each consumer","C. Use SQS fan-out per application","D. Use Firehose with multiple destinations"],a:["B"],ex:"Enhanced Fan-Out registers each consumer to receive all records at 2MB/s per shard via HTTP/2 push independently. No changes to producers or stream configuration needed.",tip:"Multiple consumers each needing all records → Enhanced Fan-Out."},
+{d:3,q:"Athena queries re-scan the same large S3 dataset repeatedly. How to avoid re-scanning without changing query patterns?",o:["A. Athena Workgroups","B. Athena Query Result Reuse","C. S3 Intelligent-Tiering","D. Glue Data Catalog caching"],a:["B"],ex:"Athena Query Result Reuse caches previous query results (up to 7-day TTL). Identical queries return cached results without S3 scanning — reducing cost and latency.",tip:"Avoid Athena re-scanning for repeated queries → Athena Query Result Reuse."},
+{d:2,q:"A company needs to fast-load 500,000 DynamoDB items (2KB each). Which method is FASTEST?",o:["A. DynamoDB PutItem in a Lambda loop","B. AWS Glue with DynamoDB connector","C. EMR with DynamoDB connector","D. DynamoDB BatchWriteItem API with parallel threads"],a:["D"],ex:"BatchWriteItem allows 25 items per API call, dramatically reducing overhead vs single PutItem. Combined with parallel threads/clients, throughput can match provisioned capacity.",tip:"Fast bulk load to DynamoDB → BatchWriteItem with parallelism."},
+{d:1,q:"Kinesis Firehose is delivering duplicate records to S3. What is the most likely cause?",o:["A. Enhanced Fan-Out is enabled","B. KDS shard count too low","C. Firehose retries failed deliveries — at-least-once delivery semantics","D. S3 bucket versioning creates duplicates"],a:["C"],ex:"Kinesis Firehose guarantees at-least-once delivery. If S3 delivery fails (network issue, throttling), Firehose retries the batch — potentially writing duplicates. This is expected behavior. Deduplicate downstream if needed.",tip:"Firehose duplicates in S3 → expected at-least-once behavior. Deduplicate downstream."},
+];
+
+// ===== Q&A STATE =====
+let qaMode='study', qaFilter='all';
+let qaAnswers={}, qaSubmitted={}, qaScore={c:0,w:0};
+
+function setMode(m){
+  qaMode=m;
+  document.getElementById('btnStudy').classList.toggle('active-mode',m==='study');
+  document.getElementById('btnPractice').classList.toggle('active-mode',m==='practice');
+  document.getElementById('scorePill').style.display=m==='practice'?'flex':'none';
+  resetAll();
+}
+function setFilter(f,btn){
+  qaFilter=f;
+  document.querySelectorAll('.fb').forEach(b=>b.classList.remove('act'));
+  btn.classList.add('act');
+  renderQA();
+}
+function resetAll(){
+  qaAnswers={};qaSubmitted={};qaScore={c:0,w:0};
+  document.getElementById('sPct').textContent='0%';
+  document.getElementById('sC').textContent='0';
+  document.getElementById('sW').textContent='0';
+  renderQA();
+}
+function renderQA(){
+  const filtered=qaFilter==='all'?QS:QS.filter(q=>q.d==qaFilter);
+  const ctn=document.getElementById('qCtn');
+  ctn.innerHTML='';
+  filtered.forEach((q,i)=>{
+    const ri=QS.indexOf(q);
+    ctn.appendChild(buildCard(q,ri,i+1));
+  });
+}
+function buildCard(q,ri,num){
+  const isMulti=q.a.length>1;
+  const dtags={1:'dt1',2:'dt2',3:'dt3',4:'dt4'};
+  const dlabels={1:'⚡ D1',2:'🗄️ D2',3:'⚙️ D3',4:'🔐 D4'};
+  const sub=qaSubmitted[ri];
+  const ok=sub&&checkOk(ri,q);
+  const div=document.createElement('div');
+  div.className='q-card'+(sub?(ok?' ok':' bad'):'');
+  div.id='qc'+ri;
+  const prog=sub?100:(qaAnswers[ri]?50:0);
+  const opts=q.o.map((o,oi)=>{
+    const letter=o[0];
+    const sel=qaAnswers[ri]&&qaAnswers[ri].includes(oi);
+    const cor=q.a.includes(letter);
+    let cls='opt';
+    if(qaMode==='study'){if(cor)cls+=' sho';}
+    else if(sub){if(sel&&cor)cls+=' cor';else if(sel&&!cor)cls+=' wrn';else if(!sel&&cor)cls+=' sho';}
+    else{if(sel)cls+=' sel';}
+    return `<div class="${cls}" onclick="pick(${ri},${oi},${isMulti})"><span class="oltr">${letter}</span><span>${o.substring(3)}</span></div>`;
+  }).join('');
+  const btn=qaMode==='practice'&&!sub?`<button class="sub-btn" ${(!qaAnswers[ri]||!qaAnswers[ri].length)?'disabled':''} onclick="submit(${ri})">Submit</button>`:'';
+  const res=sub?(ok?'✅':'❌'):'';
+  const showExp=qaMode==='study'||sub;
+  div.innerHTML=`<div class="prog-bar"><div class="prog-fill" style="width:${prog}%"></div></div>
+<div class="q-hdr"><div style="flex:1"><div class="q-meta"><span class="q-num">Q${num}</span><span class="dtag ${dtags[q.d]}">${dlabels[q.d]}</span>${isMulti?'<span class="multi-tag">CHOOSE TWO</span>':''}<span>${res}</span></div><div class="q-txt">${q.q}</div></div></div>
+<div class="opts">${opts}</div>
+<div class="q-foot">${btn}</div>
+${showExp?`<div class="exp-box show"><div class="exp-ans">✓ Answer: ${q.a.join(', ')}</div><div class="exp-txt">${q.ex}</div>${q.tip?`<div class="exp-tip">💡 ${q.tip}</div>`:''}</div>`:''}`;
+  return div;
+}
+function pick(ri,oi,multi){
+  if(qaSubmitted[ri])return;
+  if(!qaAnswers[ri])qaAnswers[ri]=[];
+  if(multi){const p=qaAnswers[ri].indexOf(oi);p>-1?qaAnswers[ri].splice(p,1):qaAnswers[ri].push(oi);}
+  else{qaAnswers[ri]=[oi];}
+  const q=QS[ri];
+  const filtered=qaFilter==='all'?QS:QS.filter(qq=>qq.d==qaFilter);
+  const num=filtered.indexOf(q)+1;
+  const old=document.getElementById('qc'+ri);
+  old.replaceWith(buildCard(q,ri,num));
+}
+function submit(ri){
+  if(!qaAnswers[ri]||!qaAnswers[ri].length)return;
+  qaSubmitted[ri]=true;
+  const q=QS[ri];
+  const ok=checkOk(ri,q);
+  if(ok)qaScore.c++;else qaScore.w++;
+  const t=qaScore.c+qaScore.w;
+  document.getElementById('sPct').textContent=t?Math.round((qaScore.c/t)*100)+'%':'0%';
+  document.getElementById('sC').textContent=qaScore.c;
+  document.getElementById('sW').textContent=qaScore.w;
+  const filtered=qaFilter==='all'?QS:QS.filter(qq=>qq.d==qaFilter);
+  const num=filtered.indexOf(q)+1;
+  const old=document.getElementById('qc'+ri);
+  old.replaceWith(buildCard(q,ri,num));
+}
+function checkOk(ri,q){
+  if(!qaAnswers[ri])return false;
+  const sel=qaAnswers[ri].map(oi=>q.o[oi][0]).sort().join('');
+  return sel===([...q.a]).sort().join('');
+}
+document.addEventListener('DOMContentLoaded',()=>{renderQA();});
+</script>
+</body>
+</html>

@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS Data Analytics Exam — Cheat Sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1c2230;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --accent2: #3fb950;
+    --accent3: #ff7b72;
+    --accent4: #ffa657;
+    --accent5: #d2a8ff;
+    --accent6: #79c0ff;
+    --accent7: #56d364;
+    --tag-blue: rgba(88,166,255,0.12);
+    --tag-green: rgba(63,185,80,0.12);
+    --tag-red: rgba(255,123,114,0.12);
+    --tag-orange: rgba(255,166,87,0.12);
+    --tag-purple: rgba(210,168,255,0.12);
+    --tag-teal: rgba(86,211,100,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* Noise texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+
+  /* ── HEADER ── */
+  .hero {
+    margin-bottom: 3.5rem;
+    border-bottom: 1px solid var(--border2);
+    padding-bottom: 2rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .hero-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .hero h1 span { color: var(--accent); }
+
+  .hero-meta {
+    text-align: right;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  /* ── EXAM TIPS BOX ── */
+  .exam-tips {
+    background: linear-gradient(135deg, rgba(88,166,255,0.06) 0%, rgba(210,168,255,0.06) 100%);
+    border: 1px solid rgba(88,166,255,0.2);
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .exam-tips-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .exam-tips-title::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 0.6rem;
+  }
+
+  .tip-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+    padding: 0.4rem 0;
+  }
+
+  .tip-item .dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent3);
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+
+  .tip-item strong { color: var(--text); font-weight: 500; }
+
+  /* ── SECTION ── */
+  .section {
+    margin-bottom: 3rem;
+    opacity: 0;
+    transform: translateY(18px);
+    animation: fadeUp 0.5s ease forwards;
+  }
+
+  .section:nth-child(1) { animation-delay: 0.05s; }
+  .section:nth-child(2) { animation-delay: 0.1s; }
+  .section:nth-child(3) { animation-delay: 0.15s; }
+  .section:nth-child(4) { animation-delay: 0.2s; }
+  .section:nth-child(5) { animation-delay: 0.25s; }
+  .section:nth-child(6) { animation-delay: 0.3s; }
+  .section:nth-child(7) { animation-delay: 0.35s; }
+  .section:nth-child(8) { animation-delay: 0.4s; }
+  .section:nth-child(9) { animation-delay: 0.45s; }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1rem;
+  }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 0.25rem;
+  }
+
+  /* ── CARD GRID ── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+  }
+
+  .card-grid.two-col {
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.1rem 1.2rem;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card:hover {
+    border-color: var(--border2);
+    transform: translateY(-2px);
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    border-radius: 10px 10px 0 0;
+  }
+
+  .card.blue::before { background: var(--accent); }
+  .card.green::before { background: var(--accent2); }
+  .card.red::before { background: var(--accent3); }
+  .card.orange::before { background: var(--accent4); }
+  .card.purple::before { background: var(--accent5); }
+  .card.teal::before { background: var(--accent6); }
+
+  .card-tag {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+
+  .tag-blue { background: var(--tag-blue); color: var(--accent); }
+  .tag-green { background: var(--tag-green); color: var(--accent2); }
+  .tag-red { background: var(--tag-red); color: var(--accent3); }
+  .tag-orange { background: var(--tag-orange); color: var(--accent4); }
+  .tag-purple { background: var(--tag-purple); color: var(--accent5); }
+  .tag-teal { background: var(--tag-teal); color: var(--accent6); }
+
+  .card-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+  }
+
+  .card-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  .card-desc strong { color: var(--text); font-weight: 500; }
+
+  .card-tip {
+    margin-top: 0.6rem;
+    font-size: 12px;
+    padding: 0.4rem 0.7rem;
+    border-radius: 6px;
+    border-left: 2px solid;
+    background: rgba(255,255,255,0.03);
+  }
+
+  .tip-blue { border-color: var(--accent); color: var(--accent6); }
+  .tip-green { border-color: var(--accent2); color: var(--accent7); }
+  .tip-orange { border-color: var(--accent4); color: var(--accent4); }
+  .tip-red { border-color: var(--accent3); color: var(--accent3); }
+  .tip-purple { border-color: var(--accent5); color: var(--accent5); }
+
+  /* ── VS TABLE ── */
+  .vs-table {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .vs-row {
+    display: grid;
+    grid-template-columns: 160px 1fr 1fr;
+    border-bottom: 1px solid var(--border);
+    align-items: stretch;
+  }
+
+  .vs-row:last-child { border-bottom: none; }
+
+  .vs-row.header {
+    background: var(--surface2);
+  }
+
+  .vs-cell {
+    padding: 0.75rem 1rem;
+    font-size: 13px;
+    border-right: 1px solid var(--border);
+  }
+
+  .vs-cell:last-child { border-right: none; }
+
+  .vs-cell.label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+  }
+
+  .vs-cell.header-cell {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .vs-cell.good { color: var(--accent2); }
+  .vs-cell.bad { color: var(--accent3); }
+  .vs-cell.neutral { color: var(--accent); }
+
+  /* ── SQS TABLE ── */
+  .param-table {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .param-table th, .param-table td {
+    padding: 0.7rem 1.1rem;
+    font-size: 13px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+
+  .param-table tr:last-child td { border-bottom: none; }
+
+  .param-table th {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    background: var(--surface2);
+  }
+
+  .param-table .param-name {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--accent5);
+  }
+
+  .param-table td { color: var(--muted); }
+
+  /* ── ALERT/MEMORY AIDS ── */
+  .memory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 10px;
+  }
+
+  .memory-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .mem-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .mem-body {}
+
+  .mem-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+
+  .mem-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .mem-desc strong { color: var(--accent4); font-weight: 500; }
+
+  /* ── FOOTER ── */
+  .footer {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: gap;
+    gap: 1rem;
+  }
+
+  .footer-text {
+    font-size: 12px;
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  @media (max-width: 600px) {
+    .vs-row { grid-template-columns: 100px 1fr; }
+    .vs-row .vs-cell:nth-child(3) { display: none; }
+    .vs-row.header .vs-cell:nth-child(3) { display: none; }
+    .hero { flex-direction: column; align-items: flex-start; }
+    .hero-meta { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <div class="hero-label">AWS Certified Data Analytics — Specialty</div>
+      <h1>Exam Cheat <span>Sheet</span></h1>
+    </div>
+    <div class="hero-meta">
+      Last updated 2025<br>
+      All key concepts • Tips • Quick recall
+    </div>
+  </div>
+
+  <!-- EXAM STRATEGY TIPS -->
+  <div class="exam-tips">
+    <div class="exam-tips-title">Exam strategy — read before you start</div>
+    <div class="tips-grid">
+      <div class="tip-item"><span class="dot"></span><div><strong>Parquet always wins</strong> — any question about query-efficient format = Apache Parquet. Never CSV, Avro, ORC, or JSON.</div></div>
+      <div class="tip-item"><span class="dot"></span><div><strong>Serverless ≠ Real-time</strong> — S3, Lambda, Firehose, QuickSight, Glue cannot handle real-time. Use Kinesis Data Streams or EMR.</div></div>
+      <div class="tip-item"><span class="dot"></span><div><strong>KMS for encryption</strong> — almost always the correct encryption answer unless explicitly ruled out.</div></div>
+      <div class="tip-item"><span class="dot"></span><div><strong>Logs = CloudWatch</strong> — any question involving logging or monitoring defaults to CloudWatch.</div></div>
+      <div class="tip-item"><span class="dot"></span><div><strong>No custom scripts</strong> — answers with custom code/scripts are almost never correct. Use managed services.</div></div>
+      <div class="tip-item"><span class="dot"></span><div><strong>No polling</strong> — polling-based answers are always wrong. Use event-driven patterns.</div></div>
+      <div class="tip-item"><span class="dot"></span><div><strong>S3 + Serverless = Cost-effective</strong> — for analytics cost questions, S3 + serverless is almost always the answer.</div></div>
+      <div class="tip-item"><span class="dot"></span><div><strong>Athena > S3 Select</strong> — Athena is more cost-effective for querying S3. S3 Select is limited to one object at a time.</div></div>
+      <div class="tip-item"><span class="dot"></span><div><strong>Avoid non-AWS tools</strong> — options mentioning Zeppelin, Deequ etc. are likely wrong answers.</div></div>
+      <div class="tip-item"><span class="dot"></span><div><strong>No "manual" triggers</strong> — any answer involving manual triggering or configuration is usually wrong.</div></div>
+      <div class="tip-item"><span class="dot"></span><div><strong>DynamoDB = low latency only</strong> — for analytics, prefer S3 or Redshift. DynamoDB only when low-latency querying is specifically required.</div></div>
+      <div class="tip-item"><span class="dot"></span><div><strong>Transfer Acceleration > Multipart</strong> — for large long-distance uploads, Transfer Acceleration beats multipart uploads.</div></div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: REAL-TIME SPECTRUM -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-label">Section 01</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="section-title">Real-time vs near real-time — the most tested concept</div>
+    <p style="font-size:13px; color:var(--muted); margin-bottom:1rem;">This is one of the most frequently tested distinctions. Know exactly where each service falls on the spectrum.</p>
+    <div class="vs-table">
+      <div class="vs-row header">
+        <div class="vs-cell header-cell">Speed tier</div>
+        <div class="vs-cell header-cell">Use this service</div>
+        <div class="vs-cell header-cell">Why / When</div>
+      </div>
+      <div class="vs-row">
+        <div class="vs-cell label">Truly real-time</div>
+        <div class="vs-cell good"><strong>Kinesis Data Streams</strong></div>
+        <div class="vs-cell" style="color:var(--muted); font-size:13px;">Processing data the moment it arrives. Sub-second latency. Think: live fraud detection, real-time dashboards.</div>
+      </div>
+      <div class="vs-row">
+        <div class="vs-cell label">Real-time (big data)</div>
+        <div class="vs-cell good"><strong>EMR (Spark Streaming)</strong></div>
+        <div class="vs-cell" style="color:var(--muted); font-size:13px;">Real-time processing at massive scale. Use when Kinesis isn't enough or complex transformations are needed.</div>
+      </div>
+      <div class="vs-row">
+        <div class="vs-cell label">Near real-time</div>
+        <div class="vs-cell neutral"><strong>Kinesis Firehose</strong></div>
+        <div class="vs-cell" style="color:var(--muted); font-size:13px;">Buffers data in small windows (60 sec+) before delivering. NOT truly real-time. Good for near-real-time pipelines to S3/Redshift.</div>
+      </div>
+      <div class="vs-row">
+        <div class="vs-cell label">Near real-time</div>
+        <div class="vs-cell neutral"><strong>AWS Glue</strong></div>
+        <div class="vs-cell" style="color:var(--muted); font-size:13px;">ETL service. Batch and micro-batch. Not suitable for real-time requirements.</div>
+      </div>
+      <div class="vs-row">
+        <div class="vs-cell label">NOT real-time ✗</div>
+        <div class="vs-cell bad"><strong>S3, Lambda, QuickSight, Glue, Firehose</strong></div>
+        <div class="vs-cell" style="color:var(--muted); font-size:13px;">All serverless services. If a question says "real-time," ELIMINATE all serverless options immediately.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: DATA FORMATS -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-label">Section 02</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="section-title">Data formats — always choose Parquet</div>
+    <p style="font-size:13px; color:var(--muted); margin-bottom:1rem;">Format questions have one correct answer: Apache Parquet (with partitioning). Here's why, and when to use others.</p>
+    <div class="card-grid">
+      <div class="card green">
+        <span class="card-tag tag-green">✓ ALWAYS USE</span>
+        <div class="card-name">Apache Parquet</div>
+        <div class="card-desc"><strong>Columnar storage format.</strong> Reads only the columns it needs instead of the whole row. Combined with partitioning, it dramatically reduces the data scanned = lower cost and faster queries. Works best with Athena, Redshift Spectrum, and Glue.</div>
+        <div class="card-tip tip-green">Exam tip: Any question asking "most query-efficient" or "reduce query cost" → Parquet with partitions.</div>
+      </div>
+      <div class="card red">
+        <span class="card-tag tag-red">✗ NEVER USE</span>
+        <div class="card-name">CSV / JSON / Avro / ORC</div>
+        <div class="card-desc"><strong>Not query-efficient.</strong> CSV reads every row even if you need one column. JSON is uncompressed and verbose. Avro is row-based (good for write-heavy but not analytics). ORC is columnar but Parquet is preferred in AWS ecosystem.</div>
+        <div class="card-tip tip-red">Exam trap: Don't pick ORC or Avro even if they sound technical. Parquet is the AWS-preferred format.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: CORE SERVICES -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-label">Section 03</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="section-title">Core services quick reference</div>
+    <div class="card-grid">
+
+      <div class="card blue">
+        <span class="card-tag tag-blue">Data Governance</span>
+        <div class="card-name">AWS Lake Formation</div>
+        <div class="card-desc">The best way to <strong>govern and secure data in S3</strong>. Centrally manage who can access which data in the data lake. Think of it as the "security manager" for your data lake.</div>
+        <div class="card-tip tip-blue">Trigger: "govern S3 data," "data lake security," "column-level permissions"</div>
+      </div>
+
+      <div class="card teal">
+        <span class="card-tag tag-teal">Transformation</span>
+        <div class="card-name">S3 Object Lambda</div>
+        <div class="card-desc">Lets you <strong>run your own code</strong> to transform S3 data before it's returned to the app. Example: redact PII from a file before the user sees it, without creating a copy.</div>
+        <div class="card-tip tip-blue">Trigger: "custom transformation," "modify S3 response," "redact on read"</div>
+      </div>
+
+      <div class="card orange">
+        <span class="card-tag tag-orange">External Data</span>
+        <div class="card-name">AWS Data Exchange</div>
+        <div class="card-desc">A marketplace for <strong>sharing or subscribing to third-party datasets</strong>. If a question is about sharing your data with external parties or subscribing to external data sources, this is your answer.</div>
+        <div class="card-tip tip-orange">Trigger: "share datasets externally," "subscribe to third-party data"</div>
+      </div>
+
+      <div class="card purple">
+        <span class="card-tag tag-purple">SaaS Integration</span>
+        <div class="card-name">Amazon AppFlow</div>
+        <div class="card-desc">Transfers data between AWS services and <strong>third-party SaaS apps</strong> like Salesforce, Slack, ServiceNow, Google Analytics. No code needed — just configure flows.</div>
+        <div class="card-tip tip-purple">Trigger: any mention of SaaS apps like Salesforce, Marketo, Zendesk</div>
+      </div>
+
+      <div class="card green">
+        <span class="card-tag tag-green">Encryption</span>
+        <div class="card-name">AWS KMS</div>
+        <div class="card-desc">The <strong>default encryption service</strong> for virtually everything in AWS. Manages encryption keys, supports key rotation, integrates with S3, Redshift, Glue, Kinesis, and more. Almost always the right answer for encryption.</div>
+        <div class="card-tip tip-green">Trigger: "encryption at rest," "key management," "encrypt data" = KMS</div>
+      </div>
+
+      <div class="card red">
+        <span class="card-tag tag-red">PII Detection</span>
+        <div class="card-name">Amazon Macie</div>
+        <div class="card-desc">Uses ML to <strong>automatically detect PII</strong> (names, SSNs, credit cards) in S3 buckets. <strong>Important: Macie only detects — it does NOT redact.</strong> For redaction, use S3 Object Lambda or Glue DataBrew.</div>
+        <div class="card-tip tip-red">Macie = detect PII only. Redaction → S3 Object Lambda or Glue DataBrew.</div>
+      </div>
+
+      <div class="card blue">
+        <span class="card-tag tag-blue">Workflows</span>
+        <div class="card-name">AWS Step Functions</div>
+        <div class="card-desc">Orchestrate <strong>multi-service workflows</strong> with visual state machines. Use for complex workflows involving many different AWS services. <strong>But if the workflow is only Glue + S3 → use Glue Workflow instead.</strong></div>
+        <div class="card-tip tip-blue">Glue-only pipeline = Glue Workflow. Multi-service pipeline = Step Functions.</div>
+      </div>
+
+      <div class="card teal">
+        <span class="card-tag tag-teal">MSK Security</span>
+        <div class="card-name">Kafka ACLs (Amazon MSK)</div>
+        <div class="card-desc">Access Control Lists for Apache Kafka clusters in Amazon MSK. <strong>Secures microservices</strong> by controlling which clients/topics can produce or consume messages. The go-to answer for MSK access control.</div>
+        <div class="card-tip tip-blue">Trigger: "secure MSK," "Kafka access control," "microservice permissions"</div>
+      </div>
+
+      <div class="card orange">
+        <span class="card-tag tag-orange">Event Routing</span>
+        <div class="card-name">EventBridge Pipes</div>
+        <div class="card-desc"><strong>Point-to-point event integration</strong> between one supported source and one target. Supports filtering, transformation, and enrichment in between. Not for complex fan-out — use EventBridge rules for that.</div>
+        <div class="card-tip tip-orange">Trigger: "point-to-point integration," "enrich events between two services"</div>
+      </div>
+
+      <div class="card blue">
+        <span class="card-tag tag-blue">Logging</span>
+        <div class="card-name">Amazon CloudWatch</div>
+        <div class="card-desc">The <strong>default answer for all monitoring and logging</strong> questions. Collects metrics, logs, events. Logs almost always = CloudWatch. Also integrates with Glue (Glue Profiler sends metrics to CloudWatch).</div>
+        <div class="card-tip tip-blue">Trigger: "logs," "metrics," "monitor," "alerts," "alarms" = CloudWatch</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 4: CLOUDWATCH FLAVORS -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-label">Section 04</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="section-title">CloudWatch flavors — know the difference</div>
+    <p style="font-size:13px; color:var(--muted); margin-bottom:1rem;">All are CloudWatch, but each is for a specific use case. These are commonly confused in the exam.</p>
+    <div class="card-grid">
+      <div class="card blue">
+        <span class="card-tag tag-blue">Containers</span>
+        <div class="card-name">Container Insights</div>
+        <div class="card-desc">Collect, aggregate, and summarize <strong>metrics and logs from ECS, EKS, and Kubernetes</strong> workloads. Use when the question involves containerized microservices.</div>
+      </div>
+      <div class="card teal">
+        <span class="card-tag tag-teal">Apps</span>
+        <div class="card-name">Application Insights</div>
+        <div class="card-desc">Sets up <strong>automatic monitoring for your application</strong> and its AWS infrastructure. Detects anomalies and surfaces insights without manual configuration.</div>
+      </div>
+      <div class="card purple">
+        <span class="card-tag tag-purple">Top Talkers</span>
+        <div class="card-name">Contributor Insights</div>
+        <div class="card-desc">Analyzes log data to find <strong>top contributors</strong> — e.g., which IPs send the most traffic, or which DynamoDB keys are throttled most. Great for DynamoDB hot partition analysis.</div>
+      </div>
+      <div class="card orange">
+        <span class="card-tag tag-orange">Log Queries</span>
+        <div class="card-name">Log Insights</div>
+        <div class="card-desc">Interactively <strong>query and search CloudWatch logs</strong> using a SQL-like syntax. Use when you want to run ad-hoc queries on log data.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: ATHENA -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-label">Section 05</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="section-title">Athena — serverless query engine</div>
+    <p style="font-size:13px; color:var(--muted); margin-bottom:1rem;">Athena lets you query S3 data using SQL with no infrastructure to manage. Know these specific features for the exam.</p>
+    <div class="card-grid">
+      <div class="card blue">
+        <span class="card-tag tag-blue">Cross-service queries</span>
+        <div class="card-name">Federated Query</div>
+        <div class="card-desc">Query and <strong>join data across multiple AWS services</strong> (RDS, DynamoDB, Redshift, S3) in a single SQL query. Always favored for <strong>one-time/ad-hoc queries</strong>. More cost-effective than S3 Select for S3 querying.</div>
+        <div class="card-tip tip-blue">S3 Select = one object at a time. Athena Federated = many sources at once.</div>
+      </div>
+      <div class="card green">
+        <span class="card-tag tag-green">Table Format</span>
+        <div class="card-name">Apache Iceberg (in Athena)</div>
+        <div class="card-desc">Open-source table format for data lakes. Supports <strong>ACID transactions, time travel (query historical data), and schema evolution</strong> on large S3 datasets. Community-driven, 100% open source.</div>
+        <div class="card-tip tip-green">Use when you need ACID transactions or time travel on data lake tables.</div>
+      </div>
+      <div class="card purple">
+        <span class="card-tag tag-purple">Performance</span>
+        <div class="card-name">Partition Projection</div>
+        <div class="card-desc">Speeds up queries on <strong>highly partitioned tables</strong> by computing partition values instead of reading the S3 metadata catalog. Also automates partition management — no more manual ALTER TABLE ADD PARTITION.</div>
+        <div class="card-tip tip-purple">Use when you have many partitions (e.g., logs partitioned by day/hour).</div>
+      </div>
+      <div class="card orange">
+        <span class="card-tag tag-orange">JSON Parsing</span>
+        <div class="card-name">JSON SerDe Library</div>
+        <div class="card-desc">When Athena needs to <strong>read and deserialize JSON-formatted data</strong>, use the JSON SerDe (Serializer/Deserializer) library in your CREATE TABLE statement.</div>
+        <div class="card-tip tip-orange">Trigger: "Athena with JSON data" = JSON SerDe</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 6: GLUE -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-label">Section 06</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="section-title">AWS Glue — ETL and data quality</div>
+    <p style="font-size:13px; color:var(--muted); margin-bottom:1rem;">Glue has many sub-features, and the exam tests which one to use in which scenario.</p>
+    <div class="card-grid">
+      <div class="card teal">
+        <span class="card-tag tag-teal">Data Quality</span>
+        <div class="card-name">Glue DataBrew</div>
+        <div class="card-desc">Visual data preparation tool. <strong>Recipes</strong> = data transformation steps. <strong>Data quality rules</strong> = define and measure data quality. Not for ongoing monitoring over time, not for redaction.</div>
+        <div class="card-tip tip-blue">Recipes = transform. Quality rules = measure quality. Both are DataBrew.</div>
+      </div>
+      <div class="card red">
+        <span class="card-tag tag-red">PII Redaction</span>
+        <div class="card-name">Glue Sensitive Data Detection</div>
+        <div class="card-desc">Uses <strong>ML + pattern matching to automatically find and redact PII</strong> in Glue ETL jobs. This is the Glue-native answer for PII redaction (vs Macie which only detects, never redacts).</div>
+        <div class="card-tip tip-red">Glue Sensitive Data Detection = find AND redact PII in ETL pipelines.</div>
+      </div>
+      <div class="card purple">
+        <span class="card-tag tag-purple">Deduplication</span>
+        <div class="card-name">FindMatches ML Transform</div>
+        <div class="card-desc">ML-based transform that <strong>finds matching/duplicate records</strong> across a dataset — even when records don't share a common identifier (like customer ID). Great for entity resolution and data cleansing.</div>
+        <div class="card-tip tip-purple">Trigger: "find duplicates," "matching records," "entity resolution"</div>
+      </div>
+      <div class="card orange">
+        <span class="card-tag tag-orange">Development</span>
+        <div class="card-name">Interactive Sessions + Notebooks</div>
+        <div class="card-desc">For <strong>troubleshooting and developing ETL scripts</strong> without running full jobs. Glue Studio Job Notebooks let you explore data and develop scripts in seconds.</div>
+        <div class="card-tip tip-orange">Debugging ETL = Interactive Sessions. Exploring data fast = Glue Notebooks.</div>
+      </div>
+      <div class="card blue">
+        <span class="card-tag tag-blue">DPU Optimization</span>
+        <div class="card-name">Job Metrics / Data Preview</div>
+        <div class="card-desc">Two ways to find the <strong>optimal number of DPUs (Data Processing Units)</strong>: (1) Glue Job Editor's Data Preview, (2) Job Metrics in CloudWatch. Use these to right-size your Glue jobs and avoid over-provisioning.</div>
+      </div>
+      <div class="card green">
+        <span class="card-tag tag-green">Automation</span>
+        <div class="card-name">Glue Workflow</div>
+        <div class="card-desc">Automate <strong>sequences of Glue jobs and crawlers</strong>. If your entire pipeline is Glue + S3 only, prefer Glue Workflow over Step Functions. Simpler and purpose-built for Glue ETL orchestration.</div>
+        <div class="card-tip tip-green">Glue-only pipeline = Glue Workflow. Mixed services = Step Functions.</div>
+      </div>
+      <div class="card teal">
+        <span class="card-tag tag-teal">Batch + Streaming</span>
+        <div class="card-name">Glue for Ray</div>
+        <div class="card-desc">Run <strong>both batch and real-time processing</strong> using the Ray open-source framework inside Glue. Useful for distributed Python workloads at scale.</div>
+      </div>
+      <div class="card blue">
+        <span class="card-tag tag-blue">IAM Role</span>
+        <div class="card-name">AWSGlueServiceRole</div>
+        <div class="card-desc">The managed IAM policy for Glue. <strong>Allows Glue to access EC2, S3, and CloudWatch Logs.</strong> When setting up Glue jobs, always attach this role. Don't create custom IAM policies for basic Glue access.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 7: REDSHIFT -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-label">Section 07</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="section-title">Amazon Redshift — data warehouse</div>
+    <p style="font-size:13px; color:var(--muted); margin-bottom:1rem;">Redshift is AWS's cloud data warehouse. These features are frequently tested.</p>
+    <div class="card-grid">
+      <div class="card blue">
+        <span class="card-tag tag-blue">Scaling</span>
+        <div class="card-name">Concurrency Scaling</div>
+        <div class="card-desc">Automatically <strong>adds cluster capacity when query demand spikes</strong>. Enabled by setting a WLM (Workload Manager) queue as a concurrency scaling queue. Users get fast queries even during peak loads.</div>
+        <div class="card-tip tip-blue">Enable via WLM queue settings. Key for high-concurrency query questions.</div>
+      </div>
+      <div class="card teal">
+        <span class="card-tag tag-teal">Cross-account Sharing</span>
+        <div class="card-name">Redshift Data Sharing</div>
+        <div class="card-desc">Share <strong>live data across clusters, accounts, and regions</strong> without copying or moving data. Consumers query the producer's data in real time. Cross-Region Data Sharing works even across different AWS accounts.</div>
+        <div class="card-tip tip-blue">Trigger: "share live Redshift data" → Data Sharing, not COPY/UNLOAD.</div>
+      </div>
+      <div class="card purple">
+        <span class="card-tag tag-purple">Query Performance</span>
+        <div class="card-name">Materialized Views</div>
+        <div class="card-desc">Pre-computed, stored query results. When a complex query is run repeatedly, a materialized view <strong>dramatically speeds it up</strong> by returning cached results instead of recomputing. Automatically refreshed.</div>
+      </div>
+      <div class="card orange">
+        <span class="card-tag tag-orange">Real-time Ingestion</span>
+        <div class="card-name">Streaming Ingestion</div>
+        <div class="card-desc">Ingest data <strong>directly from Kinesis Data Streams or MSK into Redshift materialized views</strong> with low latency and high throughput. No S3 staging needed. The answer for real-time Redshift ingestion.</div>
+        <div class="card-tip tip-orange">Kinesis/MSK → Redshift without S3 = Streaming Ingestion.</div>
+      </div>
+      <div class="card green">
+        <span class="card-tag tag-green">API Access</span>
+        <div class="card-name">Redshift Data API</div>
+        <div class="card-desc">Query Redshift <strong>without maintaining a persistent connection</strong>. Ideal for Lambda functions or event-driven architectures that need to run SQL queries without connection pooling complexity.</div>
+        <div class="card-tip tip-green">Trigger: "serverless access to Redshift," "no persistent connection"</div>
+      </div>
+      <div class="card red">
+        <span class="card-tag tag-red">Audit</span>
+        <div class="card-name">Built-in Audit Logging</div>
+        <div class="card-desc">Automatically logs all <strong>database connections and user activity</strong>. Sends logs to S3. Use for compliance, security audits, and tracking who ran what query when.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 8: S3 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-label">Section 08</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="section-title">Amazon S3 — storage features</div>
+    <div class="card-grid">
+      <div class="card blue">
+        <span class="card-tag tag-blue">Access Control</span>
+        <div class="card-name">S3 Access Grants</div>
+        <div class="card-desc">Map <strong>Active Directory or IAM identities to specific S3 datasets</strong>. More fine-grained than bucket policies. Useful when integrating with corporate identity systems.</div>
+      </div>
+      <div class="card teal">
+        <span class="card-tag tag-teal">Simplified Access</span>
+        <div class="card-name">S3 Access Points</div>
+        <div class="card-desc">Create <strong>named access points per app or use case</strong>. Instead of one complex bucket policy, each team/app gets its own access point with its own permissions. Simplifies large shared bucket management.</div>
+      </div>
+      <div class="card purple">
+        <span class="card-tag tag-purple">Auto Cost Savings</span>
+        <div class="card-name">Intelligent Tiering</div>
+        <div class="card-desc"><strong>Automatically moves objects between access tiers</strong> (frequent, infrequent, archive) based on usage patterns. No performance impact, no operational overhead. Ideal when access patterns are unpredictable.</div>
+      </div>
+      <div class="card orange">
+        <span class="card-tag tag-orange">Infrequent Access</span>
+        <div class="card-name">S3 Infrequent Access (IA)</div>
+        <div class="card-desc">For data <strong>accessed occasionally</strong> (once a month or less). Lower storage cost than Standard, but you pay a retrieval fee. Good for backups, disaster recovery, and occasional query data.</div>
+      </div>
+      <div class="card green">
+        <span class="card-tag tag-green">Speed</span>
+        <div class="card-name">Transfer Acceleration</div>
+        <div class="card-desc">Uses <strong>CloudFront edge locations to speed up S3 uploads</strong> — 50–500% faster for long-distance large file transfers. Always prefer this over multipart uploads for geographically distant users.</div>
+        <div class="card-tip tip-green">Transfer Acceleration > Multipart uploads for long-distance transfers.</div>
+      </div>
+      <div class="card blue">
+        <span class="card-tag tag-blue">Subset Queries</span>
+        <div class="card-name">S3 Select</div>
+        <div class="card-desc">Use SQL to <strong>retrieve only a subset of data from a single S3 object</strong>. Much faster and cheaper than downloading the whole object. Limitation: only one object at a time. For multi-object queries, use Athena.</div>
+        <div class="card-tip tip-blue">S3 Select = 1 object. Athena = many objects/sources.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 9: SAGEMAKER -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-label">Section 09</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="section-title">Amazon SageMaker — ML services</div>
+    <div class="card-grid two-col">
+      <div class="card blue">
+        <span class="card-tag tag-blue">No-code ML</span>
+        <div class="card-name">SageMaker Canvas</div>
+        <div class="card-desc">Build <strong>highly accurate ML models using a visual interface — no code required</strong>. Designed for business analysts who need to build ML models without knowing Python or data science. Point-and-click model building.</div>
+        <div class="card-tip tip-blue">Trigger: "no-code ML," "business user builds model," "visual ML"</div>
+      </div>
+      <div class="card teal">
+        <span class="card-tag tag-teal">Model Governance</span>
+        <div class="card-name">SageMaker ML Lineage Tracking</div>
+        <div class="card-desc">Automatically tracks the <strong>entire ML lifecycle</strong> — what data was used, which code was run, what model was produced, what the output was. Use this for model governance, audit trails, and reproducibility.</div>
+        <div class="card-tip tip-blue">Trigger: "model governance," "audit ML pipeline," "track model lineage"</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 10: SQS PARAMS -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-label">Section 10</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="section-title">SQS — key parameters to memorize</div>
+    <p style="font-size:13px; color:var(--muted); margin-bottom:1rem;">These SQS parameters appear as tricky scenario questions. Know what each one does.</p>
+    <table class="param-table">
+      <thead>
+        <tr>
+          <th>Parameter</th>
+          <th>What it controls</th>
+          <th>Example use case</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="param-name">maxReceiveCount</span></td>
+          <td>How many times a message is delivered before moving to the Dead Letter Queue (DLQ)</td>
+          <td>Set to 3 → after 3 failed processing attempts, message goes to DLQ for investigation</td>
+        </tr>
+        <tr>
+          <td><span class="param-name">delaySeconds</span></td>
+          <td>How long to wait before any message in the queue is visible for processing</td>
+          <td>Set to 30 → new messages wait 30 seconds before consumers can see them</td>
+        </tr>
+        <tr>
+          <td><span class="param-name">visibilityTimeout</span></td>
+          <td>How long a received message is hidden from other consumers while being processed</td>
+          <td>Set to 60 → consumer has 60 seconds to process and delete; otherwise message reappears</td>
+        </tr>
+        <tr>
+          <td><span class="param-name">ReceiveWaitTimeSeconds</span></td>
+          <td>How long a ReceiveMessage call waits for a message to arrive (long polling)</td>
+          <td>Set to 20 → instead of returning empty immediately, it waits up to 20 seconds for a message (reduces empty responses, saves cost)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SECTION 11: MEMORY AIDS -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-label">Section 11</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="section-title">Memory aids — tricky concepts to remember</div>
+    <div class="memory-grid">
+      <div class="memory-card">
+        <span class="mem-icon">🔍</span>
+        <div class="mem-body">
+          <div class="mem-title">Macie vs Glue for PII</div>
+          <div class="mem-desc">Macie = <strong>detects</strong> PII in S3 (find it). Glue Sensitive Data Detection = <strong>finds AND redacts</strong> (fix it). S3 Object Lambda = redact on the fly during read. Never confuse detection with redaction.</div>
+        </div>
+      </div>
+      <div class="memory-card">
+        <span class="mem-icon">⚡</span>
+        <div class="mem-body">
+          <div class="mem-title">Glue Workflow vs Step Functions</div>
+          <div class="mem-desc">Only Glue jobs + crawlers in your pipeline? → <strong>Glue Workflow</strong>. Mixing Glue with Lambda, SNS, DynamoDB etc.? → <strong>Step Functions</strong>. Simpler is better when possible.</div>
+        </div>
+      </div>
+      <div class="memory-card">
+        <span class="mem-icon">📊</span>
+        <div class="mem-body">
+          <div class="mem-title">Athena vs S3 Select</div>
+          <div class="mem-desc">S3 Select = query <strong>one object</strong> at a time, cheap for simple filtering. Athena = query <strong>many objects/services</strong>, supports joins and aggregations. Athena is more cost-effective at scale.</div>
+        </div>
+      </div>
+      <div class="memory-card">
+        <span class="mem-icon">🔒</span>
+        <div class="mem-body">
+          <div class="mem-title">OpenSearch Ultrawarm Nodes</div>
+          <div class="mem-desc">Cost-effective way to store <strong>large amounts of read-only, infrequently accessed data</strong> in OpenSearch. Think of it like "S3 Infrequent Access" but for OpenSearch indices.</div>
+        </div>
+      </div>
+      <div class="memory-card">
+        <span class="mem-icon">🗂️</span>
+        <div class="mem-body">
+          <div class="mem-title">Preventing multiple Glue tables</div>
+          <div class="mem-desc">Glue Crawler creates multiple tables if files differ. To prevent this: <strong>ensure all data files use the same schema, format, and compression type</strong> before running the crawler.</div>
+        </div>
+      </div>
+      <div class="memory-card">
+        <span class="mem-icon">🔗</span>
+        <div class="mem-body">
+          <div class="mem-title">Redshift Cross-Region Sharing</div>
+          <div class="mem-desc">Data Sharing works <strong>across regions and different AWS accounts</strong>. You don't need to be in the same region. Register the identity provider using a SQL statement for IDP setup.</div>
+        </div>
+      </div>
+      <div class="memory-card">
+        <span class="mem-icon">📝</span>
+        <div class="mem-body">
+          <div class="mem-title">Redshift UDF (User Defined Functions)</div>
+          <div class="mem-desc">Create custom scalar functions using <strong>either SQL SELECT clauses or Python programs</strong>. Use when built-in Redshift functions aren't enough for your business logic.</div>
+        </div>
+      </div>
+      <div class="memory-card">
+        <span class="mem-icon">🧩</span>
+        <div class="mem-body">
+          <div class="mem-title">Glue Triggers</div>
+          <div class="mem-desc">Glue Triggers can <strong>start both jobs and crawlers</strong> based on schedules, events, or completion of other jobs. Use them to chain Glue operations together automatically.</div>
+        </div>
+      </div>
+      <div class="memory-card">
+        <span class="mem-icon">🚀</span>
+        <div class="mem-body">
+          <div class="mem-title">Redshift Concurrency Scaling</div>
+          <div class="mem-desc">Enabled by setting a <strong>WLM (Workload Manager) queue as a concurrency scaling queue</strong>. Without this configuration step, concurrency scaling won't kick in even if the feature exists.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span class="footer-text">AWS Data Analytics Cheat Sheet</span>
+    <span class="footer-text" style="color: var(--accent2);">Good luck on your exam ✓</span>
+  </div>
+
+</div>
+</body>
+</html>
